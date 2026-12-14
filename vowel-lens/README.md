@@ -21,7 +21,7 @@ python3 -m http.server 8000
 
 然后在浏览器里打开 <http://localhost:8000/vowel-lens/>。
 
-也可以开启 GitHub Pages，用 `https://<用户名>.github.io/<仓库名>/vowel-lens/` 访问。
+在线地址：<https://english.ning.im/vowel-lens/>（随仓库的 GitHub Pages 发布）。
 
 ## 文件说明
 
