@@ -10,7 +10,9 @@
 
 ## Start here
 
-工具都是静态网页。在仓库根目录运行：
+在线地址：<https://english.ning.im/>（首页是工具目录）。网站由 GitHub Pages 从 `main` 分支发布，自定义域名写在根目录的 `CNAME` 文件里。
+
+在本地打开：工具都是静态网页，在仓库根目录运行：
 
 ```bash
 python3 -m http.server 8000
@@ -20,6 +22,8 @@ python3 -m http.server 8000
 
 ## Repository structure
 
+- `index.html`：网站首页，列出所有工具。加新工具时在这里加一张卡片。
+- `CNAME`：GitHub Pages 用的自定义域名 `english.ning.im`。
 - 每个工具一个文件夹，文件夹里放网页、数据、生成数据用的脚本和说明。
 - `vowel-lens/`：`index.html` 和 `handbook/` 是手写的源文件；`words.json` 和 `index.html` 里的手册部分由 `vowel-lens/scripts/` 里的脚本生成。详见 [vowel-lens/README.md](vowel-lens/README.md)。
 
