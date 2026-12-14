@@ -2,53 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>英语小工具</title>
-<meta name="description" content="帮中文母语者学英语的小工具，每个工具都是一个可以直接在浏览器里打开的网页。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16171b,#ececee);--mute:light-dark(#6a6f78,#9da2ab);--line:light-dark(#e6e7ea,#2a2c31);--v:light-dark(#b4232f,#ff6f7b);--serif:"Noto Serif SC","Songti SC",serif;--en:"Charis SIL",Georgia,serif}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--v);outline-offset:3px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{height:64px;display:flex;align-items:center;gap:10px;font:700 19px/1 var(--serif)}
-header svg{width:28px;height:28px}
-.hero{padding:88px 24px 56px}
-h1{font:700 clamp(32px,5vw,52px)/1.2 var(--serif);margin:0;letter-spacing:.01em;text-wrap:balance}
-.hero p{color:var(--mute);margin:16px 0 0;max-width:34em;font-size:17px}
-.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-bottom:96px}
-.tool{display:block;text-decoration:none;border-radius:20px;padding:28px 28px 30px;box-shadow:inset 0 0 0 1px var(--line)}
-.tool:hover{box-shadow:inset 0 0 0 1px var(--ink)}
-.word{font:700 44px/1.1 var(--en);letter-spacing:.01em}
-.word b{color:var(--v);font-weight:700;text-decoration:underline .07em;text-underline-offset:.16em}
-.tool h2{font:700 22px/1.3 var(--serif);margin:22px 0 6px}
-.tool p{color:var(--mute);margin:0}
-.go{display:inline-block;margin-top:18px;font-weight:500}
-.soon{border-radius:20px;padding:28px;border:1px dashed var(--line);color:var(--mute);display:flex;align-items:center}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:28px 0 40px}
-</style>
+<title>看清元音</title>
+<!-- 首页暂时直接进入“看清元音”。以后有多个工具时，把这个文件换成工具目录页。 -->
+<meta http-equiv="refresh" content="0; url=vowel-lens/">
+<link rel="canonical" href="vowel-lens/">
+<script>location.replace('vowel-lens/'+location.hash)</script>
 </head>
 <body>
-<header><div class="wrap"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--v)"/><path d="M5.5 14C9 9.2 19 9.2 22.5 14 19 19 9 19 5.5 14Z" fill="var(--bg)"/><path d="M9 14c2.6-1.6 7.4-1.6 10 0-2.6 1.8-7.4 1.8-10 0Z" fill="var(--v)"/></svg>英语小工具</div></header>
-<main>
- <div class="hero wrap">
-  <h1>一个个小工具，把英语学扎实</h1>
-  <p>给中文母语者做的英语学习工具。每个工具只解决一件事，打开浏览器就能用，不用注册。</p>
- </div>
- <div class="wrap tools">
-  <a class="tool" href="vowel-lens/">
-   <div class="word">h<b>ea</b>d</div>
-   <h2>看清元音</h2>
-   <p>查一个单词，标出发元音的字母，演示嘴型和舌位，讲清楚为什么这么读。按通用美式发音。</p>
-   <span class="go">打开工具</span>
-  </a>
-  <div class="soon">更多工具陆续加入</div>
- </div>
-</main>
-<footer><div class="wrap">源代码在 <a href="https://github.com/ningzhanglab/English-Toolkit">GitHub</a>。各工具用到的数据和许可，见工具文件夹里的说明。</div></footer>
+<p>正在打开 <a href="vowel-lens/">看清元音</a>……</p>
 </body>
 </html>
