@@ -249,6 +249,8 @@ a.lk:hover{color:var(--ink)}
 @keyframes hl{from{background:color-mix(in srgb,var(--acc) 45%,transparent)}to{background:transparent}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:28px 0 40px;margin-top:40px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:min(92vw,460px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <section class="view" id="v-handbook" hidden>
@@ -649,8 +651,13 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(VIEWS[h]&
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();goView(b.dataset.view)}});
 const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-const say=(t,r)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||rate;
- const vs=voices.filter(v=>v.lang.replace('_','-')==='en-US');const pick=vs.find(v=>/google|samantha|natural|premium|enhanced|aria|jenny/i.test(v.name))||vs[0];if(pick)u.voice=pick;speechSynthesis.speak(u)}catch(e){}};
+/* 提示：浏览器不能朗读时告诉用户，而不是没有反应 */
+const toast=m=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5000)};
+/* 手机浏览器只允许在点击的那一刻开始发声：先停掉上一句再读（iPhone 上连续 cancel+speak 会吞掉声音，所以只在确实在读时才停） */
+const say=(t,r)=>{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('这个浏览器不支持朗读单词。请换用手机自带的浏览器（如 Safari、Chrome）打开。');return}
+ try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||rate;
+ const vs=voices.filter(v=>v.lang.replace('_','-')==='en-US');const pick=vs.find(v=>/google|samantha|natural|premium|enhanced|aria|jenny/i.test(v.name))||vs[0];if(pick)u.voice=pick;
+ u.onerror=e=>{if(e.error&&e.error!=='interrupted'&&e.error!=='canceled')toast('朗读失败。请检查手机是否静音，或换用手机自带的浏览器打开。')};ss.speak(u)}catch(e){toast('朗读失败。请换用手机自带的浏览器打开。')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.slow?0.55:undefined)});
 for(const b of $('spd').children)b.onclick=()=>{rate=+b.dataset.r;for(const x of $('spd').children)x.setAttribute('aria-pressed',x===b)};
 
@@ -765,12 +772,16 @@ const drawArt=o0=>{const o={J:0,R:0,S:0,H:.5,B:.5,X:0,...o0};const g=id=>documen
  /* 舌位图 */
  const [vx,vy]=chartXY(o.H,o.B);g('vdot').setAttribute('cx',vx);g('vdot').setAttribute('cy',vy);g('vlab').setAttribute('x',vx);g('vlab').setAttribute('y',vy);g('vlab').textContent=artSym;g('vlab').setAttribute('font-size',artSym.length>2?10:13);g('vdot').setAttribute('r',artSym.length>2?11:9)};
 let araf=0,AC=null;
+/* 手机上解锁声音：在用户每次点按的那一刻创建并唤醒合成器，iPhone 上把声音类型设为“播放”以免被静音开关静音 */
+const unlockAudio=()=>{try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0)}catch(e){}};
+document.addEventListener('touchend',unlockAudio,{passive:true,capture:true});document.addEventListener('click',unlockAudio,true);
 /* 元音共振峰（美式英语成年男性平均值，Peterson & Barney 1952） */
 const FM={'iː':[270,2290,3010],'i':[300,2200,2900],'ɪ':[390,1990,2550],'ɛ':[530,1840,2480],'æ':[660,1720,2410],'ʌ':[640,1190,2390],'ə':[500,1500,2500],'ɑ':[730,1090,2440],'ɔ':[570,840,2410],'ʊ':[440,1020,2240],'uː':[300,870,2240],'ɝ':[490,1350,1690],'ɚ':[490,1350,1690]};
 const FM2={'eɪ':[[480,2050,2650],'ɪ'],'aɪ':[[750,1300,2500],'ɪ'],'ɔɪ':['ɔ','ɪ'],'aʊ':[[750,1300,2500],'ʊ'],'oʊ':[[500,900,2400],'ʊ']};
 const DUR={'iː':.55,'uː':.55,'ɑ':.55,'ɔ':.55,'ɝ':.5,'æ':.42,'ɪ':.28,'ɛ':.3,'ʌ':.28,'ʊ':.28,'ə':.2,'ɚ':.26,'i':.3};
 const vdur=sym=>FM2[sym]?.62:(DUR[sym]||.4);
-const synth=(sym,delay,slow)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+const synth=(sym,delay,slow)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){toast('这个浏览器不能播放合成的元音。请换用手机自带的浏览器打开。');return}
  const fm=x=>typeof x==='string'?FM[x]:x,d2=FM2[sym],A=d2?fm(d2[0]):FM[sym],B=d2?fm(d2[1]):null;if(!A)return;
  const dur=vdur(sym)*slow,t=AC.currentTime+delay;
  const osc=AC.createOscillator();osc.type='sawtooth';osc.frequency.setValueAtTime(132,t);osc.frequency.linearRampToValueAtTime(108,t+dur+.12);
@@ -785,7 +796,7 @@ const synth=(sym,delay,slow)=>{try{AC=AC||new (window.AudioContext||window.webki
 const playArt=(sym,mode)=>{cancelAnimationFrame(araf);const d=A2[sym],slow=rate<.7?2:1,D=vdur(sym)*slow*1000,L=220*slow;let keys;
  if(d){const a=st(d[0]),b=st(d[1]);keys=[[0,REST],[L,a],[L+D*.3,a],[L+D*.85,b],[L+D+120,b]]}
  else{const t=ART[sym];keys=[[0,REST],[L,t],[L+D+120,t]]}
- if(mode==='word'&&V[sym]){keys=keys.map(([t,o])=>[t*1.6,o]);setTimeout(()=>say(V[sym].ex[0],.6),200)}
+ if(mode==='word'&&V[sym]){keys=keys.map(([t,o])=>[t*1.6,o]);say(V[sym].ex[0],.6)}
  else if(mode!=='mute')synth(sym,(L-40)/1000,slow);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawArt(d?st(d[1]):ART[sym]);return}
  const t0=performance.now(),end=keys[keys.length-1][0];
@@ -810,7 +821,7 @@ const panel=(sym,auto,tgt)=>{const v=V[sym],c=C[sym];if(!v&&!c)return;
   <div class="quiz"><h4>听辨练习</h4><p class="mute">随机读一个，选出你听到的那个。</p><div class="acts"><button class="play" id="qbtn">播放一题</button><button class="ghost" id="qrep" hidden>再听一遍</button></div><div id="qopts"></div><div id="qfb"></div></div>`:''}
  </div>
  ${art?'<p class="note">元音的声音由网页按美式英语元音的平均共振峰合成，音色像机器，但元音的听感是对的。图为示意，不是真实比例；最终以真人发音为准。</p>':''}</div>`;
- if(art){artSym=sym;const a=A2[sym];drawArt(a?st(a[1]):ART[sym]);$('apl').onclick=()=>playArt(sym);$('aplw').onclick=()=>playArt(sym,'word');if(auto)setTimeout(()=>playArt(sym),150)}
+ if(art){artSym=sym;const a=A2[sym];drawArt(a?st(a[1]):ART[sym]);$('apl').onclick=()=>playArt(sym);$('aplw').onclick=()=>playArt(sym,'word');if(auto)playArt(sym)}
  else $('aplw').onclick=()=>say(ex[0],.6);
  if(cf.length){$('qbtn').onclick=()=>{const pr=cf[Math.floor(Math.random()*cf.length)];qans=pr[Math.random()<.5?0:1];say(qans);$('qrep').hidden=false;$('qfb').textContent='';
   $('qopts').innerHTML=pr.map(x=>`<button class="en" data-q="${esc(x)}">${esc(x)}</button>`).join('')};
