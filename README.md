@@ -1,22 +1,31 @@
-# Project Name
-
-> **Starter README:** Replace this title and the placeholder text when creating a project from the template.
+# English Toolkit
 
 ## Purpose
 
-In 2–3 sentences, explain what this project does, who it serves, and the problem it solves.
+一组帮中文母语者学英语的小工具，每个工具是一个可以直接在浏览器里打开的网页。目前有一个工具，以后会陆续加入发音、词汇等方面的其他工具。
+
+| 工具 | 做什么 |
+|---|---|
+| [vowel-lens：看清元音](vowel-lens/) | 查一个单词，标出发元音的字母，演示嘴型和舌位，解释为什么这么读（美式发音） |
 
 ## Start here
 
-Describe the shortest path for a new reader or contributor to use the project. Include concrete setup and run commands **only after** they have been tested for this project.
+工具都是静态网页。在仓库根目录运行：
+
+```bash
+python3 -m http.server 8000
+```
+
+然后在浏览器里打开对应工具的地址，例如 <http://localhost:8000/vowel-lens/>。每个工具的用法见它自己文件夹里的 `README.md`。
 
 ## Repository structure
 
-Describe the main folders and identify which files are sources versus generated outputs. Update this section as the project takes shape.
+- 每个工具一个文件夹，文件夹里放网页、数据、生成数据用的脚本和说明。
+- `vowel-lens/`：`index.html` 和 `handbook/` 是手写的源文件；`words.json` 和 `index.html` 里的手册部分由 `vowel-lens/scripts/` 里的脚本生成。详见 [vowel-lens/README.md](vowel-lens/README.md)。
 
 ## Reproducibility and data
 
-Document dependencies, environment setup, data provenance and licensing, and how to reproduce important outputs. Never commit private data, credentials, secrets, or unlicensed material.
+各工具在自己的 `README.md` 里写明依赖、数据来源和许可，以及重新生成数据的命令。第三方数据的许可全文放在工具文件夹的 `THIRD_PARTY_NOTICES.md` 里。仓库不包含私人数据或密钥。
 
 ## Contributing
 
@@ -30,7 +39,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for human contributors and [AGENTS.md](AG
 
 ## Before publishing this project
 
-- [ ] Replace the starter title, purpose, and setup instructions.
+- [x] Replace the starter title, purpose, and setup instructions.
 - [ ] Tailor `AGENTS.md` and `CONTRIBUTING.md` to the project's audience.
 - [ ] Add appropriate tests and CI only after selecting the actual language and build tools.
 - [ ] Choose an appropriate license and verify data/content sharing permissions.

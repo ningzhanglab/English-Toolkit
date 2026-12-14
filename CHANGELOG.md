@@ -14,7 +14,8 @@ Only a maintainer decides when to make a release; until then, entries stay under
 
 ## Unreleased
 
-_Replace this line with noteworthy new features, important fixes, or changed behavior as the new project develops. Routine edits need no entry._
+### Added
+- vowel-lens：查单词看清元音的网页，含字母标注、嘴型与舌位示意动画、合成元音、拼写线索、同拼写词族统计、105 词分级练习和元音字母发音规则手册。
 
 <!-- Example entries (delete this comment when using the template):
 ## Unreleased
