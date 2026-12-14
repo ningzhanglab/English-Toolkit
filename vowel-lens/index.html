@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单词元音发音</title>
+<meta name="claude:search" content="英语单词元音发音学习网页（美式发音）：输入单词，单词里的元音字母会被标出，并拆成一个个音标；每个元音有正面嘴唇、侧面舌位和舌位图的示意动画，可以听合成的元音和例词，做易混音听辨。另有拼写线索、同拼写词族统计、先猜再看的105词练习和完整的元音字母发音规则手册。版面简洁，白底黑字，深红色标出元音，类似一本在线发音词典。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16171b,#ececee);--mute:light-dark(#6a6f78,#9da2ab);--line:light-dark(#e6e7ea,#2a2c31);--mist:light-dark(#f6f6f7,#1b1c20);--v:light-dark(#b4232f,#ff6f7b);--vbg:light-dark(#fbeef0,#341a1e);--c:light-dark(#4b5b70,#aab7c8);--sch:light-dark(#9a9ea6,#767b84);--acc:#f2c230;--serif:"Noto Serif SC","Songti SC",serif;--en:"Charis SIL",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ipa,.en{font-family:var(--en)}
+.mute{color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;padding:0 16px;border-radius:999px}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.play{background:var(--ink);color:var(--bg);font-weight:500;display:inline-flex;align-items:center;gap:8px;padding:0 22px}
+.play:hover{opacity:.86}.play svg{width:18px;height:18px}
+.ghost{box-shadow:inset 0 0 0 1px var(--line)}.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.lnk{min-height:36px;padding:0 8px;color:var(--mute);border-radius:6px}.lnk:hover{color:var(--ink)}
+.tag{min-height:0;padding:0 7px;font-size:12px;color:var(--mute);border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);line-height:1.8;vertical-align:1px;white-space:nowrap}
+.tag:hover{color:var(--v);box-shadow:inset 0 0 0 1px var(--v)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:.01em;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--serif);padding:0;border-radius:8px;min-height:44px}
+.brand svg{width:28px;height:28px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{border-radius:8px;padding:0 14px;color:var(--mute);font-size:15px;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=page]{color:var(--ink);font-weight:700}
+@media(max-width:560px){.brand span{display:none}nav button{padding:0 10px}}
+</style>
+<header class="top"><div class="wrap">
+ <button class="brand" data-view="look"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--v)"/><path d="M5.5 14C9 9.2 19 9.2 22.5 14 19 19 9 19 5.5 14Z" fill="var(--bg)"/><path d="M9 14c2.6-1.6 7.4-1.6 10 0-2.6 1.8-7.4 1.8-10 0Z" fill="var(--v)"/></svg><span>单词元音发音</span></button>
+ <nav aria-label="页面"><button data-view="look" aria-current="page">查词</button><button data-view="vowels">元音</button><button data-view="practice">练习</button><button data-view="handbook">手册</button></nav>
+</div></header>
+<main>
+
+<style>
+.hero{text-align:center;padding:72px 24px 24px}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.25;margin:0}
+.lede{color:var(--mute);margin:14px auto 32px;max-width:36em;text-wrap:balance}
+form{position:relative;display:flex;max-width:600px;margin:0 auto;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg);padding:6px}
+form:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink)}
+form input{flex:1;border:0;background:none;font:20px var(--en);padding:0 20px;color:var(--ink);height:52px;outline:none}
+form button{background:var(--ink);color:var(--bg);font-weight:500;padding:0 26px}
+#sug{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--bg);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 16px 40px rgb(0 0 0/.08);z-index:5;overflow:hidden;display:none;text-align:left}
+#sug div{padding:11px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+#sug div span{font:18px var(--en)}
+#sug div:hover,#sug div.on{background:var(--mist)}
+#sug small{color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sub{display:flex;justify-content:center;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+#recent{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:center}
+#recent .mute{margin-right:6px}
+#recent .lnk{font-size:16px}
+.seg{display:inline-flex;align-items:center;gap:2px;font-size:14px}
+.seg button{min-height:34px;padding:0 12px;color:var(--mute);font-size:14px}
+.seg button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+</style>
+<section class="view" id="v-look">
+ <div class="hero">
+  <h1>看清每个元音，再把它读准</h1>
+  <p class="lede">输入一个英文单词，看它的元音由哪几个字母拼出来、嘴和舌头怎么动。全部按通用美式发音。</p>
+  <form id="f" autocomplete="off" role="search"><input id="q" type="search" placeholder="输入单词，例如 banana" aria-label="英文单词" enterkeyhint="search"><button>查词</button><div id="sug" role="listbox"></div></form>
+  <div class="sub"><div id="recent"></div><div class="seg" id="spd"><span class="mute">语速</span><button data-r="0.9" aria-pressed="true">正常</button><button data-r="0.55" aria-pressed="false">慢速</button></div></div>
+ </div>
+
+<style>
+#res{text-align:center;padding:48px 24px 72px}
+.hw{font:700 clamp(60px,11vw,120px)/1.05 var(--en);letter-spacing:.01em;overflow-wrap:anywhere}
+.gw{border-radius:10px;padding:0 .04em;cursor:pointer}
+.g1{color:var(--v);text-decoration:underline .07em;text-underline-offset:.16em}
+.g2{color:var(--v)}
+.g0{color:var(--sch);text-decoration:underline .045em dashed;text-underline-offset:.2em}
+.gw[aria-pressed=true]{text-decoration-thickness:.1em}
+.ipa.big{font-size:30px;margin-top:18px}
+.alt{color:var(--mute);font-size:14px;margin-top:4px;display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap}
+.alt .ipa{color:var(--ink);font-size:15px}
+.tr{white-space:pre-line;margin:18px auto 0;max-width:36em;color:var(--mute)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px}
+#res .acts{justify-content:center}
+a.lk{color:var(--mute);font-size:15px;text-underline-offset:4px;padding:10px 6px}
+a.lk:hover{color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
+.tile{width:68px;height:88px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;box-shadow:inset 0 0 0 1px var(--line)}
+.tile .ipa{font-size:30px;line-height:1}
+.tile small{font-size:12px;color:var(--mute)}
+.tile.v .ipa{color:var(--v)}
+.tile.s1{background:var(--vbg);box-shadow:none}
+.tile.s1 small{color:var(--v);font-weight:700}
+.tile.s0{box-shadow:inset 0 0 0 1px var(--line);border:1px dashed var(--sch)}
+.tile.s0 .ipa{color:var(--sch)}
+.tile.c .ipa{color:var(--c)}
+.tile:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--v)}
+.msg{color:var(--mute)}
+</style>
+ <div id="res"><p class="msg" id="load">正在载入词库</p></div>
+
+<style>
+.band{padding:64px 24px;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sh h2{font-size:30px;margin:0}
+.sh p{margin:0;color:var(--mute);font-size:14px}
+.det-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 40px;align-items:start}
+.det-sym{font-size:clamp(80px,11vw,128px);line-height:.95;color:var(--v);min-width:1.2em}
+.det-sym.c{color:var(--c)}
+.kind{font-size:14px;color:var(--mute)}
+.tip{font-size:19px;line-height:1.7;margin:6px 0 12px;max-width:34em}
+.kv{margin:4px 0;font-size:15px}
+.kv span{color:var(--mute);display:inline-block;min-width:5.5em}
+#art{margin-top:44px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#art figure{margin:0}
+#art figure svg{width:100%;height:auto;display:block}
+#art figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+.feat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;margin-top:24px;font-size:15px}
+.feat span{color:var(--mute)}.feat b{color:var(--ink);font-weight:500;margin-left:8px}
+.det-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px 48px;margin-top:52px;padding-top:36px;border-top:1px solid var(--line)}
+.det-cols h4{margin:0 0 14px;font-size:15px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.pair button,#qopts button{font-size:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.chips button:hover,.pair button:hover,#qopts button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.vs{color:var(--mute);font-size:13px}
+.pi{color:var(--mute);font-size:14px;margin-left:4px}
+.quiz .mute{font-size:14px;margin:0}
+.quiz .acts{margin-top:14px}
+#qopts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#qfb{min-height:28px;margin-top:10px;font-size:15px}
+.ok{color:light-dark(#1f7a45,#6fd39a)}.no{color:var(--v)}
+.note{font-size:13px;color:var(--mute);margin:36px 0 0;max-width:46em}
+@media(max-width:760px){.det-top{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs figure:last-child{grid-column:1/-1}.tip{font-size:17px}}
+</style>
+ <section class="band wrap" id="sec-sound"><div class="sh"><h2>这个音怎么发</h2><p>点上面单词里的任意一个音切换</p></div><div id="detail"></div></section>
+
+<style>
+#why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px}
+@media(max-width:820px){#why{grid-template-columns:minmax(0,1fr)}}
+#why h3{font-size:20px;margin:0 0 14px}
+#why h3:not(:first-child){margin-top:36px}
+.clues{list-style:none;margin:0;padding:0}
+.clues li{padding:14px 0;border-bottom:1px solid var(--line)}
+.clues li:first-child{padding-top:0}
+.ex{font-size:12px;color:var(--v);box-shadow:inset 0 0 0 1px var(--v);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:1px}
+.dots{margin:0;padding:0 0 0 1.1em;color:var(--mute)}
+.dots li{margin:6px 0}
+.fam .mute{font-size:14px;margin:0 0 16px}
+.fam .row{display:grid;grid-template-columns:4em minmax(0,1fr) 3em;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.fam .row .ipa{font-size:20px}
+.fam .row i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.fam .row.me i{background:var(--v)}
+.fam .row span:last-child{text-align:right;color:var(--mute)}
+.fam .bars{margin-bottom:24px}
+.wl{font-size:14px;color:var(--mute);margin:16px 0 8px}
+.fam .ws{display:flex;flex-wrap:wrap;gap:2px 4px}
+.fam .ws button{font:17px var(--en);min-height:36px;padding:0 10px;border-radius:8px}
+.fam .ws button:hover{background:var(--mist)}
+</style>
+ <section class="band wrap" id="sec-why"><div class="sh"><h2>为什么这么读</h2><p>手册标签可以直接打开对应的规则</p></div><div id="why"></div></section>
+</section>
+
+<style>
+.ph{padding:72px 24px 40px}
+.ph h1{font-size:clamp(30px,4.6vw,44px);margin:0;line-height:1.25}
+.ph p{color:var(--mute);margin:12px 0 0;max-width:40em}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.vcard{height:auto;border-radius:16px;padding:20px 8px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.vcard b{font-size:34px;line-height:1.1;color:var(--v)}
+.vcard.c b{color:var(--c)}
+.vcard small{font-size:15px;color:var(--mute)}
+.vcard:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.vcard[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--v)}
+.h2s{font-size:26px;margin:0 0 20px}
+</style>
+<section class="view" id="v-vowels" hidden>
+ <div class="ph wrap"><h1>美式英语的 18 个元音</h1><p>红色是元音。先在这里把每个音的嘴型和舌位看熟，再回到单词里找它们。</p></div>
+ <div class="wrap"><div class="vgrid" id="vg"></div></div>
+ <section class="band wrap" style="margin-top:56px"><div id="detail2"></div></section>
+ <section class="band wrap"><h2 class="h2s">中国人容易混的辅音</h2><div class="vgrid" id="cg"></div></section>
+</section>
+
+<style>
+.pctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between}
+#pscore{font-size:14px;color:var(--mute)}
+#groups{display:flex;gap:6px;overflow-x:auto;margin:20px 0 40px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+#groups button{border-radius:0;padding:0 18px 0 12px;flex:none;min-height:48px;color:var(--mute);white-space:nowrap;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-5px}
+#groups button b{font-family:var(--en);margin-right:8px;color:var(--sch)}
+#groups button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+#groups button[aria-pressed=true] b{color:var(--v)}
+.card{max-width:720px;margin:0 auto;text-align:center;padding:16px 0 80px}
+#pmeta{font-size:14px;color:var(--mute)}
+#pw{font:700 clamp(56px,10vw,96px)/1.05 var(--en);margin:14px 0 28px}
+.card .acts{justify-content:center}
+#pguess{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+#pguess .q{width:100%;margin:0 0 4px;font-size:15px}
+#pguess button{height:auto;padding:18px 26px;border-radius:18px;display:flex;flex-direction:column;align-items:center;min-width:120px;box-shadow:inset 0 0 0 1px var(--line)}
+#pguess button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+#pguess b{font:700 34px var(--en);color:var(--v)}
+#pguess small{color:var(--mute);font-size:14px}
+#pguess button.right{box-shadow:inset 0 0 0 2px light-dark(#1f7a45,#6fd39a)}
+#pguess button.wrong{box-shadow:inset 0 0 0 2px var(--v)}
+#pans{display:none;margin-top:32px;font-size:17px}
+#pans .ipa{font-size:26px;margin-top:6px}
+#pnav{display:flex;gap:10px;justify-content:center;margin-top:40px}
+</style>
+<section class="view" id="v-practice" hidden>
+ <div class="ph wrap"><h1>分级练习：105 个词</h1><p>先别听，自己读出来。“先猜”模式里选出重读元音，选完会播放读音并给出判断依据。</p></div>
+ <div class="wrap">
+  <div class="pctl"><div class="seg" id="pmode"><span class="mute">练法</span><button data-m="guess" aria-pressed="true">先猜重读元音</button><button data-m="see" aria-pressed="false">直接看答案</button></div><span id="pscore"></span></div>
+  <div id="groups"></div>
+  <div class="card">
+   <div id="pmeta"></div><div id="pw"></div>
+   <div class="acts"><button class="play" id="psay">听发音</button><button class="ghost" id="pshow">看答案</button></div>
+   <div id="pguess"></div><div id="pans"></div><div id="pnav"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.hbl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-bottom:80px}
+#toc{position:sticky;top:88px;align-self:start;display:flex;flex-direction:column;max-height:calc(100vh - 110px);overflow:auto;border-left:1px solid var(--line)}
+#toc button{text-align:left;border-radius:0;min-height:0;padding:6px 14px;font-size:14px;line-height:1.5;color:var(--mute)}
+#toc button:hover{color:var(--ink);box-shadow:inset 2px 0 0 var(--ink)}
+@media(max-width:860px){.hbl{grid-template-columns:minmax(0,1fr)}#toc{position:static;max-height:none;flex-direction:row;flex-wrap:wrap;border:0;gap:4px}#toc button{box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:4px 12px}}
+.hbc{padding:8px 0 40px;scroll-margin-top:84px}
+.hbc>h3{font-size:26px;margin:0 0 18px;padding-top:32px;border-top:1px solid var(--line)}
+.hbc:first-child>h3{border-top:0;padding-top:0}
+.hbb{max-width:760px}
+.hbb h4{font-size:17px;margin:32px 0 10px;scroll-margin-top:84px}
+.hbb p{margin:10px 0}
+.tw{overflow-x:auto;margin:16px 0}
+.hbb table{border-collapse:collapse;width:100%;font-size:15px}
+.hbb th,.hbb td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.hbb th{font-weight:700;font-size:14px;color:var(--mute);border-bottom-color:var(--ink)}
+.co{background:var(--mist);padding:16px 20px;margin:20px 0;border-radius:14px}
+.co b:first-child{display:block;margin-bottom:6px}
+.co.orange{background:light-dark(#fdf5ea,#2a2116)}.co.green{background:light-dark(#eef7f1,#16241b)}.co.red{background:var(--vbg)}
+.hl{animation:hl 1.8s}
+@keyframes hl{from{background:color-mix(in srgb,var(--acc) 45%,transparent)}to{background:transparent}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:28px 0 40px;margin-top:40px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="view" id="v-handbook" hidden>
+ <div class="ph wrap"><h1>规则手册：英语元音字母怎么读</h1><p>核心只有一句话：不要问 a / e / i / o / u 固定读什么，而要问它处在什么拼写结构、什么音节、有没有重音。全部采用通用美式英语。</p></div>
+ <div class="wrap hbl"><aside id="toc" aria-label="手册目录"></aside><div id="hbody">
+<!-- handbook:start -->
+<section class="hbc" id="hb-1"><h3>1. 先建立正确模型：字母不是声音</h3><div class="hbb">
+<p>英语主要有 5 个元音字母 a/e/i/o/u（y 有时也充当元音），但实际元音声音远多于 5 个。因此“一个字母 = 一个固定声音”的思维从一开始就会导致混乱。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>同一个 a</b></th><th><b>结构/环境</b></th><th><b>常见美式读音</b></th></tr></thead><tbody><tr><td>cat</td><td>闭音节</td><td><span class="ipa">/æ/</span></td></tr><tr><td>cake</td><td>a_e (VCe)</td><td><span class="ipa">/eɪ/</span></td></tr><tr><td>car</td><td>ar</td><td><span class="ipa">/ɑr/</span></td></tr><tr><td>rain</td><td>ai</td><td><span class="ipa">/eɪ/</span></td></tr><tr><td>about</td><td>非重读</td><td><span class="ipa">/ə/</span></td></tr><tr><td>all</td><td>a + ll</td><td><span class="ipa">/ɔ/</span>（部分口音接近 <span class="ipa">/ɑ/</span>）</td></tr><tr><td>father</td><td>a 在 f/th 前的少数词</td><td><span class="ipa">/ɑ/</span></td></tr></tbody></table></div>
+<aside class="co orange"><b>目标不是“100% 猜中”</b><div>自然拼读（phonics）的作用是提高首读正确率。英语受历史拼写和外来词影响很大，所以遇到多音值组合、专有名词或借词，最终仍应以词典音标和录音为准。一个现实的目标：高频词和规则词读得稳，陌生词能说出判断依据，不确定时知道怎么查。</div></aside>
+<aside class="co blue"><b>本手册不处理什么</b><div>辅音（如 th、flap t、-ng）、句子重音和语调不在范围内。它们同样影响“听起来像不像”，但需要另外练习。</div></aside>
+<h4 id="hb-1.1">1.1 为什么会这样？一句话版历史</h4>
+<p>英语拼写大体在 15–17 世纪定型，而此后元音发音发生了“元音大推移”（Great Vowel Shift），再加上法语、拉丁语、希腊语借词带来的拼写，所以今天的字母和读音常常对不上。这不是你的问题，而是英语本身的特点——规则多半管“高频的大多数”，剩下的靠词族和例外词表。</p>
+</div></section><section class="hbc" id="hb-2"><h3>2. 元音音标总表（美式）</h3><div class="hbb">
+<p>先看清“目标声音”有哪些，后面所有规则才有落点。下表为通用美式英语（General American）。</p>
+<h4 id="hb-2.1">2.1 单元音</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>音标</b></th><th><b>例词</b></th><th><b>常见拼写</b></th><th><b>备注</b></th></tr></thead><tbody><tr><td><span class="ipa">/iː/</span>（也写 <span class="ipa">/i/</span>）</td><td>see, tea, key；词尾 happy</td><td>ee, ea, e_e, ie, ey, y</td><td>词尾 happy 的 <span class="ipa">/i/</span> 较短</td></tr><tr><td><span class="ipa">/ɪ/</span></td><td>sit, big, build, gym</td><td>i, y, ui</td><td>放松、短，不是中文“衣”</td></tr><tr><td><span class="ipa">/ɛ/</span>（有的词典写 <span class="ipa">/e/</span>）</td><td>bed, head, many</td><td>e, ea, a</td><td></td></tr><tr><td><span class="ipa">/æ/</span></td><td>cat, plan, hand</td><td>a</td><td>bath, class, ask 在美式里也读 <span class="ipa">/æ/</span></td></tr><tr><td><span class="ipa">/ɑ/</span>（也写 <span class="ipa">/ɑː/</span>）</td><td>hot, father, palm, want</td><td>o, a</td><td>与 <span class="ipa">/ɔ/</span> 在很多美音中合并（cot–caught）</td></tr><tr><td><span class="ipa">/ɔ/</span></td><td>thought, all, saw, long</td><td>au, aw, all, ough, o</td><td>部分美音与 <span class="ipa">/ɑ/</span> 合并</td></tr><tr><td><span class="ipa">/ʊ/</span></td><td>book, put, could</td><td>oo, u, ou</td><td></td></tr><tr><td><span class="ipa">/uː/</span>（也写 <span class="ipa">/u/</span>）</td><td>food, blue, rule, fruit</td><td>oo, ue, ew, u_e, ui</td><td></td></tr><tr><td><span class="ipa">/ʌ/</span></td><td>cup, love, young</td><td>u, o, ou</td><td></td></tr><tr><td><span class="ipa">/ə/</span>（schwa）</td><td>about, banana, sofa</td><td>任何非重读元音</td><td>最常见的元音</td></tr><tr><td><span class="ipa">/ɝ/</span> 与 <span class="ipa">/ɚ/</span></td><td>bird, turn；teacher</td><td>ir, er, ur, wor-；非重读 er/or/ar</td><td>r 音色；重读 <span class="ipa">/ɝ/</span>，非重读 <span class="ipa">/ɚ/</span></td></tr></tbody></table></div>
+<h4 id="hb-2.2">2.2 双元音</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>音标</b></th><th><b>例词</b></th><th><b>常见拼写</b></th></tr></thead><tbody><tr><td><span class="ipa">/eɪ/</span></td><td>day, cake, rain, eight</td><td>a_e, ai, ay, eigh, ea</td></tr><tr><td><span class="ipa">/aɪ/</span></td><td>time, my, night, pie</td><td>i_e, y, igh, ie</td></tr><tr><td><span class="ipa">/ɔɪ/</span></td><td>boy, coin</td><td>oy, oi</td></tr><tr><td><span class="ipa">/aʊ/</span></td><td>now, house</td><td>ow, ou</td></tr><tr><td><span class="ipa">/oʊ/</span></td><td>go, home, snow, boat</td><td>o, o_e, ow, oa</td></tr></tbody></table></div>
+<h4 id="hb-2.3">2.3 带 r 的元音（美式 r 要实际发出来）</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>音标</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td><span class="ipa">/ɑr/</span></td><td>car, park, heart</td></tr><tr><td><span class="ipa">/ɔr/</span></td><td>door, short, four</td></tr><tr><td><span class="ipa">/ɛr/</span></td><td>air, care, there</td></tr><tr><td><span class="ipa">/ɪr/</span></td><td>near, deer, here</td></tr><tr><td><span class="ipa">/ʊr/</span></td><td>tour, sure, poor</td></tr><tr><td><span class="ipa">/aɪr/</span></td><td>fire, tired</td></tr><tr><td><span class="ipa">/aʊr/</span></td><td>hour, flower</td></tr></tbody></table></div>
+<h4 id="hb-2.4">2.4 怎么读词典里的符号</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>符号</b></th><th><b>含义</b></th><th><b>例子</b></th></tr></thead><tbody><tr><td><span class="ipa">ˈ</span></td><td>主重音，标在重读音节之前</td><td>about <span class="ipa">/əˈbaʊt/</span>（重音在 -bout）</td></tr><tr><td><span class="ipa">ˌ</span></td><td>次重音</td><td>education <span class="ipa">/ˌɛdʒəˈkeɪʃən/</span></td></tr><tr><td><span class="ipa">ː</span></td><td>长音符；在美式里“长”同时意味着更紧、更靠近嘴角发力</td><td>see <span class="ipa">/siː/</span> 与 sit <span class="ipa">/sɪt/</span></td></tr></tbody></table></div>
+<aside class="co orange"><b>同一个音，不同词典写法不同</b><div><span class="ipa">/ɛ/</span> ≈ <span class="ipa">/e/</span>；<span class="ipa">/ɝ/</span> ≈ <span class="ipa">/ɜːr/</span>；<span class="ipa">/i/</span> ≈ <span class="ipa">/iː/</span>；<span class="ipa">/ɑ/</span> ≈ <span class="ipa">/ɑː/</span>。看到不熟悉的符号时，先查该词典自带的“音标表”，不要把两本词典的符号混在一起背。</div></aside>
+</div></section><section class="hbc" id="hb-3"><h3>3. 六类音节：元音判断的骨架</h3><div class="hbb">
+<div class="tw"><table class="stack"><thead><tr><th><b>音节类型</b></th><th><b>核心特征</b></th><th><b>常见元音行为</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>Closed 闭音节</td><td>元音后被辅音关住</td><td>常读短音</td><td>cat, bed, sit, hot, cup</td></tr><tr><td>Open 开音节</td><td>音节以元音结尾</td><td>常读长音</td><td>he, go, hi; ti-ger</td></tr><tr><td>VCe / silent e</td><td>元音 + 辅音 + 词尾 e</td><td>前元音常读长音</td><td>name, these, time, home, cute</td></tr><tr><td>Vowel team</td><td>两个或更多字母共同表示元音</td><td>按组合判断</td><td>rain, green, boat, night</td></tr><tr><td>R-controlled</td><td>元音后紧跟 r</td><td>r 改变元音</td><td>car, bird, turn, short</td></tr><tr><td>Consonant-le</td><td>词尾 辅音+le 构成音节</td><td>末尾 -le 自成弱音节</td><td>table, little, purple</td></tr></tbody></table></div>
+<h4 id="hb-3.1">3.1 五个元音字母的基础“短音 vs 长音”</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>字母</b></th><th><b>典型短音</b></th><th><b>例词</b></th><th><b>典型长音</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>a</td><td><span class="ipa">/æ/</span></td><td>cat, map</td><td><span class="ipa">/eɪ/</span></td><td>cake, name</td></tr><tr><td>e</td><td><span class="ipa">/ɛ/</span></td><td>bed, ten</td><td><span class="ipa">/iː/</span></td><td>he, these</td></tr><tr><td>i</td><td><span class="ipa">/ɪ/</span></td><td>sit, big</td><td><span class="ipa">/aɪ/</span></td><td>bike, time</td></tr><tr><td>o</td><td><span class="ipa">/ɑ/</span>（美）</td><td>hot, box</td><td><span class="ipa">/oʊ/</span></td><td>home, nose</td></tr><tr><td>u</td><td><span class="ipa">/ʌ/</span></td><td>cup, bus</td><td><span class="ipa">/juː/</span> 或 <span class="ipa">/uː/</span></td><td>cute, rule</td></tr></tbody></table></div>
+<aside class="co blue"><b>记忆抓手</b><div>长音通常接近字母名：A <span class="ipa">/eɪ/</span>，E <span class="ipa">/iː/</span>，I <span class="ipa">/aɪ/</span>，O <span class="ipa">/oʊ/</span>，U <span class="ipa">/juː/</span>。这只是“典型长音”，不是所有读音。</div></aside>
+<aside class="co orange"><b>判断优先级（很重要）</b><div>元音组合（如 ai、ee、oa）和 r 音节（如 ar、or、ur）的优先级<b>高于</b>普通开/闭音节。也就是说，先认出组合和 r，再谈开闭。</div></aside>
+</div></section><section class="hbc" id="hb-4"><h3>4. 音节划分：最容易被遗漏、却最关键的一步</h3><div class="hbb">
+<p>要判断开音节还是闭音节，必须先知道单词如何切音节。音节划分不是绝对机械规则，下面的“先尝试，再修正”方法很实用。</p>
+<h4 id="hb-4.1">4.1 VCV：两个元音之间只有一个辅音</h4>
+<p>先尝试把中间辅音划到第二个音节，让第一个音节开放，第一个元音尝试读长音；如果读出来不像常见的词，就把辅音划到前面，使第一个音节闭合、元音读短音。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>单词</b></th><th><b>尝试划分</b></th><th><b>结果</b></th></tr></thead><tbody><tr><td>tiger</td><td>ti-ger</td><td>ti- 开音节，i → <span class="ipa">/aɪ/</span></td></tr><tr><td>robot</td><td>ro-bot</td><td>ro- 开音节，o → <span class="ipa">/oʊ/</span></td></tr><tr><td>music</td><td>mu-sic</td><td>mu- 开音节，u → <span class="ipa">/juː/</span></td></tr><tr><td>river</td><td>riv-er</td><td>第一个音节实际闭合，i → <span class="ipa">/ɪ/</span></td></tr><tr><td>lemon</td><td>lem-on</td><td>第一个音节闭合，e → <span class="ipa">/ɛ/</span></td></tr><tr><td>cabin</td><td>cab-in</td><td>第一个音节闭合，a → <span class="ipa">/æ/</span></td></tr></tbody></table></div>
+<aside class="co orange"><b>VCV 不是硬规则</b><div>“先试开放音节”是解码策略，不是保证。tiger 与 river 看起来相似，但读法不同。下面的锚点词表帮你类比：遇到新词，先找最像的锚点。</div></aside>
+<div class="tw"><table class="stack"><thead><tr><th><b>开放（元音读长音）</b></th><th><b>闭合（元音读短音）</b></th></tr></thead><tbody><tr><td>tiger, spider, pilot, silent, final, <b>i</b> → <span class="ipa">/aɪ/</span></td><td>river, visit, limit, finish, city, habit, <b>i</b> → <span class="ipa">/ɪ/</span></td></tr><tr><td>paper, baby, lady, bacon, label, basic, <b>a</b> → <span class="ipa">/eɪ/</span></td><td>cabin, planet, panic, travel, magic, <b>a</b> → <span class="ipa">/æ/</span></td></tr><tr><td>open, robot, moment, total, focus, <b>o</b> → <span class="ipa">/oʊ/</span></td><td>body, problem, lobby, <b>o</b> → <span class="ipa">/ɑ/</span></td></tr><tr><td>even, evil, equal, <b>e</b> → <span class="ipa">/iː/</span></td><td>seven, never, lemon, level, <b>e</b> → <span class="ipa">/ɛ/</span></td></tr><tr><td>music, human, future, <b>u</b> → <span class="ipa">/juː/</span></td><td>study, punish, public, <b>u</b> → <span class="ipa">/ʌ/</span></td></tr></tbody></table></div>
+<h4 id="hb-4.2">4.2 双写辅音是“闭音节信号”</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>开放（单写）</b></th><th><b>闭合（双写）</b></th><th><b>元音变化</b></th></tr></thead><tbody><tr><td>diner <span class="ipa">/ˈdaɪnɚ/</span></td><td>dinner <span class="ipa">/ˈdɪnɚ/</span></td><td><span class="ipa">/aɪ/</span> → <span class="ipa">/ɪ/</span></td></tr><tr><td>super <span class="ipa">/ˈsuːpɚ/</span></td><td>supper <span class="ipa">/ˈsʌpɚ/</span></td><td><span class="ipa">/uː/</span> → <span class="ipa">/ʌ/</span></td></tr><tr><td>later <span class="ipa">/ˈleɪtɚ/</span></td><td>latter <span class="ipa">/ˈlætɚ/</span></td><td><span class="ipa">/eɪ/</span> → <span class="ipa">/æ/</span></td></tr><tr><td>hoping <span class="ipa">/ˈhoʊpɪŋ/</span></td><td>hopping <span class="ipa">/ˈhɑpɪŋ/</span></td><td><span class="ipa">/oʊ/</span> → <span class="ipa">/ɑ/</span></td></tr><tr><td>taping <span class="ipa">/ˈteɪpɪŋ/</span></td><td>tapping <span class="ipa">/ˈtæpɪŋ/</span></td><td><span class="ipa">/eɪ/</span> → <span class="ipa">/æ/</span></td></tr></tbody></table></div>
+<p>反过来，看到 rabbit、little、summer、happy、dinner 里的双写，就知道前面的元音读短音。</p>
+<h4 id="hb-4.3">4.3 VCCV：两个元音之间有两个辅音</h4>
+<p>通常尝试在两个辅音之间切开：rab-bit, nap-kin, pic-nic。若两个字母构成不可拆的辅音组合（sh/ch/th/ph/ck），通常保持在一起（fa-ther 里 th 不拆；pick-le 里 ck 不拆）。复合词应优先按词素边界切分。</p>
+<h4 id="hb-4.4">4.4 consonant-le：结尾“辅音 + le”</h4>
+<p>词尾出现“辅音 + le”时，从末尾往前数三个字母，在该辅音前切分：ta-ble, lit-tle, pur-ple, ap-ple。前一个音节是否开/闭，再据此判断前面的元音：ta-ble（开，<span class="ipa">/eɪ/</span>）与 lit-tle（闭，<span class="ipa">/ɪ/</span>）。</p>
+<h4 id="hb-4.5">4.5 前缀、后缀和复合词优先保留词素</h4>
+<ul><li>un-happy、re-play、help-less：能识别前后缀时，优先保留词素边界。</li><li>sun-set、bed-room：复合词通常先按两个已知单词拆。</li><li>音节划分的最终目标不是“漂亮分隔”，而是帮助你识别元音结构和重音。</li></ul>
+</div></section><section class="hbc" id="hb-5"><h3>5. Silent e：不仅仅是“让前元音变长”</h3><div class="hbb">
+<h4 id="hb-5.1">5.1 经典 VCe</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>短音</b></th><th><b>加 e 后</b></th><th><b>变化</b></th></tr></thead><tbody><tr><td>cap <span class="ipa">/kæp/</span></td><td>cape <span class="ipa">/keɪp/</span></td><td>a: <span class="ipa">/æ/</span> → <span class="ipa">/eɪ/</span></td></tr><tr><td>pet <span class="ipa">/pɛt/</span></td><td>Pete <span class="ipa">/piːt/</span></td><td>e: <span class="ipa">/ɛ/</span> → <span class="ipa">/iː/</span></td></tr><tr><td>kit <span class="ipa">/kɪt/</span></td><td>kite <span class="ipa">/kaɪt/</span></td><td>i: <span class="ipa">/ɪ/</span> → <span class="ipa">/aɪ/</span></td></tr><tr><td>hop <span class="ipa">/hɑp/</span></td><td>hope <span class="ipa">/hoʊp/</span></td><td>o: <span class="ipa">/ɑ/</span> → <span class="ipa">/oʊ/</span></td></tr><tr><td>cub <span class="ipa">/kʌb/</span></td><td>cube <span class="ipa">/kjuːb/</span></td><td>u: <span class="ipa">/ʌ/</span> → <span class="ipa">/juː/</span></td></tr></tbody></table></div>
+<h4 id="hb-5.2">5.2 为什么 have / give / love / come 不遵守“magic e”？</h4>
+<p>因为 final e 还有其他拼写功能。英语单词通常不以字母 v 结尾，所以 have、give、love 末尾需要 e，但这个 e 并没有把前元音变成长音。come、done、some 等则属于高频历史拼写例外。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>final e 的其他作用</b></th><th><b>例词</b></th><th><b>说明</b></th></tr></thead><tbody><tr><td>避免词尾 v</td><td>have, give, love, above</td><td>e 多数不负责把元音变长</td></tr><tr><td>让 c/g 变“软”</td><td>race, huge</td><td>c → <span class="ipa">/s/</span>，g → <span class="ipa">/dʒ/</span></td></tr><tr><td>维持传统拼写/词形</td><td>come, done, some</td><td>高频例外需整词记忆</td></tr><tr><td>构成其他元音组合</td><td>blue, true</td><td>这里 ue 更适合整体看待</td></tr></tbody></table></div>
+<h4 id="hb-5.3">5.3 VCe 失效清单（高频）</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>类型</b></th><th><b>例词与读音</b></th></tr></thead><tbody><tr><td>o_e 读 <span class="ipa">/ʌ/</span></td><td>come <span class="ipa">/kʌm/</span>, some, done <span class="ipa">/dʌn/</span>, none, love <span class="ipa">/lʌv/</span>, above, glove, dove（鸽子）</td></tr><tr><td>o_e 读 <span class="ipa">/uː/</span></td><td>move <span class="ipa">/muːv/</span>, prove <span class="ipa">/pruːv/</span>, lose <span class="ipa">/luːz/</span>, whose <span class="ipa">/huːz/</span></td></tr><tr><td>a_e 读 <span class="ipa">/æ/</span></td><td>have <span class="ipa">/hæv/</span></td></tr><tr><td>i_e 读 <span class="ipa">/ɪ/</span></td><td>give <span class="ipa">/ɡɪv/</span>, live（动词）<span class="ipa">/lɪv/</span></td></tr><tr><td>非重读 -ate/-ive/-ine/-age</td><td>private <span class="ipa">/ˈpraɪvɪt/</span>, active <span class="ipa">/ˈæktɪv/</span>, village <span class="ipa">/ˈvɪlɪdʒ/</span>（见第 12 章）</td></tr><tr><td>功能词</td><td>are <span class="ipa">/ɑr/</span>, were <span class="ipa">/wɝ/</span>, there <span class="ipa">/ðɛr/</span>, where <span class="ipa">/wɛr/</span>, one <span class="ipa">/wʌn/</span>, once <span class="ipa">/wʌns/</span>, gone <span class="ipa">/ɡɔn/</span></td></tr></tbody></table></div>
+<aside class="co orange"><b>看到词尾 e 时先问</b><div>它真的是 VCe 的“长音 e”，还是在做别的工作？尤其 have/give/love/come/done/some 不要机械套规则。</div></aside>
+</div></section><section class="hbc" id="hb-6"><h3>6. 元音组合：先整体识别，再判断音值</h3><div class="hbb">
+<h4 id="hb-6.1">6.1 相对稳定、值得优先记住的组合</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>组合</b></th><th><b>常见音</b></th><th><b>例词</b></th><th><b>提示</b></th></tr></thead><tbody><tr><td>ai / ay</td><td><span class="ipa">/eɪ/</span></td><td>rain, train / day, play</td><td>ay 常见于词尾</td></tr><tr><td>ee</td><td><span class="ipa">/iː/</span></td><td>see, green, meet</td><td>较稳定</td></tr><tr><td>oa</td><td><span class="ipa">/oʊ/</span></td><td>boat, road, coat</td><td>较稳定</td></tr><tr><td>oi / oy</td><td><span class="ipa">/ɔɪ/</span></td><td>coin, point / boy, toy</td><td>oy 常见于词尾</td></tr><tr><td>igh</td><td><span class="ipa">/aɪ/</span></td><td>night, light, high</td><td>gh 不单独发音</td></tr><tr><td>eigh</td><td><span class="ipa">/eɪ/</span></td><td>eight, weigh, neighbor</td><td>例外：height <span class="ipa">/haɪt/</span>, sleight</td></tr><tr><td>au / aw</td><td><span class="ipa">/ɔ/</span></td><td>author, August / saw, law</td><td>部分美音与 <span class="ipa">/ɑ/</span> 合并</td></tr><tr><td>ew / ue</td><td><span class="ipa">/uː/</span> 或 <span class="ipa">/juː/</span></td><td>grew, few / blue, cue</td><td>见 6.4</td></tr></tbody></table></div>
+<h4 id="hb-6.2">6.2 多音值组合：必须按词族记，而不是只背一个音</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>组合</b></th><th><b>读音</b></th><th><b>高频例词</b></th></tr></thead><tbody><tr><td>ea</td><td><span class="ipa">/iː/</span></td><td>eat, sea, team, clean, mean, speak, please, teach, dream, season</td></tr><tr><td></td><td><span class="ipa">/ɛ/</span></td><td>head, bread, dead, breath, health, heavy, ready, weather, instead, measure, pleasure, feather</td></tr><tr><td></td><td><span class="ipa">/eɪ/</span></td><td>great, break, steak（几乎只有这三个）</td></tr><tr><td>oo</td><td><span class="ipa">/uː/</span></td><td>food, moon, school, soon, tool, cool, pool, boot, choose</td></tr><tr><td></td><td><span class="ipa">/ʊ/</span></td><td>book, look, good, foot, wood, cook, stood, hook, wool, took</td></tr><tr><td></td><td><span class="ipa">/ʌ/</span> 或 <span class="ipa">/ɔr/</span></td><td>blood, flood（<span class="ipa">/ʌ/</span>）；door, floor（<span class="ipa">/ɔr/</span>）；room/roof/root 两读都有</td></tr><tr><td>ou</td><td><span class="ipa">/aʊ/</span></td><td>out, house, mouth, found, cloud, sound, round, mouse</td></tr><tr><td></td><td><span class="ipa">/ʌ/</span></td><td>young, country, touch, couple, double, trouble, enough, cousin</td></tr><tr><td></td><td><span class="ipa">/uː/</span></td><td>soup, group, through, youth</td></tr><tr><td></td><td><span class="ipa">/ʊ/</span></td><td>could, would, should</td></tr><tr><td></td><td><span class="ipa">/ɔr/</span>、<span class="ipa">/ɝ/</span></td><td>four, course, court, pour（<span class="ipa">/ɔr/</span>）；journey, courage（<span class="ipa">/ɝ/</span>）</td></tr><tr><td>ow</td><td><span class="ipa">/aʊ/</span></td><td>now, how, cow, town, brown, down, crowd, flower, power, allow</td></tr><tr><td></td><td><span class="ipa">/oʊ/</span></td><td>snow, know, show, grow, slow, low, window, yellow, follow, own</td></tr><tr><td>ie</td><td><span class="ipa">/aɪ/</span></td><td>pie, tie, die, lie；cried, tried, flies；diet, quiet, science</td></tr><tr><td></td><td><span class="ipa">/iː/</span></td><td>field, piece, believe, chief, thief, niece, relief, brief</td></tr><tr><td></td><td><span class="ipa">/ɛ/</span></td><td>friend</td></tr><tr><td>ei</td><td><span class="ipa">/iː/</span></td><td>receive, ceiling, either, neither, seize, protein</td></tr><tr><td></td><td><span class="ipa">/eɪ/</span></td><td>eight, weigh, vein, reign, neighbor, veil</td></tr><tr><td></td><td><span class="ipa">/aɪ/</span>、<span class="ipa">/ɛr/</span></td><td>height（<span class="ipa">/aɪ/</span>）；their, heir（<span class="ipa">/ɛr/</span>）</td></tr><tr><td>ui</td><td><span class="ipa">/uː/</span></td><td>fruit, juice, suit, cruise, bruise</td></tr><tr><td></td><td><span class="ipa">/ɪ/</span></td><td>build, guilt, guitar, circuit</td></tr></tbody></table></div>
+<aside class="co green"><b>几条实用的“小助记”</b><div><b>ow</b>：单音节词尾的 how/now/cow 读 <span class="ipa">/aʊ/</span>；know/show/grow/slow/blow 读 <span class="ipa">/oʊ/</span>。再看后面：-own 里 down/town/brown/crown 读 <span class="ipa">/aʊn/</span>，但 known/shown/grown/blown 读 <span class="ipa">/oʊn/</span>。<br><b>ie / ei</b>：“i 在 e 前，除非在 c 后”（believe / receive）只对 <span class="ipa">/iː/</span> 有效，且有 weird、seize、protein 等例外，别把它当成通用规则。<br><b>ea</b>：先猜 <span class="ipa">/iː/</span>；若是 head、bread、health 一类，则用词族记 <span class="ipa">/ɛ/</span>；great、break、steak 三个词单独记 <span class="ipa">/eɪ/</span>。</div></aside>
+<h4 id="hb-6.3">6.3 ough：不要试图用一条规则解决</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>读音类型</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td><span class="ipa">/oʊ/</span></td><td>though, dough, although</td></tr><tr><td><span class="ipa">/uː/</span></td><td>through</td></tr><tr><td><span class="ipa">/ɔ/</span></td><td>thought, bought, ought, brought</td></tr><tr><td><span class="ipa">/ʌf/</span></td><td>rough, tough, enough</td></tr><tr><td><span class="ipa">/ɔf/</span></td><td>cough, trough（常见美式）</td></tr><tr><td><span class="ipa">/aʊ/</span></td><td>bough</td></tr><tr><td>弱读/其他</td><td>thorough <span class="ipa">/ˈθɝoʊ/</span>, borough</td></tr></tbody></table></div>
+<aside class="co blue"><b>ough 的学习策略</b><div>把它当成“多个词族”，不要把 ough 当作一个固定元音组合。看到陌生 ough 词时，词典确认通常比硬猜更高效。</div></aside>
+<h4 id="hb-6.4">6.4 u / ue / ew：<span class="ipa">/uː/</span> 还是 <span class="ipa">/juː/</span>？</h4>
+<p>这一条有明确规律，值得单独记：</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>前面的辅音</b></th><th><b>读音</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>p, b, m, f, v, k, g, h（唇音、喉音）</td><td><span class="ipa">/juː/</span></td><td>pure, beauty, music, few, view, cute, argue, huge</td></tr><tr><td>l, r, <span class="ipa">ʃ</span>, <span class="ipa">ʒ</span>, t<span class="ipa">ʃ</span>, d<span class="ipa">ʒ</span>, j</td><td><span class="ipa">/uː/</span>（不带 /j/）</td><td>blue, rule, true, June, chew, flute</td></tr><tr><td>t, d, n, s, z, <span class="ipa">θ</span></td><td><span class="ipa">/uː/</span>（美式不带 /j/）</td><td>tune <span class="ipa">/tuːn/</span>, due, new, suit, student</td></tr></tbody></table></div>
+</div></section><section class="hbc" id="hb-7"><h3>7. R-controlled vowels：r 会重塑前面的元音</h3><div class="hbb">
+<div class="tw"><table class="stack"><thead><tr><th><b>拼写</b></th><th><b>常见美式读音</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>ar</td><td><span class="ipa">/ɑr/</span></td><td>car, park, star, large</td></tr><tr><td>or</td><td><span class="ipa">/ɔr/</span></td><td>short, sport, north, horse</td></tr><tr><td>er / ir / ur</td><td>重读常 <span class="ipa">/ɝ/</span></td><td>her, term / bird, first / turn, nurse</td></tr><tr><td>非重读 er / or / ar</td><td><span class="ipa">/ɚ/</span></td><td>teacher, doctor, sugar, calendar</td></tr><tr><td>air / are</td><td><span class="ipa">/ɛr/</span></td><td>hair, chair / care, share</td></tr><tr><td>eer / ear（近）</td><td><span class="ipa">/ɪr/</span></td><td>deer, cheer, engineer / hear, near, clear, year</td></tr><tr><td>ear（远）</td><td><span class="ipa">/ɝ/</span></td><td>learn, earth, early, search, heard</td></tr><tr><td>ear（其他）</td><td><span class="ipa">/ɛr/</span> 或 <span class="ipa">/ɑr/</span></td><td>bear, wear, pear（<span class="ipa">/ɛr/</span>）；heart（<span class="ipa">/ɑr/</span>）</td></tr><tr><td>ore / oar / oor</td><td><span class="ipa">/ɔr/</span></td><td>more, store, before / board, roar / door, floor</td></tr><tr><td>ire</td><td><span class="ipa">/aɪr/</span></td><td>fire, tired, wire, hire</td></tr><tr><td>ure（重读）</td><td><span class="ipa">/jʊr/</span></td><td>cure, pure</td></tr><tr><td>-ure（非重读）</td><td><span class="ipa">/ɚ/</span></td><td>picture <span class="ipa">/ˈpɪktʃɚ/</span>, future, nature, measure</td></tr></tbody></table></div>
+<h4 id="hb-7.1">7.1 两个重要的“拼写改读音”家族</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>结构</b></th><th><b>读音</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>wor-</td><td><span class="ipa">/wɝ/</span>（不是 <span class="ipa">/wɔr/</span>）</td><td>word, work, world, worse, worst, worm, worth, worship, worry</td></tr><tr><td>war-</td><td><span class="ipa">/wɔr/</span>（不是 <span class="ipa">/wɑr/</span>）</td><td>war, warm, warn, ward, quarter</td></tr></tbody></table></div>
+<p>规律：w 后面的元音往往被“带圆”，所以 war 里的 a 靠近 <span class="ipa">/ɔ/</span>，wor 里的 o 靠近 <span class="ipa">/ɝ/</span>。</p>
+<h4 id="hb-7.2">7.2 双写 rr 常使元音保持短音</h4>
+<p>VrrV 结构里的元音通常不是 r-controlled：carry <span class="ipa">/ˈkæri/</span>, mirror <span class="ipa">/ˈmɪrɚ/</span>, terrible <span class="ipa">/ˈtɛrəbəl/</span>, sorry <span class="ipa">/ˈsɑri/</span>。对比 care <span class="ipa">/kɛr/</span>, fire <span class="ipa">/faɪr/</span>：r 后面不再接发音元音时，才形成 r 音节。</p>
+<aside class="co blue"><b>美式英语重点</b><div>美式为 rhotic accent，r 通常实际发出来。因此 er/ir/ur 在重读音节里听起来非常接近；不要按字母分别想三个完全不同的元音。</div></aside>
+</div></section><section class="hbc" id="hb-8"><h3>8. 单个元音的特殊环境：规则之外还有“高频词族”</h3><div class="hbb">
+<div class="tw"><table class="stack"><thead><tr><th><b>结构</b></th><th><b>常见倾向</b></th><th><b>例词</b></th><th><b>注意</b></th></tr></thead><tbody><tr><td>a + ll / lk / lt</td><td>常向 <span class="ipa">/ɔ/</span> 靠近</td><td>all, call, talk, walk, salt, ball</td><td>不同美音可能与 <span class="ipa">/ɑ/</span> 合并</td></tr><tr><td>a 在 w / qu 后</td><td>不读普通 <span class="ipa">/æ/</span></td><td>want, wash, watch, water, quality, squash</td><td>wax, wag 等仍读 <span class="ipa">/æ/</span></td></tr><tr><td>a 在 lm / f 前</td><td><span class="ipa">/ɑ/</span> 或 <span class="ipa">/æ/</span></td><td>calm <span class="ipa">/kɑm/</span>, palm, father / half <span class="ipa">/hæf/</span></td><td>需整词记</td></tr><tr><td>-ild / -ind</td><td>长 i <span class="ipa">/aɪ/</span></td><td>child, wild, mild, find, mind, kind, blind</td><td>build <span class="ipa">/bɪld/</span>；wind 有同形异音</td></tr><tr><td>-old / -olt / -oll</td><td>长 o <span class="ipa">/oʊ/</span></td><td>old, cold, hold, gold, told, bold / bolt, colt / roll, toll, stroll</td><td>doll <span class="ipa">/dɑl/</span> 例外</td></tr><tr><td>-ost</td><td>多数长 o</td><td>most, post, host, ghost</td><td>cost, lost 例外</td></tr><tr><td>-oth</td><td>两读</td><td>both <span class="ipa">/boʊθ/</span> / cloth <span class="ipa">/klɔθ/</span>, moth</td><td>按词记</td></tr><tr><td>o 在 m / n / v / th 旁</td><td>常读 <span class="ipa">/ʌ/</span></td><td>come, some, son, ton, month, mother, brother, other, love, above, glove, cover, money, monkey, Monday, wonder, oven</td><td>常见解释：古代手写 u/m/n/v 笔画拥挤，常以 o 代 u</td></tr><tr><td>u 读 <span class="ipa">/ʊ/</span></td><td>不要一律 <span class="ipa">/ʌ/</span></td><td>put, push, pull, full, bull, bush, sugar, pudding, butcher, cushion</td><td>但 but, cut, much 读 <span class="ipa">/ʌ/</span></td></tr><tr><td>o 读 <span class="ipa">/uː/</span> 或 <span class="ipa">/ʊ/</span></td><td>少数高频词</td><td>do, to, who, two, tomb / wolf, woman <span class="ipa">/ˈwʊmən/</span></td><td>women <span class="ipa">/ˈwɪmɪn/</span></td></tr></tbody></table></div>
+<p>这些规律更适合按“词族”记忆，而不是升级成绝对规则。它们的价值在于：当普通闭音节规则读出来明显不对时，你会知道还有第二种高频可能。完整词表见附录。</p>
+</div></section><section class="hbc" id="hb-9"><h3>9. y、gh 和其他特殊拼写</h3><div class="hbb">
+<div class="tw"><table class="stack"><thead><tr><th><b>结构</b></th><th><b>常见行为</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>词尾 y（多音节）</td><td>常 <span class="ipa">/i/</span></td><td>happy, city, baby</td></tr><tr><td>词尾 y（单音节）</td><td>常 <span class="ipa">/aɪ/</span></td><td>my, try, fly</td></tr><tr><td>词中 y</td><td>可读 <span class="ipa">/ɪ/</span> 或 <span class="ipa">/aɪ/</span></td><td>gym, symbol；type, cycle</td></tr><tr><td>词首 y</td><td>辅音 /j/，不是元音</td><td>yes, yellow, young</td></tr><tr><td>igh</td><td>整体常 <span class="ipa">/aɪ/</span></td><td>night, light, right</td></tr><tr><td>gh</td><td>可不发音</td><td>though, through, high</td></tr><tr><td>gh</td><td>少数读 <span class="ipa">/f/</span></td><td>laugh, enough, rough</td></tr><tr><td>ew</td><td><span class="ipa">/uː/</span> 或 <span class="ipa">/juː/</span></td><td>grew, new, few</td></tr><tr><td>ue</td><td><span class="ipa">/uː/</span> 或 <span class="ipa">/juː/</span></td><td>blue, true, cue</td></tr><tr><td>uy / ye / eye</td><td><span class="ipa">/aɪ/</span></td><td>buy, guy, bye, eye</td></tr></tbody></table></div>
+<aside class="co orange"><b>不要逐字母拼 gh</b><div>night 不是“g+h 各发一个音”。把 igh 当整体更有效；rough/enough 则把 -ough 看成另一个词族。</div></aside>
+</div></section><section class="hbc" id="hb-10"><h3>10. 重音与弱读：多音节词真正的分水岭</h3><div class="hbb">
+<p>英语中非重读音节的元音经常弱化。即使拼写完全一样，重读位置变化也可能让元音明显改变。</p>
+<h4 id="hb-10.1">10.1 Schwa <span class="ipa">/ə/</span>：最常见的弱元音</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>单词</b></th><th><b>现象</b></th></tr></thead><tbody><tr><td>about <span class="ipa">/əˈbaʊt/</span></td><td>首音节 a 非重读 → <span class="ipa">/ə/</span></td></tr><tr><td>ago <span class="ipa">/əˈɡoʊ/</span></td><td>首音节 a → <span class="ipa">/ə/</span></td></tr><tr><td>banana <span class="ipa">/bəˈnænə/</span></td><td>首尾元音都弱化</td></tr><tr><td>support <span class="ipa">/səˈpɔrt/</span></td><td>首音节 u 弱化</td></tr><tr><td>sofa <span class="ipa">/ˈsoʊfə/</span></td><td>末尾 a 弱化</td></tr></tbody></table></div>
+<h4 id="hb-10.2">10.2 非重读不一定都是 <span class="ipa">/ə/</span></h4>
+<p>非重读元音还可能接近 <span class="ipa">/ɪ/</span> 或 <span class="ipa">/i/</span>。例如很多词尾 -y 是 <span class="ipa">/i/</span>；某些非重读 i/e 也常接近 <span class="ipa">/ɪ/</span>：begin <span class="ipa">/bɪˈɡɪn/</span>, decide <span class="ipa">/dɪˈsaɪd/</span>, return <span class="ipa">/rɪˈtɝn/</span>。因此正确思路是“非重读 = 可能弱化”，而不是“非重读 = 一律 <span class="ipa">/ə/</span>”。</p>
+<h4 id="hb-10.3">10.3 重音改变会带来元音改变</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>词</b></th><th><b>重音/元音变化</b></th></tr></thead><tbody><tr><td>PHOtograph <span class="ipa">/ˈfoʊtəɡræf/</span></td><td>第一音节重读，o 饱满读 <span class="ipa">/oʊ/</span></td></tr><tr><td>phoTOGraphy <span class="ipa">/fəˈtɑɡrəfi/</span></td><td>重音向后移动，首音节弱化为 <span class="ipa">/ə/</span></td></tr><tr><td>photoGRAPHic <span class="ipa">/ˌfoʊtəˈɡræfɪk/</span></td><td>重音再后移，graph 重读，-ic 读 <span class="ipa">/ɪk/</span></td></tr><tr><td>REcord (n.) / reCORD (v.)</td><td>名词/动词重音不同，元音随之变化</td></tr></tbody></table></div>
+<h4 id="hb-10.4">10.4 功能词的弱读形式</h4>
+<p>a、the、to、for、and 等功能词在句子里通常不重读，读成弱形式；这也是“教科书读音”与“实际口语”最明显的差别之一。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>词</b></th><th><b>强读（单独说/强调）</b></th><th><b>弱读（句中常见）</b></th></tr></thead><tbody><tr><td>the</td><td><span class="ipa">/ðiː/</span></td><td><span class="ipa">/ðə/</span>（元音前 <span class="ipa">/ði/</span>）</td></tr><tr><td>a / an</td><td><span class="ipa">/eɪ/</span> <span class="ipa">/æn/</span></td><td><span class="ipa">/ə/</span> <span class="ipa">/ən/</span></td></tr><tr><td>to</td><td><span class="ipa">/tuː/</span></td><td><span class="ipa">/tə/</span></td></tr><tr><td>for</td><td><span class="ipa">/fɔr/</span></td><td><span class="ipa">/fɚ/</span></td></tr><tr><td>of</td><td><span class="ipa">/ʌv/</span> 或 <span class="ipa">/ɑv/</span></td><td><span class="ipa">/əv/</span></td></tr><tr><td>and</td><td><span class="ipa">/ænd/</span></td><td><span class="ipa">/ən/</span></td></tr><tr><td>can</td><td><span class="ipa">/kæn/</span></td><td><span class="ipa">/kən/</span></td></tr><tr><td>at</td><td><span class="ipa">/æt/</span></td><td><span class="ipa">/ət/</span></td></tr><tr><td>was</td><td><span class="ipa">/wʌz/</span></td><td><span class="ipa">/wəz/</span></td></tr><tr><td>her</td><td><span class="ipa">/hɝ/</span></td><td><span class="ipa">/hɚ/</span></td></tr></tbody></table></div>
+<aside class="co blue"><b>多音节词优先级</b><div>如果你已经识别了字母组合，但读起来仍不自然，下一步不要继续“硬套拼写”，而要检查主重音在哪里（见第 11 章）。</div></aside>
+</div></section><section class="hbc" id="hb-11"><h3>11. 重音预测规则：在查词典之前先猜一遍</h3><div class="hbb">
+<p>重音位置有相当多的规律，掌握后猜对率会明显提高。每个多音节词有且只有一个主重音；重读元音饱满，其余元音容易弱化。</p>
+<h4 id="hb-11.1">11.1 三步找重音</h4>
+<ol><li><b>先看后缀</b>（11.3 表）：有些后缀自己带重音，有些把重音固定在前一个音节。</li><li><b>再看双音节词的词性</b>：名词、形容词多重读第一音节；动词多重读第二音节。</li><li><b>复合名词</b>重读第一部分（BLACKboard）；其余情况查词典，并把词记进错题本。</li></ol>
+<h4 id="hb-11.2">11.2 双音节词</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>类型</b></th><th><b>规律</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>名词 / 形容词</td><td>多重读第一音节</td><td>TEAcher, DOCtor, HAPpy, PREtty, TABle, MOTHer</td></tr><tr><td>动词</td><td>多重读第二音节</td><td>reLAX, deCIDE, beGIN, forGET, aCCEPT, rePORT</td></tr><tr><td>名词/动词同形</td><td>名词首重，动词尾重</td><td>REcord / reCORD, PREsent / preSENT, OBject / obJECT, INcrease / inCREASE</td></tr><tr><td>常见例外</td><td>借词、非重读前缀+重读词根</td><td>hoTEL, maCHINE, poLICE, guiTAR, baLLOON</td></tr></tbody></table></div>
+<h4 id="hb-11.3">11.3 后缀决定重音位置</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>后缀</b></th><th><b>重音落点</b></th><th><b>例词</b></th><th><b>例外/提醒</b></th></tr></thead><tbody><tr><td>-tion / -sion / -cian</td><td>紧挨后缀之前的音节</td><td>eduCAtion, deCIsion, muSIcian</td><td>几乎没有例外</td></tr><tr><td>-ic / -ical</td><td>后缀前一音节</td><td>ecoNOMic, hisTORical, eLECtric</td><td>POLitics, CATHolic, LUnatic 等</td></tr><tr><td>-ity</td><td>后缀前一音节</td><td>aBILity, poSSIbility, eLECTRICity</td><td>稳定</td></tr><tr><td>-ial / -ian / -ious / -eous</td><td>后缀前一音节</td><td>maTErial, iTALian, SERious, couRAgeous</td><td>稳定</td></tr><tr><td>-ee / -eer / -ese / -ette / -ique</td><td>后缀本身重读</td><td>employEE, engiNEER, JapaNESE, cigaRETTE, techNIQUE</td><td>coffee, committee 例外</td></tr><tr><td>-ate（三音节以上，动词）</td><td>倒数第三音节</td><td>EDucate, CELebrate, NAvigate</td><td>create 等短词不适用</td></tr><tr><td>中性后缀 -ful, -less, -ness, -ment, -ing, -ed, -ly, -er, -y</td><td>不改变词根重音</td><td>deVELop → deVELopment；HAPpy → HAPpiness</td><td>-ment 前的元音往往弱化</td></tr></tbody></table></div>
+<h4 id="hb-11.4">11.4 同一个词根，重音随词性变化</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>词族</b></th><th><b>重音与元音变化</b></th></tr></thead><tbody><tr><td>PHOtograph → phoTOGraphy → photoGRAPHic</td><td>重音随后缀向后移动，原重读元音依次弱化</td></tr><tr><td>eCONomy → ecoNOMic → eCONomist</td><td>economy 和 economist 重音都在 -con-，只有 economic 后移到 -nom-</td></tr><tr><td>DEMocrat → deMOCracy → democRATic</td><td>同一词根出现三种重音位置</td></tr></tbody></table></div>
+<aside class="co orange"><b>诚实的提醒</b><div>这些规律预测的是“大多数”。借词（hotel, police）、专有名词和部分高频词是例外。规则的价值是让你猜得更准、更快发现错在哪，不是取代词典。</div></aside>
+</div></section><section class="hbc" id="hb-12"><h3>12. 词缀、词尾与词形变化</h3><div class="hbb">
+<h4 id="hb-12.1">12.1 -ing：双写辅音 vs 保留长音</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>原词</b></th><th><b>变化</b></th><th><b>为什么</b></th></tr></thead><tbody><tr><td>hop → hopping</td><td>双写 p</td><td>保持 hop 的短 o，不让它看起来像 hope</td></tr><tr><td>run → running</td><td>双写 n</td><td>保持短 u</td></tr><tr><td>hope → hoping</td><td>去掉 final e</td><td>原本 o_e 的长音仍保留</td></tr><tr><td>make → making</td><td>去掉 final e</td><td>a 仍读 <span class="ipa">/eɪ/</span></td></tr><tr><td>ride → riding</td><td>去掉 final e</td><td>i 仍读 <span class="ipa">/aɪ/</span></td></tr></tbody></table></div>
+<h4 id="hb-12.2">12.2 高频后缀与非重读词尾</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>词尾</b></th><th><b>常见读法</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>-tion</td><td><span class="ipa">/ʃən/</span></td><td>nation, station, education</td></tr><tr><td>-sion</td><td><span class="ipa">/ʒən/</span> 或 <span class="ipa">/ʃən/</span></td><td>vision, decision, tension</td></tr><tr><td>-cian</td><td><span class="ipa">/ʃən/</span></td><td>musician, technician</td></tr><tr><td>-age</td><td><span class="ipa">/ɪdʒ/</span></td><td>village, message, image, package</td></tr><tr><td>-ate（名词/形容词）</td><td><span class="ipa">/ət/</span> 或 <span class="ipa">/ɪt/</span></td><td>private, climate, accurate；separate（形容词）</td></tr><tr><td>-ate（动词）</td><td><span class="ipa">/eɪt/</span></td><td>create, educate；separate（动词）</td></tr><tr><td>-ive</td><td><span class="ipa">/ɪv/</span></td><td>active, native, positive</td></tr><tr><td>-ity</td><td><span class="ipa">/əti/</span></td><td>ability, quality, city</td></tr><tr><td>-ous</td><td><span class="ipa">/əs/</span></td><td>famous, nervous, serious</td></tr><tr><td>-ment / -ness / -ful</td><td><span class="ipa">/mənt/</span> <span class="ipa">/nəs/</span> <span class="ipa">/fəl/</span></td><td>movement, kindness, careful</td></tr><tr><td>-al</td><td><span class="ipa">/əl/</span></td><td>normal, final</td></tr><tr><td>-en / -on / -an</td><td><span class="ipa">/ən/</span></td><td>listen, lemon, person, human</td></tr><tr><td>-er / -or / -ar</td><td><span class="ipa">/ɚ/</span>（美）</td><td>teacher, actor, sugar</td></tr><tr><td>-ary（美）</td><td>常 <span class="ipa">/ɛri/</span></td><td>library, dictionary, necessary</td></tr><tr><td>-y（多音节）</td><td><span class="ipa">/i/</span></td><td>happy, easy, family</td></tr></tbody></table></div>
+<h4 id="hb-12.3">12.3 -ed 的三种读法（词尾元音 <span class="ipa">/ɪ/</span> 的来源）</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>前一个音</b></th><th><b>-ed 读法</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td><span class="ipa">/t/</span>、<span class="ipa">/d/</span></td><td><span class="ipa">/ɪd/</span>（多一个音节）</td><td>wanted <span class="ipa">/ˈwɑntɪd/</span>, needed <span class="ipa">/ˈniːdɪd/</span>, decided</td></tr><tr><td>清辅音 /p k f s <span class="ipa">ʃ</span> t<span class="ipa">ʃ</span> <span class="ipa">θ</span>/</td><td><span class="ipa">/t/</span></td><td>stopped <span class="ipa">/stɑpt/</span>, looked, laughed, missed, washed, watched</td></tr><tr><td>浊辅音和元音</td><td><span class="ipa">/d/</span></td><td>played <span class="ipa">/pleɪd/</span>, called, opened, loved, stayed</td></tr></tbody></table></div>
+<p>少数形容词中 -ed 读 <span class="ipa">/ɪd/</span>：naked, wicked, beloved, rugged（按词记）。</p>
+<h4 id="hb-12.4">12.4 -s / -es 的三种读法</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>前一个音</b></th><th><b>-s 读法</b></th><th><b>例词</b></th></tr></thead><tbody><tr><td>/s z <span class="ipa">ʃ</span> <span class="ipa">ʒ</span> t<span class="ipa">ʃ</span> d<span class="ipa">ʒ</span>/</td><td><span class="ipa">/ɪz/</span>（多一个音节）</td><td>buses <span class="ipa">/ˈbʌsɪz/</span>, watches, judges, roses, washes</td></tr><tr><td>清辅音 /p t k f <span class="ipa">θ</span>/</td><td><span class="ipa">/s/</span></td><td>cups, cats, books, laughs</td></tr><tr><td>浊辅音和元音</td><td><span class="ipa">/z/</span></td><td>dogs <span class="ipa">/dɔɡz/</span>, boys, plays, bags</td></tr></tbody></table></div>
+<h4 id="hb-12.5">12.5 “词根相同”也不保证元音永远不变</h4>
+<p>派生词可能改变重音，从而导致元音弱化或改变（见 11.4）。学习较长词时，最好把 base word + suffix 一起观察，而不是把每个元音字母逐个硬拼。</p>
+</div></section><section class="hbc" id="hb-13"><h3>13. 拼写本身有时无法唯一决定发音</h3><div class="hbb">
+<h4 id="hb-13.1">13.1 同形异音词（heteronyms）</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>拼写</b></th><th><b>读法 1</b></th><th><b>读法 2</b></th></tr></thead><tbody><tr><td>read</td><td><span class="ipa">/riːd/</span> 现在时</td><td><span class="ipa">/rɛd/</span> 过去时</td></tr><tr><td>live</td><td><span class="ipa">/lɪv/</span> “居住”</td><td><span class="ipa">/laɪv/</span> “现场的/活的”</td></tr><tr><td>wind</td><td><span class="ipa">/wɪnd/</span> “风”</td><td><span class="ipa">/waɪnd/</span> “缠绕”</td></tr><tr><td>bow</td><td><span class="ipa">/boʊ/</span> “弓”</td><td><span class="ipa">/baʊ/</span> “鞠躬”</td></tr><tr><td>tear</td><td><span class="ipa">/tɪr/</span> “眼泪”</td><td><span class="ipa">/tɛr/</span> “撕裂”</td></tr><tr><td>lead</td><td><span class="ipa">/liːd/</span> “带领”</td><td><span class="ipa">/lɛd/</span> “铅”</td></tr><tr><td>row</td><td><span class="ipa">/roʊ/</span> “一排；划船”</td><td><span class="ipa">/raʊ/</span> “争吵”</td></tr><tr><td>close</td><td><span class="ipa">/kloʊs/</span> “近的”</td><td><span class="ipa">/kloʊz/</span> “关闭”</td></tr><tr><td>minute</td><td><span class="ipa">/ˈmɪnɪt/</span> “分钟”</td><td><span class="ipa">/maɪˈnuːt/</span> “微小的”</td></tr><tr><td>wound</td><td><span class="ipa">/wuːnd/</span> “伤口；使受伤”</td><td><span class="ipa">/waʊnd/</span> wind 的过去式</td></tr><tr><td>does</td><td><span class="ipa">/dʌz/</span> “做（第三人称）”</td><td><span class="ipa">/doʊz/</span> “母鹿（复数）”</td></tr><tr><td>polish / Polish</td><td><span class="ipa">/ˈpɑlɪʃ/</span> “擦亮”</td><td><span class="ipa">/ˈpoʊlɪʃ/</span> “波兰的”</td></tr></tbody></table></div>
+<p>这类词说明：有时必须依赖词义和句子语境；任何纯拼写规则都不可能解决 100% 的发音。</p>
+<h4 id="hb-13.2">13.2 美式口音的几个特点</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>现象</b></th><th><b>美式读法</b></th><th><b>说明</b></th></tr></thead><tbody><tr><td>hot/lot 的 o</td><td><span class="ipa">/ɑ/</span></td><td>嘴张大，舌位低</td></tr><tr><td>go/home 的 o</td><td><span class="ipa">/oʊ/</span></td><td>双元音，嘴唇收圆</td></tr><tr><td>car/bird 的 r</td><td>r 发出来</td><td>元音带 r 音色（<span class="ipa">/ɑr/</span>、<span class="ipa">/ɝ/</span>）</td></tr><tr><td>bath/class 一类 a</td><td><span class="ipa">/æ/</span></td><td>和 cat 里的 a 同音</td></tr><tr><td>tune/new 的 u</td><td><span class="ipa">/uː/</span></td><td>不带 /j/</td></tr><tr><td>caught/cot</td><td>很多美音已合并</td><td>是否合并因地区而异，练习时可统一读 <span class="ipa">/ɑ/</span> 或 <span class="ipa">/ɔ/</span>，保持一致即可</td></tr><tr><td>either/neither</td><td><span class="ipa">/ˈiːðɚ/</span></td><td>也有少数人读 <span class="ipa">/ˈaɪðɚ/</span></td></tr></tbody></table></div>
+<aside class="co blue"><b>本手册默认</b><div>示例全部使用通用美式英语（General American）。选一种口音坚持练，比两种混着练效果好。</div></aside>
+</div></section><section class="hbc" id="hb-14"><h3>14. 易混元音对：怎么听、怎么发</h3><div class="hbb">
+<p>对中文母语者来说，很多元音是“中文里没有的区别”，光靠拼写规则不够，还要训练耳朵和嘴型。下面的口型描述是经验性的近似，最终以音频为准。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>对比</b></th><th><b>最小对立词</b></th><th><b>区别要点</b></th><th><b>拼写线索</b></th></tr></thead><tbody><tr><td><span class="ipa">/iː/</span> vs <span class="ipa">/ɪ/</span></td><td>sheep–ship, seat–sit, leave–live, feel–fill</td><td><span class="ipa">/iː/</span> 嘴角向两侧拉开、肌肉绷紧、时间长；<span class="ipa">/ɪ/</span> 放松、短而轻，<b>不是</b>中文“衣”。区别主要在“紧/松”，不只是长短。</td><td>ee/ea/e_e 多为 <span class="ipa">/iː/</span>；闭音节 i 多为 <span class="ipa">/ɪ/</span></td></tr><tr><td><span class="ipa">/uː/</span> vs <span class="ipa">/ʊ/</span></td><td>pool–pull, fool–full, Luke–look, suit–soot</td><td><span class="ipa">/uː/</span> 嘴唇明显收圆前伸、紧；<span class="ipa">/ʊ/</span> 嘴唇略圆、放松、短，<b>不是</b>中文“乌”。</td><td>oo 要按词族：food 类 <span class="ipa">/uː/</span>，book 类 <span class="ipa">/ʊ/</span>；put, full 读 <span class="ipa">/ʊ/</span></td></tr><tr><td><span class="ipa">/æ/</span> vs <span class="ipa">/ɛ/</span></td><td>bad–bed, man–men, pan–pen, sad–said</td><td><span class="ipa">/æ/</span> 下巴放低、嘴张大、略向两侧拉，像“诶”和“啊”之间；<span class="ipa">/ɛ/</span> 开口中等，较短。</td><td>a 闭音节 <span class="ipa">/æ/</span>；e 闭音节 <span class="ipa">/ɛ/</span>；ea (head) <span class="ipa">/ɛ/</span></td></tr><tr><td><span class="ipa">/ɪ/</span> vs <span class="ipa">/ɛ/</span></td><td>pin–pen, bit–bet, lid–led, sit–set</td><td><span class="ipa">/ɪ/</span> 开口小，舌位高；<span class="ipa">/ɛ/</span> 开口更大。</td><td>i 闭音节 <span class="ipa">/ɪ/</span>；e 闭音节 <span class="ipa">/ɛ/</span></td></tr><tr><td><span class="ipa">/ʌ/</span> vs <span class="ipa">/ɑ/</span></td><td>cup–cop, luck–lock, duck–dock, cut–cot</td><td><span class="ipa">/ʌ/</span> 短促，嘴半开，舌放松居中；<span class="ipa">/ɑ/</span> 嘴张大，舌位低、靠后。</td><td>u 多为 <span class="ipa">/ʌ/</span>；o 闭音节多为 <span class="ipa">/ɑ/</span>，但 love/come/month 的 o 是 <span class="ipa">/ʌ/</span></td></tr><tr><td><span class="ipa">/eɪ/</span> vs <span class="ipa">/ɛ/</span></td><td>late–let, pain–pen, wait–wet, tale–tell</td><td><span class="ipa">/eɪ/</span> 是双元音：从 <span class="ipa">/e/</span> 滑向 <span class="ipa">/ɪ/</span>，更长；<span class="ipa">/ɛ/</span> 是短单元音。</td><td>VCe / ai / ay → <span class="ipa">/eɪ/</span></td></tr><tr><td><span class="ipa">/oʊ/</span> vs <span class="ipa">/ɔ/</span></td><td>boat–bought, low–law, so–saw, cold–called</td><td><span class="ipa">/oʊ/</span> 双元音，嘴唇收圆并滑向 <span class="ipa">/ʊ/</span>；<span class="ipa">/ɔ/</span> 单元音，嘴较张。</td><td>oa / ow / o_e → <span class="ipa">/oʊ/</span>；aw/au/all → <span class="ipa">/ɔ/</span></td></tr><tr><td><span class="ipa">/ɝ/</span> vs <span class="ipa">/ɔr/</span></td><td>fur–four, word–ward, heard–hoard</td><td><span class="ipa">/ɝ/</span> 不圆唇，舌面抬起；<span class="ipa">/ɔr/</span> 先圆唇再带 r。</td><td>wor- → <span class="ipa">/ɝ/</span>；war- / or → <span class="ipa">/ɔr/</span></td></tr><tr><td><span class="ipa">/aʊ/</span> vs <span class="ipa">/oʊ/</span></td><td>now–no, town–tone</td><td><span class="ipa">/aʊ/</span> 从大开口滑向 <span class="ipa">/ʊ/</span>；<span class="ipa">/oʊ/</span> 从圆唇 <span class="ipa">/o/</span> 起步。</td><td>ow 要按词族</td></tr></tbody></table></div>
+<aside class="co green"><b>最小对立词训练法（每天 5 分钟）</b><div>① 选一对（如 sheep–ship），从词典或 Forvo 听 3 遍；<br>② 闭眼听别人随机读，判断是哪一个（可以请朋友读，或用 YouGlish 找真实例句）；<br>③ 自己各读 5 遍并录音，和原音对比嘴型与时长；<br>④ 把每对词放进短句里读，例如 “Please leave.” / “I live here.”，再换另一个词重读。</div></aside>
+</div></section><section class="hbc" id="hb-15"><h3>15. 完整判断树：看到陌生单词时按这个顺序走</h3><div class="hbb">
+<ol><li>先确认是不是专有名词、外来词或明显特殊拼写。如果是，降低“规则必然正确”的预期。</li><li>圈出所有元音字母（a/e/i/o/u，以及可能作元音的 y）。</li><li>先找多字母元音组合：ai/ay, ee/ea, oa, oo, ou/ow, oi/oy, igh, eigh, ew/ue, ie/ei/ey/ui 等，多音值的按词族。</li><li>找 r-controlled 结构：ar/or/er/ir/ur，以及 air/ear/eer/ore/ire/ure，别忘了 wor-、war- 两个家族。</li><li>检查词尾 e：它是真正的 VCe，还是在 have/give/race/huge 里做别的工作（见 5.3 失效清单）？</li><li>对多音节词先划分音节：优先识别前后缀、复合词、consonant-le，再尝试 VCV/VCCV；看到双写辅音，前一个元音多读短音。</li><li><b>找主重音</b>：按第 11 章三步（后缀 → 词性 → 复合词），猜不出就先标记，稍后查词典。</li><li>判断每个重读音节是开音节还是闭音节：开放 → 倾向长音；闭合 → 倾向短音。</li><li>检查高频特殊词族：a+ll/lk，w/qu+a，-ind/-ild，-old/-olt，o 在 m/n/v/th 旁，put/push/full 等（见附录）。</li><li>非重读音节：警惕 <span class="ipa">/ə/</span>、<span class="ipa">/ɪ/</span>、<span class="ipa">/i/</span>、<span class="ipa">/ɚ/</span>，并检查词尾（-tion/-ate/-ive/-ous/-ed/-s，见第 12 章）。</li><li>如果同一拼写存在多个合法读音（read/live/wind/tear 等），用词义和语境决定。</li><li>仍不确定，查词典：先看重音符号 <span class="ipa">ˈ</span>，再看 IPA，最后听录音；读错的词记进错题本（第 20 章）。</li></ol>
+<aside class="co blue"><b>压缩口诀</b><div>先找组合和 R → 再看尾 e → 再切音节 → 先猜重音 → 判断开/闭 → 查特殊词族与例外 → 看词尾和弱读 → 最后用词典验证。</div></aside>
+</div></section><section class="hbc" id="hb-16"><h3>16. 30 个逐词拆解：从规则词到真实英语</h3><div class="hbb">
+<p>从规则词到弱读、词尾和高频例外。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>#</b></th><th><b>词</b></th><th><b>读音（美）</b></th><th><b>判断过程</b></th></tr></thead><tbody><tr><td>1</td><td><b>cat</b></td><td><span class="ipa">/kæt/</span></td><td>单音节，无组合、无 r、无 final e → 闭音节 → a <span class="ipa">/æ/</span>。</td></tr><tr><td>2</td><td><b>name</b></td><td><span class="ipa">/neɪm/</span></td><td>a + m + e → VCe → a <span class="ipa">/eɪ/</span>。</td></tr><tr><td>3</td><td><b>home</b></td><td><span class="ipa">/hoʊm/</span></td><td>o + m + e → VCe → o <span class="ipa">/oʊ/</span>。</td></tr><tr><td>4</td><td><b>rain</b></td><td><span class="ipa">/reɪn/</span></td><td>先识别 ai → <span class="ipa">/eɪ/</span>。</td></tr><tr><td>5</td><td><b>book</b></td><td><span class="ipa">/bʊk/</span></td><td>oo 是多音值组合；此词属于 <span class="ipa">/ʊ/</span> 词族。</td></tr><tr><td>6</td><td><b>food</b></td><td><span class="ipa">/fuːd/</span></td><td>oo 在此属于 <span class="ipa">/uː/</span> 词族。</td></tr><tr><td>7</td><td><b>bird</b></td><td><span class="ipa">/bɝd/</span></td><td>ir → r-controlled → 美式通常 <span class="ipa">/ɝ/</span>。</td></tr><tr><td>8</td><td><b>teacher</b></td><td><span class="ipa">/ˈtiːtʃɚ/</span></td><td>ea → <span class="ipa">/iː/</span>（先猜 <span class="ipa">/iː/</span>）；词尾非重读 er → <span class="ipa">/ɚ/</span>；名词，重音首音节。</td></tr><tr><td>9</td><td><b>tiger</b></td><td><span class="ipa">/ˈtaɪɡɚ/</span></td><td>VCV 先试 ti-ger → ti- 开音节 → i <span class="ipa">/aɪ/</span>。</td></tr><tr><td>10</td><td><b>river</b></td><td><span class="ipa">/ˈrɪvɚ/</span></td><td>相似拼写但实际 riv-er → 第一音节闭合 → i <span class="ipa">/ɪ/</span>。</td></tr><tr><td>11</td><td><b>little</b></td><td><span class="ipa">/ˈlɪtəl/</span></td><td>consonant-le：lit-tle；双写 t → 第一音节闭合 → i <span class="ipa">/ɪ/</span>。</td></tr><tr><td>12</td><td><b>about</b></td><td><span class="ipa">/əˈbaʊt/</span></td><td>首音节非重读 a → <span class="ipa">/ə/</span>；ou → <span class="ipa">/aʊ/</span>；重音在第二音节。</td></tr><tr><td>13</td><td><b>happy</b></td><td><span class="ipa">/ˈhæpi/</span></td><td>hap-py；双写 p → a <span class="ipa">/æ/</span>；词尾 y → <span class="ipa">/i/</span>。</td></tr><tr><td>14</td><td><b>night</b></td><td><span class="ipa">/naɪt/</span></td><td>igh 整体 → <span class="ipa">/aɪ/</span>；gh 不单独发音。</td></tr><tr><td>15</td><td><b>have</b></td><td><span class="ipa">/hæv/</span></td><td>末尾 e 不是“长音 e”（避免词尾 v）；a 仍 <span class="ipa">/æ/</span>。</td></tr><tr><td>16</td><td><b>love</b></td><td><span class="ipa">/lʌv/</span></td><td>o 在 v 旁读 <span class="ipa">/ʌ/</span>；final e 主要满足拼写结构。</td></tr><tr><td>17</td><td><b>wanted</b></td><td><span class="ipa">/ˈwɑntɪd/</span></td><td>w+a 环境，a 读 <span class="ipa">/ɑ/</span>；-ed 在 <span class="ipa">/t/</span> 后读 <span class="ipa">/ɪd/</span>，增加一个音节。</td></tr><tr><td>18</td><td><b>photography</b></td><td><span class="ipa">/fəˈtɑɡrəfi/</span></td><td>先找重音：-graphy 类词重音在 -tog-；其余音节弱化为 <span class="ipa">/ə/</span>；词尾 y <span class="ipa">/i/</span>。</td></tr><tr><td>19</td><td><b>read</b></td><td><span class="ipa">/riːd/</span> <span class="ipa">/rɛd/</span></td><td>必须结合时态：现在时 <span class="ipa">/riːd/</span>，过去时 <span class="ipa">/rɛd/</span>。</td></tr><tr><td>20</td><td><b>through</b></td><td><span class="ipa">/θruː/</span></td><td>ough 属特殊词族；此词 <span class="ipa">/uː/</span>。</td></tr><tr><td>21</td><td><b>business</b></td><td><span class="ipa">/ˈbɪznəs/</span></td><td>拼写 usi 读 <span class="ipa">/ɪz/</span>，实际两个音节；非重读 -ness → <span class="ipa">/nəs/</span>。</td></tr><tr><td>22</td><td><b>education</b></td><td><span class="ipa">/ˌɛdʒəˈkeɪʃən/</span></td><td>-tion 前一音节 ca 重读 → <span class="ipa">/eɪ/</span>；du 读 <span class="ipa">/dʒə/</span>；次重音在首音节。</td></tr><tr><td>23</td><td><b>important</b></td><td><span class="ipa">/ɪmˈpɔrtənt/</span></td><td>重音在 por；or → <span class="ipa">/ɔr/</span>；首音节弱读 <span class="ipa">/ɪ/</span>；-ant → <span class="ipa">/ənt/</span>。</td></tr><tr><td>24</td><td><b>beautiful</b></td><td><span class="ipa">/ˈbjuːtəfəl/</span></td><td>eau 整体读 <span class="ipa">/juː/</span>（外来拼写）；-ful → <span class="ipa">/fəl/</span>。</td></tr><tr><td>25</td><td><b>women</b></td><td><span class="ipa">/ˈwɪmɪn/</span></td><td>拼写 o 读 <span class="ipa">/ɪ/</span>；单数 woman <span class="ipa">/ˈwʊmən/</span> 里是 <span class="ipa">/ʊ/</span>，两者都按词记。</td></tr><tr><td>26</td><td><b>vegetable</b></td><td><span class="ipa">/ˈvɛdʒtəbəl/</span></td><td>第二个 e 常被省略，实际 3 个音节；consonant-le 末尾弱读。</td></tr><tr><td>27</td><td><b>comfortable</b></td><td><span class="ipa">/ˈkʌmftɚbəl/</span></td><td>o 在 m 旁 → <span class="ipa">/ʌ/</span>；中间音节弱读甚至省略；consonant-le 弱读。</td></tr><tr><td>28</td><td><b>country</b></td><td><span class="ipa">/ˈkʌntri/</span></td><td>ou → <span class="ipa">/ʌ/</span> 词族；词尾 y → <span class="ipa">/i/</span>。</td></tr><tr><td>29</td><td><b>journey</b></td><td><span class="ipa">/ˈdʒɝni/</span></td><td>our 在此读 <span class="ipa">/ɝ/</span>；词尾 ey → <span class="ipa">/i/</span>。</td></tr><tr><td>30</td><td><b>student</b></td><td><span class="ipa">/ˈstuːdənt/</span></td><td>u 在 t/d/n 后读 <span class="ipa">/uː/</span>（美式不带 /j/）；非重读 -ent → <span class="ipa">/ənt/</span>。</td></tr></tbody></table></div>
+</div></section><section class="hbc" id="hb-17"><h3>17–18. 分级练习与答案</h3><div class="hbb">
+<p>105 个练习词和答案在网页的“练习”页里，可以边练边看答案。</p><p><button class="play" data-view="practice">去练习</button></p>
+</div></section><section class="hbc" id="hb-19"><h3>19. 不确定时如何查词典：只看 3 件事</h3><div class="hbb">
+<ol><li>看主重音符号 <span class="ipa">/ˈ/</span>：它出现在重读音节前。例如 computer <span class="ipa">/kəmˈpjuːtɚ/</span>，先知道重音在第二音节。</li><li>看目标元音的 IPA，而不是试图把整行音标一次背下来。比如只确认 ea 在这个词里究竟是 <span class="ipa">/iː/</span>、<span class="ipa">/ɛ/</span> 还是 <span class="ipa">/eɪ/</span>。</li><li>听一遍录音，重点听“重读音节是否清楚、非重读音节是否弱化”。规则负责预测，录音负责校准。</li></ol>
+<aside class="co green"><b>最值得建立的习惯</b><div>每当你读错一个词，不要只记“这个词这么读”，再加一句原因：它属于哪个结构？是正常规则、词族例外、重音弱化，还是拼写本身有多个合法读音？这句“原因”才是以后能迁移到新词的东西。</div></aside>
+<h4 id="hb-19.1">19.1 工具与设置</h4>
+<div class="tw"><table class="stack"><thead><tr><th><b>工具</b></th><th><b>用法要点</b></th></tr></thead><tbody><tr><td>Cambridge Dictionary</td><td>每个词有 UK / US 两种音标和录音；只点 US</td></tr><tr><td>Oxford Learner's Dictionaries</td><td>提供 US 音标与录音，例句多</td></tr><tr><td>Merriam-Webster</td><td>美式词典，但音标用自己的符号体系（不是 IPA），只用来听录音</td></tr><tr><td>Forvo</td><td>真人母语者录音，适合人名、地名和冷僻词</td></tr><tr><td>YouGlish</td><td>输入单词，播放它在真实视频里的读法，适合练弱读和语流</td></tr></tbody></table></div>
+<aside class="co orange"><b>注意口音一致</b><div>本手册用美式音标。如果词典默认显示英式音标，请切到 US，否则会出现符号对不上的困惑。</div></aside>
+</div></section><section class="hbc" id="hb-20"><h3>20. 四周学习计划与错题本</h3><div class="hbb">
+<p>每天 15 分钟比周末突击 2 小时更有效。每天固定三件事：<b>判断 5 个词（5 分钟）→ 词典验证（5 分钟）→ 朗读并录音（5 分钟）</b>。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>周</b></th><th><b>学什么</b></th><th><b>练什么</b></th><th><b>自测标准</b></th></tr></thead><tbody><tr><td>第 1 周</td><td>第 1–5 章：音标总表、六类音节、音节划分、silent e</td><td>第 17 章 A、C 组；每天 5 个新词做结构判断</td><td>A 组 15 词不看答案，能说出结构，正确率 ≥ 90%</td></tr><tr><td>第 2 周</td><td>第 6–9 章：元音组合、r 音节、特殊环境</td><td>B 组；整理 ea/oo/ou/ow 词族卡片；H 组前 5 个</td><td>B 组正确率 ≥ 85%；ea 三种读音各举 3 个词</td></tr><tr><td>第 3 周</td><td>第 10–12 章：弱读、重音预测、词尾</td><td>F 组、G 组；每天标 5 个词的重音再查词典</td><td>F 组重音位置全对 8/10 以上；-ed/-s 三种读法各举 3 个词</td></tr><tr><td>第 4 周</td><td>第 13–14 章：同形异音、易混音；附录例外词表</td><td>D、E、H 组；最小对立词训练</td><td>D、E 组 ≥ 80%；<span class="ipa">/iː/</span>-<span class="ipa">/ɪ/</span>、<span class="ipa">/uː/</span>-<span class="ipa">/ʊ/</span> 两对能听辨</td></tr></tbody></table></div>
+<h4 id="hb-20.1">20.1 错题本模板</h4>
+<p>每读错一个词，只记一行。重点是“原因类型”这一列，它决定你该回哪一章复习。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>词</b></th><th><b>我读成</b></th><th><b>正确读音</b></th><th><b>原因类型</b></th><th><b>同类词（用于类比）</b></th></tr></thead><tbody><tr><td>river</td><td><span class="ipa">/ˈraɪvɚ/</span></td><td><span class="ipa">/ˈrɪvɚ/</span></td><td>VCV 闭合（第 4 章）</td><td>visit, limit, city</td></tr><tr><td>love</td><td><span class="ipa">/loʊv/</span></td><td><span class="ipa">/lʌv/</span></td><td>o 在 v 旁读 <span class="ipa">/ʌ/</span>（第 8 章）</td><td>come, month, glove</td></tr><tr><td>wor- 类</td><td><span class="ipa">/wɔrd/</span></td><td><span class="ipa">/wɝd/</span></td><td>wor- 家族（第 7 章）</td><td>work, world, worse</td></tr><tr><td>（你的词）</td><td></td><td></td><td></td><td></td></tr><tr><td>（你的词）</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="tw"><table class="stack"><thead><tr><th><b>原因类型（统一用这几个标签）</b></th></tr></thead><tbody><tr><td>① 结构判断错（开闭音节/VCe/组合）　② 词族例外　③ 重音找错　④ 弱读没读出来　⑤ 拼写多音值　⑥ 口音差异</td></tr></tbody></table></div>
+<aside class="co blue"><b>怎么复习错题本</b><div>每周日把本周的错题按“原因类型”分组，同一类里挑一个词写成例句，大声读 3 遍。如果某一类错得最多，就回到对应章节重读那一章，而不是继续刷新词。</div></aside>
+</div></section><section class="hbc" id="hb-21"><h3>21. 一页速查：真正需要反复看的内容</h3><div class="hbb">
+<div class="tw"><table class="stack"><thead><tr><th><b>看到什么</b></th><th><b>优先判断</b></th><th><b>例子</b></th></tr></thead><tbody><tr><td>ai/ay, ee, oa, oi/oy, igh...</td><td>先按元音组合</td><td>rain, green, boat, boy, night</td></tr><tr><td>ea, oo, ou, ow, ie, ei...</td><td>多音值组合：按词族</td><td>head/great；book/food；house/soup</td></tr><tr><td>ar/or/er/ir/ur...</td><td>r-controlled</td><td>park, short, bird, turn</td></tr><tr><td>wor- / war-</td><td>分别读 <span class="ipa">/wɝ/</span> 与 <span class="ipa">/wɔr/</span></td><td>work, world / warm, war</td></tr><tr><td>V+C+e</td><td>先尝试长音</td><td>name, time, home</td></tr><tr><td>have/give/love/come...</td><td>检查 final e 是否在做其他工作</td><td>不要机械长音化</td></tr><tr><td>VCV</td><td>先试开放，再尝试闭合</td><td>tiger vs river</td></tr><tr><td>双写辅音</td><td>前面元音读短音</td><td>diner vs dinner</td></tr><tr><td>VCCV</td><td>常在两辅音之间切</td><td>rabbit, picnic</td></tr><tr><td>consonant + le</td><td>从末尾往前数三字母切</td><td>table, little</td></tr><tr><td>多音节词</td><td>先猜重音（后缀 → 词性 → 复合词）</td><td>eduCAtion, TEAcher, beGIN</td></tr><tr><td>非重读音节</td><td>警惕 <span class="ipa">/ə/</span>、<span class="ipa">/ɪ/</span>、<span class="ipa">/i/</span>、<span class="ipa">/ɚ/</span></td><td>about, banana, happy, teacher</td></tr><tr><td>词尾 -ed / -s</td><td>看前一个音：<span class="ipa">/ɪd/</span> <span class="ipa">/t/</span> <span class="ipa">/d/</span>；<span class="ipa">/ɪz/</span> <span class="ipa">/s/</span> <span class="ipa">/z/</span></td><td>wanted, stopped, played；buses, cats, dogs</td></tr><tr><td>w/qu + a；a+ll/lk</td><td>检查特殊环境</td><td>want, wash, all, talk</td></tr><tr><td>o 在 m/n/v/th 旁</td><td>常读 <span class="ipa">/ʌ/</span></td><td>come, month, love, mother</td></tr><tr><td>-ind/-ild/-old/-olt</td><td>检查高频长音词族</td><td>find, child, cold, bolt</td></tr><tr><td>u + 辅音 + 闭音节</td><td>多数 <span class="ipa">/ʌ/</span>；put/push/full 是 <span class="ipa">/ʊ/</span></td><td>cup, but / put, full</td></tr><tr><td>u / ew / ue</td><td>按前面的辅音判断 <span class="ipa">/uː/</span> 或 <span class="ipa">/juː/</span></td><td>blue, rule / cute, music</td></tr><tr><td>ough</td><td>几乎必须按词族/词典</td><td>though, through, rough, bough</td></tr><tr><td>同形异音</td><td>必须用语境</td><td>read, live, wind, tear</td></tr></tbody></table></div>
+<aside class="co blue"><b>最终口诀</b><div>先找组合，再看 R；再看尾 e，再切音节；先猜重音，判断开闭；特殊词族和例外最后检查。</div></aside>
+</div></section><section class="hbc" id="hb-22"><h3>22. 你真正需要记住的 10 条</h3><div class="hbb">
+<ol><li>元音字母没有固定读音，结构比单个字母更重要。</li><li>闭音节倾向短音；开音节和典型 VCe 倾向长音。</li><li>元音组合和 r-controlled 的优先级高于普通开闭音节。</li><li>多音节词不会划音节，就很难正确应用开闭音节规则；双写辅音是“闭音节信号”。</li><li>VCV 只能“先尝试”，不是硬规则：tiger 和 river 就是经典对比。</li><li>非重读元音经常弱化，所以拼写看起来“不守规则”常常其实是重音问题。</li><li>重音有规律可循：后缀 → 词性 → 复合词。预测不准时，查词典并记下原因。</li><li>ea/oo/ou/ow/ough 等必须按高频词族记；不要强迫它们只有一个音。</li><li>-ed 和 -s 的读法由前一个音决定，不由字母决定。</li><li>自然拼读负责高概率预测；词典和录音负责最终确认；错题本负责让错误只犯一次。</li></ol>
+<aside class="co green"><b>学习目标</b><div>看到陌生词时，不是“蒙一个音”，而是能说出你的判断依据。</div></aside>
+</div></section><section class="hbc" id="hb-app"><h3>附录：高频例外词表（按词族整理，可打印）</h3><div class="hbb">
+<p>这些词用规则预测容易出错，建议整族记忆。每个词族都用“例词 + 读音”的形式，读的时候带着读音一起大声念。</p>
+<div class="tw"><table class="stack"><thead><tr><th><b>词族</b></th><th><b>词与读音</b></th></tr></thead><tbody><tr><td>o 读 <span class="ipa">/ʌ/</span>（m/n/v/th 旁）</td><td>come <span class="ipa">/kʌm/</span>, some, done, none, one <span class="ipa">/wʌn/</span>, once, son, ton, month <span class="ipa">/mʌnθ/</span>, mother <span class="ipa">/ˈmʌðɚ/</span>, brother, other, another, love, above, glove, cover, discover, money <span class="ipa">/ˈmʌni/</span>, monkey, Monday, wonder, oven, govern, company, comfort</td></tr><tr><td>o_e 读 <span class="ipa">/uː/</span></td><td>move <span class="ipa">/muːv/</span>, prove <span class="ipa">/pruːv/</span>, lose <span class="ipa">/luːz/</span>, whose <span class="ipa">/huːz/</span></td></tr><tr><td>a 在 w / qu 后</td><td>want, wash, watch, water, swan, swamp, wallet, was <span class="ipa">/wʌz/</span>, what <span class="ipa">/wʌt/</span>, quality, quantity, squad, squash</td></tr><tr><td>a 读 <span class="ipa">/ɑ/</span></td><td>father <span class="ipa">/ˈfɑðɚ/</span>, calm, palm, spa, drama, pasta, lava</td></tr><tr><td>-ind / -ild（长 i）</td><td>kind, find, mind, blind, behind, remind, grind, child, wild, mild（例外：wind 名词 <span class="ipa">/wɪnd/</span>）</td></tr><tr><td>-old / -olt / -oll（长 o）</td><td>old, cold, hold, gold, told, bold, fold, bolt, colt, jolt, roll, toll, stroll（例外：doll <span class="ipa">/dɑl/</span>）</td></tr><tr><td>-ost</td><td>most, post, host, ghost（例外：cost, lost）</td></tr><tr><td>u 读 <span class="ipa">/ʊ/</span></td><td>put, push, pull, full, bull, bush, sugar <span class="ipa">/ˈʃʊɡɚ/</span>, pudding, butcher, cushion</td></tr><tr><td>o 读 <span class="ipa">/ʊ/</span> 或 <span class="ipa">/uː/</span></td><td>woman <span class="ipa">/ˈwʊmən/</span>, wolf <span class="ipa">/wʊlf/</span>；do <span class="ipa">/duː/</span>, to, who, two, tomb</td></tr><tr><td>ea 读 <span class="ipa">/ɛ/</span></td><td>head, bread, dead, breath, health, heavy, ready, steady, weather, feather, instead, measure, pleasure, treasure, sweat, threat</td></tr><tr><td>ea 读 <span class="ipa">/eɪ/</span></td><td>great, break, steak</td></tr><tr><td>ea + r</td><td>hear <span class="ipa">/hɪr/</span>, near, clear；bear <span class="ipa">/bɛr/</span>, wear, pear；learn <span class="ipa">/lɝn/</span>, earth, early, search；heart <span class="ipa">/hɑrt/</span></td></tr><tr><td>oo 读 <span class="ipa">/ʌ/</span></td><td>blood <span class="ipa">/blʌd/</span>, flood <span class="ipa">/flʌd/</span></td></tr><tr><td>ou 读 <span class="ipa">/ʌ/</span></td><td>young, country, touch, couple, double, trouble, enough, cousin, southern, rough, tough</td></tr><tr><td>ou 读 <span class="ipa">/ʊ/</span></td><td>could, would, should</td></tr><tr><td>ou 读 <span class="ipa">/uː/</span></td><td>soup, group, through, youth</td></tr><tr><td>ie / ei 例外</td><td>friend <span class="ipa">/frɛnd/</span>；their <span class="ipa">/ðɛr/</span>, heir；height <span class="ipa">/haɪt/</span>；weird <span class="ipa">/wɪrd/</span>；seize <span class="ipa">/siːz/</span></td></tr><tr><td>ui</td><td>fruit, juice, suit <span class="ipa">/uː/</span>；build, guilt, guitar, circuit <span class="ipa">/ɪ/</span></td></tr><tr><td>ough</td><td>though, dough <span class="ipa">/oʊ/</span>；through <span class="ipa">/uː/</span>；thought, bought, ought <span class="ipa">/ɔ/</span>；rough, tough, enough <span class="ipa">/ʌf/</span>；cough <span class="ipa">/ɔf/</span>；bough <span class="ipa">/aʊ/</span></td></tr><tr><td>wor- / war-</td><td>word, work, world, worse, worth, worry <span class="ipa">/wɝ/</span>；war, warm, warn, quarter <span class="ipa">/wɔr/</span></td></tr><tr><td>其他单词</td><td>said <span class="ipa">/sɛd/</span>, says <span class="ipa">/sɛz/</span>, any <span class="ipa">/ˈɛni/</span>, many <span class="ipa">/ˈmɛni/</span>, again <span class="ipa">/əˈɡɛn/</span>, bury <span class="ipa">/ˈbɛri/</span>, busy <span class="ipa">/ˈbɪzi/</span>, business <span class="ipa">/ˈbɪznəs/</span>, guess <span class="ipa">/ɡɛs/</span>, guide <span class="ipa">/ɡaɪd/</span>, guy <span class="ipa">/ɡaɪ/</span>, tongue <span class="ipa">/tʌŋ/</span>, colonel <span class="ipa">/ˈkɝnəl/</span>, women <span class="ipa">/ˈwɪmɪn/</span></td></tr></tbody></table></div>
+<aside class="co blue"><b>怎么用这张表</b><div>不要一次背完。每周挑 3–4 个词族，每个词族选 3 个词写例句；读错的词放进第 20 章的错题本。背词族时请带着读音一起读，避免只记字形。</div></aside>
+</div></section>
+<!-- handbook:end -->
+ </div></div>
+</section>
+</main>
+<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。单词读音由你设备上的浏览器朗读，元音由网页合成，不同设备音色不同。</div></footer>
+<script>
+{
+/* ---------- 元音（手册第 2 章写法） ---------- */
+const V={
+'iː':{t:'长、紧的“衣”。嘴角往两边拉开像微笑，舌头抬高靠前，肌肉绷紧、声音拉长。',sp:'ee, ea, e_e, ie, ey',ex:['see','eat','need','team'],cf:[['sheep','ship'],['seat','sit'],['feel','fill'],['leap','lip']],cue:'ee / ea / e_e 多为 iː；闭音节里的 i 多为 ɪ。区别主要在紧和松，不只是长短。'},
+'i':{t:'词尾或不重读的 i，比 iː 短、轻、不用力。happy、city 末尾就是它。',sp:'词尾 y, ey, ie',ex:['happy','city','baby','easy'],cf:[]},
+'ɪ':{t:'短而松。嘴比 iː 张得稍大，肌肉放松，一发就收，不是中文拉长的“衣”。',sp:'i, y, ui',ex:['sit','big','gym','build'],cf:[['ship','sheep'],['sit','seat'],['pin','pen'],['bit','bet']],cue:'闭音节 i → ɪ；ui 在 build、guilt 里也读 ɪ。'},
+'ɛ':{t:'嘴张开约一指宽，嘴角微向两边，短促。有的词典写成 e。',sp:'e, ea, a（many）',ex:['bed','head','said','many'],cf:[['bed','bad'],['men','man'],['pen','pin'],['let','late'],['tell','tale']],cue:'闭音节 e → ɛ；head 类的 ea 也读 ɛ。'},
+'æ':{t:'下巴放低、嘴张大，嘴角往两边扯，介于“诶”和“啊”之间。比 ɛ 张得大得多。',sp:'a',ex:['cat','bad','hand','class'],cf:[['bad','bed'],['man','men'],['pan','pen'],['sad','said'],['cap','cup']],cue:'闭音节 a → æ；美音 bath、class、ask 也读 æ。'},
+'ʌ':{t:'嘴半开，完全放松，短促的“啊”，舌头放在中间。只在重读音节。',sp:'u, o, ou',ex:['cup','love','young','money'],cf:[['cup','cop'],['luck','lock'],['duck','dock'],['cut','cot']],cue:'u 多为 ʌ；love、come、month 里 o 也读 ʌ。'},
+'ə':{t:'最轻最弱的“呃”。嘴巴、舌头都完全放松，一带而过。只在不重读的音节——很多词读不地道，就是把它读成了满音。',sp:'任何不重读的元音字母',ex:['about','sofa','banana','support'],cf:[],cue:'和 ʌ 的区别主要是轻重：ʌ 重读，ə 不重读。'},
+'ɑ':{t:'嘴张到最大，舌头放低往后，开阔的“啊”。有的词典写成 ɑː。',sp:'o, a',ex:['hot','father','box','want'],cf:[['cop','cup'],['lock','luck'],['dock','duck'],['cot','caught']],cue:'美音闭音节 o（hot、box）读 ɑ；w 后的 a（want、wash）也常读 ɑ。'},
+'ɔ':{t:'嘴唇收圆、略向前，舌头靠后。很多美国人读得接近 ɑ（cot 和 caught 同音），选一种读法保持一致即可。',sp:'au, aw, all, ough, o',ex:['thought','all','saw','long'],cf:[['law','low'],['bought','boat'],['saw','so'],['called','cold']],cue:'aw / au / all → ɔ；oa / ow / o_e → oʊ。'},
+'ʊ':{t:'嘴唇微圆、放松，短促。不是中文的“乌”，不要撅嘴。',sp:'oo, u, ou',ex:['book','put','could','good'],cf:[['full','fool'],['pull','pool'],['look','luke'],['soot','suit']],cue:'oo 按词族：book 类 ʊ、food 类 uː；put、full 的 u 读 ʊ。'},
+'uː':{t:'嘴唇收小收圆往前突，舌后部抬高，肌肉紧、声音拉长。',sp:'oo, ue, ew, u_e, ui',ex:['food','blue','rule','fruit'],cf:[['fool','full'],['pool','pull'],['luke','look'],['suit','soot']],cue:'u / ew / ue 在 p b m f v k g h 后读 juː（cute、music），在 t d n s l r 后读 uː（tune、rule）。'},
+'ɝ':{t:'重读的带 r 元音：嘴唇不圆，舌头往后缩或卷起。er、ir、ur 在美音里几乎一样。',sp:'er, ir, ur, wor-, ear',ex:['bird','turn','her','work'],cf:[['fur','four'],['word','ward'],['heard','hoard'],['hurt','heart']],cue:'wor- → ɝ（word、work）；war- 和 or → ɔr。'},
+'ɚ':{t:'不重读的带 r 弱音，一带而过。',sp:'不重读的 er, or, ar, -ure',ex:['teacher','doctor','sugar','picture'],cf:[],cue:'美音的 r 要发出来，但这里很轻。'},
+'eɪ':{t:'双元音：从 e 滑向 ɪ，要滑到位。只读出 e 就变成别的词了。',sp:'a_e, ai, ay, eigh, ea',ex:['day','cake','rain','eight'],cf:[['late','let'],['pain','pen'],['wait','wet'],['tale','tell']],cue:'VCe / ai / ay → eɪ。'},
+'aɪ':{t:'双元音：从张大嘴的 a 滑向 ɪ，比中文“爱”更饱满。',sp:'i_e, y, igh, ie',ex:['time','my','night','pie'],cf:[['buy','boy'],['tie','toy'],['file','foil']]},
+'ɔɪ':{t:'双元音：从圆唇的 ɔ 滑向 ɪ。',sp:'oy, oi',ex:['boy','coin','voice','join'],cf:[['boy','buy'],['toy','tie'],['foil','file']]},
+'aʊ':{t:'双元音：从大开口的 a 滑向 ʊ，最后嘴唇收圆。',sp:'ow, ou',ex:['now','house','out','down'],cf:[['now','no'],['town','tone'],['loud','load']],cue:'ow 要按词族：now、town 读 aʊ；snow、know 读 oʊ。'},
+'oʊ':{t:'双元音：从圆唇的 o 滑向 ʊ。不是单个“欧”，要有滑动。',sp:'o, o_e, ow, oa',ex:['go','home','snow','boat'],cf:[['boat','bought'],['low','law'],['so','saw'],['cold','called'],['no','now']],cue:'oa / ow / o_e → oʊ；aw / au / all → ɔ。'}
+};
+const VA={IY:'iː',IH:'ɪ',EH:'ɛ',AE:'æ',AA:'ɑ',AO:'ɔ',UH:'ʊ',UW:'uː',EY:'eɪ',AY:'aɪ',OY:'ɔɪ',AW:'aʊ',OW:'oʊ'};
+const C={
+'p':['P','pen'],'b':['B','bed'],'t':['T','top'],'d':['D','dog'],'k':['K','cat'],'ɡ':['G','go'],
+'f':['F','fish'],'v':['V','very','上齿轻咬下唇，振动声带。不是 w——w 不碰嘴唇。',[['vest','west'],['vine','wine'],['very','wary']]],
+'θ':['TH','think','舌尖放在上下齿之间轻轻吹气，不振动。别读成 s 或 f。',[['think','sink'],['thick','sick'],['mouth','mouse'],['three','free']]],
+'ð':['DH','this','舌尖放在上下齿之间，振动声带。别读成 z 或 d。',[['then','zen'],['they','day'],['breathe','breeze']]],
+'s':['S','see'],'z':['Z','zoo'],
+'ʃ':['SH','she','嘴唇略圆向前，舌面抬起，比 s 更“厚”。',[['she','see'],['ship','sip'],['shoe','sue']]],
+'ʒ':['ZH','vision'],'h':['HH','hat'],'tʃ':['CH','chair'],'dʒ':['JH','job'],
+'m':['M','man'],'n':['N','no','舌尖顶上齿龈，气从鼻子出。和 l 不能混。',[['night','light'],['no','low'],['knee','lee']]],
+'ŋ':['NG','sing','舌根顶软腭，气从鼻子出，结尾不要加 g 音。',[['sing','sin'],['thing','thin'],['rang','ran']]],
+'l':['L','light','舌尖顶住上齿龈，气从两侧出。词尾的 l 舌尖也要抬。',[['light','right'],['light','night'],['lead','read']]],
+'r':['R','red','舌尖往后卷但不碰上颚，嘴唇略圆。美音里元音后的 r 也要发出来。',[['right','light'],['read','lead'],['rice','lice']]],
+'w':['W','we','嘴唇收圆突出再迅速放开，不碰牙齿。',[['west','vest'],['wine','vine']]],
+'j':['Y','yes']
+};
+const CA={};for(const k in C)CA[C[k][0]]=k;
+const vsym=p=>{const b=p.replace(/\d/,''),s=p.match(/\d/)[0];
+ if(b==='AH')return s==='0'?'ə':'ʌ';if(b==='ER')return s==='0'?'ɚ':'ɝ';if(b==='IY'&&s==='0')return 'i';return VA[b]};
+const parse=pr=>pr.split(' ').map(p=>{const s=p.match(/\d/);return s?{v:1,sym:vsym(p),st:+s[0]}:{v:0,sym:CA[p]||p.toLowerCase()}});
+const OK2=new Set(['pr','br','tr','dr','kr','ɡr','fr','θr','ʃr','pl','bl','kl','ɡl','fl','sl','sp','st','sk','sm','sn','sw','tw','kw','dw','pj','bj','kj','fj','mj','hj']);
+const ipaStr=ph=>{const out=ph.map(p=>p.sym);ph.forEach((p,i)=>{if(!(p.v&&p.st>0))return;const cons=[];for(let k=i-1;k>=0&&!ph[k].v;k--)cons.unshift(k);
+ const L=cons.length,sy=k=>ph[cons[L-k]].sym;let j;if(L===0)j=i;else if(L>=3&&sy(3)==='s'&&OK2.has(sy(2)+sy(1))&&['p','t','k'].includes(sy(2)))j=cons[L-3];else if(L>=2&&OK2.has(sy(2)+sy(1)))j=cons[L-2];else j=cons[L-1];
+ const nv=ph.filter(x=>x.v).length;if(nv>1&&(p.st===1||nv>2))out[j]=(p.st===1?'ˈ':'ˌ')+out[j]});return '/'+out.join('')+'/'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const IC='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+
+/* ---------- 拼写线索：附录例外词表 + 第 5、13 章 ---------- */
+const EX={};
+const fam=(words,note,ch)=>words.split(' ').forEach(w=>{(EX[w]=EX[w]||[]).push([note,ch])});
+fam('come some done none one once son ton month mother brother other another love above glove cover discover money monkey monday wonder oven govern company comfort','o 在 m / n / v / th 旁读 ʌ 的词族（高频，整族记）','8');
+fam('move prove lose whose','o_e 在这里读 uː，不是 oʊ（VCe 失效）','5.3');
+fam('have','词尾 e 只是为了不让词以 v 结尾，a 仍读 æ','5.2');
+fam('give','词尾 e 只是为了不让词以 v 结尾，i 仍读 ɪ','5.2');
+fam('are were there where gone','功能词，词尾 e 不让元音变长，整词记','5.3');
+fam('want wash watch water swan swamp wallet quality quantity squad squash','a 在 w / qu 后不读 æ，常读 ɑ','8');
+fam('was what','was /wʌz/、what /wʌt/ 单独记','附录');
+fam('father calm palm spa drama pasta lava','a 读 ɑ 的少数词，整词记','8');
+fam('kind find mind blind behind remind grind child wild mild','-ind / -ild 读长 i：aɪ','8');
+fam('old cold hold gold told bold fold bolt colt jolt roll toll stroll','-old / -olt / -oll 读长 o：oʊ','8');
+fam('doll','例外：不跟 -oll 词族，读 /dɑl/','8');
+fam('most post host ghost','-ost 多读长 o：oʊ','8');
+fam('cost lost','-ost 的例外，o 不读 oʊ','8');
+fam('put push pull full bull bush sugar pudding butcher cushion','u 读 ʊ 的词族，不要读成 ʌ','8');
+fam('woman wolf','o 读 ʊ，整词记','8');
+fam('do to who two tomb','o 读 uː，整词记','8');
+fam('women','o 读 ɪ：/ˈwɪmɪn/；单数 woman 是 ʊ','附录');
+fam('head bread dead breath health heavy ready steady weather feather instead measure pleasure treasure sweat threat','ea 读 ɛ 的词族（不是 iː）','6.2');
+fam('great break steak','ea 读 eɪ——只有这三个','6.2');
+fam('blood flood','oo 读 ʌ——只有这两个','6.2');
+fam('young country touch couple double trouble enough cousin southern','ou 读 ʌ 的词族','6.2');
+fam('could would should','ou 读 ʊ','6.2');
+fam('soup group youth','ou 读 uː','6.2');
+fam('friend','ie 例外：读 ɛ','6.2');
+fam('their heir','ei 例外：读 ɛr','6.2');
+fam('height','eigh 例外：读 aɪ','6.1');
+fam('weird seize','ei 读 iː，“i 在 e 前”规则的例外','6.2');
+fam('build guilt guitar circuit','ui 读 ɪ','6.2');
+fam('fruit juice suit cruise bruise','ui 读 uː','6.2');
+fam('though dough although','ough 读 oʊ','6.3');
+fam('through','ough 读 uː','6.3');
+fam('thought bought ought brought','ough 读 ɔ','6.3');
+fam('rough tough enough','ough 读 ʌf','6.3');
+fam('cough trough','ough 读 ɔf','6.3');
+fam('bough','ough 读 aʊ','6.3');
+fam('said says any many again bury busy business guess guide guy tongue colonel','高频不规则词，整词记','附录');
+fam('read live wind bow tear lead row close minute wound does polish','同形异音：拼写一样，按词义读法不同','13.1');
+fam('heart','ear 例外：读 ɑr','7');
+fam('hotel machine police guitar balloon','借词：重音在后，不按“名词首重”','11.2');
+
+/* 规则：[拼写正则, 音标里要出现的片段, 说明, 章节] */
+const R=[
+[/^wor/,['wɝ'],'wor- 家族读 wɝ，不是 wɔr','7.1'],
+[/^(war|quar)/,['ɔr'],'war- 家族读 wɔr：w 让 a 变圆','7.1'],
+[/ough/,[''],'ough 有 6 种读法，只能按词族记（though / through / thought / rough / cough / bough）','6.3'],
+[/eigh/,['eɪ'],'eigh 读 eɪ','6.1'],
+[/igh/,['aɪ'],'igh 整体读 aɪ，gh 不发音','6.1'],
+[/air|are\b|are$/,['ɛr'],'air / are 读 ɛr','7'],
+[/eer/,['ɪr'],'eer 读 ɪr','7'],
+[/ear/,['ɪr'],'ear（近）读 ɪr：hear、near、clear','7'],
+[/ear/,['ɝ'],'ear（远）读 ɝ：learn、earth、early','7'],
+[/ear/,['ɛr'],'ear 读 ɛr：bear、wear、pear','7'],
+[/(ore|oar|oor)/,['ɔr'],'ore / oar / oor 读 ɔr','7'],
+[/ire/,['aɪr','aɪɚ'],'ire 读 aɪr','7'],
+[/ure$/,['ɚ'],'不重读的 -ure 读 ɚ（picture、nature）','7'],
+[/ure/,['jʊr'],'重读的 ure 读 jʊr（cure、pure）','7'],
+[/(ai|ay)/,['eɪ'],'ai / ay 读 eɪ','6.1'],
+[/ee/,['iː'],'ee 读 iː，很稳定','6.1'],
+[/ea(?!r)/,['iː'],'ea 先猜 iː（eat、sea、team）','6.2'],
+[/ea(?!r)/,['ɛ'],'ea 的另一个词族读 ɛ（head、bread、health）','6.2'],
+[/oa/,['oʊ'],'oa 读 oʊ','6.1'],
+[/oo(?!r)/,['uː'],'oo 的 uː 词族：food、moon、school','6.2'],
+[/oo(?!r)/,['ʊ'],'oo 的 ʊ 词族：book、look、good','6.2'],
+[/(oi|oy)/,['ɔɪ'],'oi / oy 读 ɔɪ','6.1'],
+[/(au|aw)/,['ɔ','ɑ'],'au / aw 读 ɔ（不少美音接近 ɑ）','6.1'],
+[/ou(?!gh)/,['aʊ'],'ou 的 aʊ 词族：out、house、sound','6.2'],
+[/ow/,['aʊ'],'ow 读 aʊ：now、town、brown（另一族 snow、know 读 oʊ）','6.2'],
+[/ow/,['oʊ'],'ow 读 oʊ：snow、know、window（另一族 now、town 读 aʊ）','6.2'],
+[/ie/,['aɪ'],'ie 读 aɪ：pie、tie、cried','6.2'],
+[/ie/,['iː'],'ie 读 iː：field、piece、believe','6.2'],
+[/ei(?!gh)/,['iː'],'ei 读 iː：receive、ceiling','6.2'],
+[/ei(?!gh)/,['eɪ'],'ei 读 eɪ：vein、reign','6.2'],
+[/[pbmfvkgh](ew|ue|u)/,['juː','jʊ'],'u / ew / ue 在 p b m f v k g h 后读 juː（cute、music、few）','6.4'],
+[/(ew|ue)/,['uː'],'ew / ue 在 t d n s l r 后读 uː，美音不带 j（new、blue）','6.4'],
+[/ar(?!r|[aeiouy])/,['ɑr'],'ar 读 ɑr','7'],
+[/or(?!r|[aeiouy])/,['ɔr'],'or 读 ɔr','7'],
+[/(er|ir|ur)(?!r|[aeiouy])/,['ɝ'],'er / ir / ur 重读时都读 ɝ，美音里几乎一样','7'],
+[/(er|or|ar)s?$/,['ɚ'],'词尾不重读的 er / or / ar 读 ɚ','7'],
+[/[aeiou](rr)[aeiouy]/,['ær','ɛr','ɪr','ɑr'],'双写 rr 让前面的元音保持短音，不算 r 音节（carry、mirror、sorry）','7.2'],
+[/(alk|all|alt)/,['ɔ','ɑ'],'a + ll / lk / lt 读 ɔ（部分美音接近 ɑ）','8'],
+[/i(nd|ld)$/,['aɪ'],'-ind / -ild 读长 i：aɪ','8'],
+[/o(ld|lt|ll)$/,['oʊ'],'-old / -olt / -oll 读长 o：oʊ','8'],
+[/(tion|cian)$/,['ʃən'],'-tion / -cian 读 ʃən，重音在它前面一个音节','12.2'],
+[/sion$/,['ʒən','ʃən'],'-sion 读 ʒən 或 ʃən，重音在它前面一个音节','12.2'],
+[/age$/,['ɪdʒ'],'不重读的 -age 读 ɪdʒ（village、message）','12.2'],
+[/ive$/,['ɪv'],'-ive 读 ɪv（active、native）','12.2'],
+[/ous$/,['əs'],'-ous 读 əs','12.2'],
+[/.{3,}ity$/,['əti','ɪti'],'-ity 读 əti，重音在它前面一个音节','11.3'],
+[/(ment|ness|ful)$/,['mənt','nəs','fəl'],'-ment / -ness / -ful 弱读，不改变词根重音','12.2'],
+[/[^aeiou]y$/,['i'],'多音节词词尾 y 读短 i','9'],
+[/^[^aeiou]*y$/,['aɪ'],'单音节词尾 y 读 aɪ（my、try、fly）','9'],
+[/[td]ed$/,['ɪd'],'-ed 在 t / d 后读 ɪd，多一个音节','12.3'],
+[/[^td]ed$/,['t'],'-ed 在清辅音后读 t','12.3'],
+[/[^td]ed$/,['d'],'-ed 在浊辅音和元音后读 d','12.3'],
+[/(ses|zes|shes|ches|ges|xes)$/,['ɪz'],'-es 在 s z ʃ tʃ dʒ 后读 ɪz，多一个音节','12.4']
+];
+const ENDS=new Set(['12.3','12.4']);
+const ruleHits=(w,ph)=>{const flat=ph.map(p=>p.sym).join('');const out=[];
+ for(const [re,need,txt,ch] of R){if(!re.test(w))continue;
+  if(ENDS.has(ch)){const last=ph[ph.length-1].sym,two=ph.slice(-2).map(p=>p.sym).join('');
+   if(need[0]==='ɪd'?two==='ɪd':need[0]==='ɪz'?two==='ɪz':last===need[0]&&!(two==='ɪd'))out.push([txt,ch]);continue}
+  if(need.some(n=>n===''||flat.includes(n)))out.push([txt,ch])}
+ /* VCe */
+ const m=w.match(/(^|[^aeiou])([aeiou])[^aeiouyrw]e$/);
+ if(m){const exp={a:['eɪ'],e:['iː'],i:['aɪ'],o:['oʊ'],u:['uː','juː']}[m[2]];const st=ph.filter(p=>p.v);const lastV=st[st.length-1];
+  if(lastV&&exp.includes(lastV.sym))out.unshift([`VCe：词尾的 e 不发音，让前面的 ${m[2]} 读长音 ${lastV.sym}（接近字母名）`,'5.1']);
+  else if(lastV&&lastV.st>0)out.unshift([`词尾有 e，但 ${m[2]} 没有读长音——这个 e 在做别的事，属于例外`,'5.2'])}
+ /* 双写辅音 */
+ const d=w.match(/^[^aeiou]*([aeiou])(bb|dd|ff|gg|mm|nn|pp|tt|zz|ll|ss|cc)/);const fv=ph.find(p=>p.v);
+ if(d&&fv&&['ɪ','ɛ','æ','ɑ','ʌ','ʊ'].includes(fv.sym))out.push([`双写 ${d[2]} 是闭音节信号，前面的 ${d[1]} 读短音 ${fv.sym}`,'4.2']);
+ if(/o(m|n|v|th)/.test(w)&&flat.includes('ʌ')&&!/ou|oo/.test(w))out.push(['o 在 m / n / v / th 旁常读 ʌ','8']);
+ if(/(^|[^aeiou])u(sh|ll|t$|g)/.test(w)&&flat.includes('ʊ')&&!/oo|ou/.test(w))out.push(['u 读 ʊ（put、push、full 词族）','8']);
+ /* VCV */
+ const vv=w.match(/^[^aeiou]*([aeiou])([^aeiouwyrx])([aeiou])/);
+ if(vv&&!(vv.index+vv[0].length===w.length&&vv[3]==='e')&&fv&&fv.st===1&&ph.filter(p=>p.v).length>1){const c1=vv[1],cs=vv[2],tail=w.slice(vv[0].length-1);
+  const fi=ph.indexOf(fv),lab=fi>0&&ph[fi-1].sym==='j'?'juː':fv.sym;
+  if(['eɪ','iː','aɪ','oʊ','uː'].includes(fv.sym))out.push([`VCV：先把 ${cs} 划到后面（${w.slice(0,vv[0].length-2)}-${cs}${tail}），第一个音节开放，${c1} 读长音 ${lab}`,'4.1']);
+  else if(['ɪ','ɛ','æ','ɑ','ʌ'].includes(fv.sym))out.push([`VCV，但这里第一个音节是闭合的（${w.slice(0,vv[0].length-1)}-${tail}），${c1} 读短音 ${fv.sym}。VCV 只是“先试开放”，不是硬规则`,'4.1'])}
+ if(flat.includes('ə'))out.push(['不重读的元音弱化成 ə（about、banana）——拼写看起来“不守规则”，常常是重音问题','10.1']);
+ const num=c=>parseFloat(c)||99;out.sort((x,y)=>num(x[1])-num(y[1]));
+ const seen=new Set();return out.filter(([t])=>!seen.has(t)&&seen.add(t))};
+
+/* ---------- 字母和元音对齐 ---------- */
+const DIG=new Set(['ai','ay','ee','ea','oa','oo','ou','ow','oi','oy','au','aw','ew','ue','ie','ei','ey','ui','igh','eigh','ough','augh','eau','oe','uy','ye','aye','eye']);
+const isVL=(w,i)=>{const c=w[i];if('aeiou'.includes(c)){if(c==='u'&&i>0&&(w[i-1]==='q'||(w[i-1]==='g'&&i+1<w.length&&'aeiouy'.includes(w[i+1]))))return false;return true}
+ if(c==='y')return i>0&&!(i+1<w.length&&'aeiou'.includes(w[i+1]));return false};
+const groups=w=>{const G=[],n=w.length;let i=0;while(i<n){if(!isVL(w,i)){i++;continue}let j=i;while(j<n&&isVL(w,j))j++;
+ if(w.slice(j,j+2)==='gh'&&/(i|ei|ou|au)$/.test(w.slice(i,j)))j+=2;
+ else if(w[j]==='w'&&!(j+1<n&&'aeiouy'.includes(w[j+1]))&&/[oae]$/.test(w.slice(i,j)))j++;
+ G.push({s:i,e:j});i=j}return G};
+const align=(w,ph)=>{if(!/^[a-z]+$/.test(w))return null;const VI=ph.map((p,i)=>p.v?i:-1).filter(i=>i>=0);let G=groups(w);const t=g=>w.slice(g.s,g.e);
+ const tail2=ph.slice(-2).map(p=>p.sym).join('');
+ while(G.length>VI.length){const k=G.findIndex(g=>{const a=w.slice(g.e);return t(g)==='e'&&g.s>0&&!isVL(w,g.s-1)&&/^(ly|ment|ments|ful|ness|less|s|d|)$/.test(a)&&!((a==='s'&&tail2==='ɪz')||(a==='d'&&(tail2==='ɪd'||tail2==='əd')))});if(k<0)break;G.splice(k,1)}
+ while(G.length<VI.length){let k=G.findIndex(g=>g.e-g.s>=2&&!DIG.has(t(g)));if(k<0)k=G.findIndex(g=>['ea','ie','ue','oe'].includes(t(g)));if(k<0)break;const g=G[k];G.splice(k,1,{s:g.s,e:g.s+1},{s:g.s+1,e:g.e})}
+ if(G.length!==VI.length)return null;
+ const M=G.map((g,k)=>({s:g.s,e0:g.e,e:g.e,vi:VI[k]}));
+ for(const m of M){const sy=ph[m.vi].sym;if((sy==='ɝ'||sy==='ɚ')&&w[m.e]==='r'){m.e++;if(w[m.e]==='r')m.e++}}
+ const L=M[M.length-1];if(t(G[G.length-1])==='e'&&L.e0===w.length&&L.s>0&&!isVL(w,L.s-1)&&!['ə','i','iː'].includes(ph[L.vi].sym))return null;
+ return M};
+const target=(ph,M)=>M.find(m=>ph[m.vi].st===1)||M[0];
+const fkey=(w,m)=>{const gt=w.slice(m.s,m.e0),after=w.slice(m.e0),cons=after.match(/^[^aeiouy]*/)[0],rest=after.slice(cons.length);
+ if(gt.length>=2)return gt+'|'+(cons[0]==='r'?'r':'');
+ const c=cons===''?'0':cons[0]==='r'?'r':(rest==='e'&&cons.length===2&&cons[1]==='l'&&cons[0]!=='l')?'Cle':cons.length>=2?'CC':'C';
+ return gt+'|'+c+'|'+(rest===''?'#':(c==='C'&&/^e[sd]?$/.test(rest))?'e#':'V')};
+const fdesc=k=>{const [g,c,tl]=k.split('|');if(tl===undefined)return c==='r'?`${g} + r`:`${g}`;
+ if(c==='r')return `${g} + r`;if(c==='0')return `${g} 后面直接跟元音`;
+ if(c==='Cle')return `${g} + 辅音 + le（consonant-le）`;if(c==='CC')return `${g} + 两个辅音（闭音节信号）`;
+ return tl==='e#'?`${g} + 辅音 + 词尾 e（VCe）`:tl==='#'?`${g} + 辅音结尾（闭音节）`:`${g} + 一个辅音 + 元音（VCV）`};
+let RK=[];
+const family=(w,ph,M)=>{const m=target(ph,M),key=fkey(w,m),sym=ph[m.vi].sym,gt=w.slice(m.s,m.e0);const B={};
+ for(const c of RK){if(c===w||!c.includes(gt))continue;const p2=parse(DB[c][2][0]),M2=align(c,p2);if(!M2)continue;const t2=target(p2,M2);if(fkey(c,t2)!==key)continue;const s2=p2[t2.vi].sym;(B[s2]=B[s2]||[]).push(c)}
+ return {key,sym,B}};
+const famHTML=(w,F)=>{if(!F)return '';const tot=Object.values(F.B).reduce((a,b)=>a+b.length,0)+1;const ks=Object.keys(F.B).sort((a,b)=>F.B[b].length-F.B[a].length);
+ if(!F.B[F.sym])ks.unshift(F.sym);else{ks.splice(ks.indexOf(F.sym),1);ks.unshift(F.sym)}
+ const rows=ks.filter(k=>k===F.sym||F.B[k].length>=Math.max(2,tot*0.03)).slice(0,5);
+ const n=k=>(F.B[k]||[]).length+(k===F.sym?1:0);
+ return `<div class="fam"><h3>同拼写的词怎么读</h3><p class="mute">重读的 ${esc(fdesc(F.key))}，在约 2.8 万个常用词里的读法分布：</p>
+ <div class="bars">${rows.map(k=>`<div class="row${k===F.sym?' me':''}"><span class="ipa">${esc(k)}</span><span><i style="width:${Math.max(2,n(k)/tot*100)}%"></i></span><span>${Math.round(n(k)/tot*100)}%</span></div>`).join('')}</div>
+ ${rows.map(k=>{const ws=(F.B[k]||[]).slice(0,k===F.sym?8:5);return ws.length?`<p class="wl">${k===F.sym?'读法相同，可以当类比锚点':'拼写相同，但读 <span class="ipa">'+esc(k)+'</span>'}</p><div class="ws">${ws.map(x=>`<button data-go="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}).join('')}</div>`};
+const wordHTML=(w,ph,M)=>{if(!M)return esc(w);let o='',i=0;for(const m of M){o+=esc(w.slice(i,m.s));const p=ph[m.vi];o+=`<span class="gw g${p.st}" data-sym="${esc(p.sym)}" role="button" tabindex="0" title="${esc(p.sym)}">${esc(w.slice(m.s,m.e))}</span>`;i=m.e}return o+esc(w.slice(i))};
+const guessClues=w=>{const out=[];for(const [re,need,txt,ch] of R){if(ENDS.has(ch))continue;if(re.test(w))out.push([txt,ch])}
+ const m=w.match(/(^|[^aeiou])([aeiou])[^aeiouyrw]e$/);if(m)out.unshift([`像 VCe：词尾 e 多半不发音，前面的 ${m[2]} 多半读长音（${{a:'eɪ',e:'iː',i:'aɪ',o:'oʊ',u:'uː / juː'}[m[2]]}）`,'5.1']);
+ const d=w.match(/([aeiou])(bb|dd|ff|gg|mm|nn|pp|tt|zz|ll|ss|cc|rr)/);if(d)out.push([`双写 ${d[2]}：前面的 ${d[1]} 多半读短音`,'4.2']);
+ if(/^[^aeiou]*[aeiou][^aeiouwyr][aeiou]/.test(w)&&!m)out.push(['VCV：先试“第一个音节开放、元音读长音”，读着不像再试“闭合、读短音”','4.1']);
+ if(w.length>6)out.push(['多音节词：先猜重音（后缀 → 词性 → 复合词），不重读的元音多半弱化成 ə','11']);
+ const seen=new Set();return out.filter(([t])=>!seen.has(t)&&seen.add(t)).slice(0,6)};
+const links=w=>`<a class="lk" href="https://youglish.com/pronounce/${encodeURIComponent(w)}/english/us" target="_blank" rel="noopener">YouGlish 真人视频</a><a class="lk" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w)}" target="_blank" rel="noopener">剑桥词典</a>`;
+
+let rate=0.9,voices=[],DB=null,cur=null,view='look';
+const VIEWS={look:'v-look',vowels:'v-vowels',practice:'v-practice',handbook:'v-handbook'};
+const goView=(v,fromHash)=>{if(!VIEWS[v])v='look';const changed=v!==view;view=v;
+ for(const k in VIEWS)document.getElementById(VIEWS[k]).hidden=k!==v;
+ document.querySelectorAll('nav [data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'page':'false'));
+ if(!fromHash){const h=v==='look'?(cur&&!VIEWS[cur]?'#'+cur:''):'#'+v;if(h&&location.hash!==h)history.pushState(null,'',h)}
+ if(v==='vowels'&&!$('detail2').innerHTML)panel(document.querySelector('.vcard[aria-pressed=true]')?.dataset.sym||'iː',false,'detail2');
+ if(v==='look'&&cur&&!$('detail').innerHTML&&DB&&DB[cur]){const ph=parse(DB[cur][2][0]);const f=ph.find(p=>p.v&&p.st===1)||ph.find(p=>p.v);if(f)panel(f.sym,false,'detail')}
+ if(changed)scrollTo(0,0)};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(VIEWS[h]&&h!=='look'){goView(h,1);return}goView('look',1);if(h&&h!==cur&&DB){$('q').value=h;show(h)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();goView(b.dataset.view)}});
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+const say=(t,r)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||rate;
+ const vs=voices.filter(v=>v.lang.replace('_','-')==='en-US');const pick=vs.find(v=>/google|samantha|natural|premium|enhanced|aria|jenny/i.test(v.name))||vs[0];if(pick)u.voice=pick;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.slow?0.55:undefined)});
+for(const b of $('spd').children)b.onclick=()=>{rate=+b.dataset.r;for(const x of $('spd').children)x.setAttribute('aria-pressed',x===b)};
+
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+
+const hintsFor=ph=>{const h=[],s=new Set(ph.filter(p=>p.v).map(p=>p.sym));
+ if(s.has('iː')&&s.has('ɪ'))h.push('同时有 iː 和 ɪ：一个绷紧拉长，一个放松短促。');else if(s.has('ɪ'))h.push('ɪ 短而松，不要读成拉长的“衣”。');
+ if(s.has('æ'))h.push('æ 嘴要张大、嘴角往两边扯，别读成 ɛ。');
+ if(s.has('ʌ'))h.push('ʌ 是放松短促的“啊”，嘴不要张太大。');
+ if(['eɪ','oʊ','aʊ','aɪ','ɔɪ'].some(x=>s.has(x)))h.push('有双元音：要从第一个音滑到第二个音，滑够了才对。');
+ if(ph.some(p=>p.sym==='r'))h.push('美音的 r 要实际发出来，舌尖往后卷。');
+ if(ph.filter(p=>p.v).length>1&&ph.some(p=>p.st===1))h.push('先把标着“重读”的元音读响、读长，其余的轻一点。');
+ return h};
+
+const clueList=items=>`<ul class="clues">${items.map(([t,c,x])=>`<li>${x?'<span class="ex">例外词</span>':''}${esc(t)} <button class="tag" data-ch="${esc(c)}">手册 ${esc(c)}</button></li>`).join('')}</ul>`;
+const show=w=>{w=w.trim().toLowerCase();if(!w)return;const d=DB&&DB[w];cur=w;
+ if(!d){$('res').innerHTML=`<div class="hw">${esc(w)}</div><p class="tr">词库里没有这个词（收录约 4 万个常用词及变形），所以没法拆开音标。可以先按下面的拼写推测试读，再听真人发音核对。</p><div class="acts"><button class="play" data-say="${esc(w)}">${IC}整词发音</button>${links(w)}</div>`;
+  $('detail').innerHTML='';$('sec-sound').hidden=true;const g=guessClues(w);$('sec-why').hidden=!g.length;$('why').innerHTML=`<div class="why1"><h3>拼写推测（仅供参考）</h3>${clueList(g.map(([t,c])=>[t,c,0]))}</div>`;return}
+ $('sec-sound').hidden=false;$('sec-why').hidden=false;
+ const [tr,uk,prs]=d,ph=parse(prs[0]);const M=align(w,ph);const ex=(EX[w]||[]),hits=ruleHits(w,ph);
+ const exc=new Set(ex.map(x=>x[1]));const clues=[...ex.map(([t,c])=>[t,c,1]),...hits.filter(([t,c])=>!(exc.has(c)||(ex.length&&c==='5.2'))).map(([t,c])=>[t,c,0])].slice(0,5);
+ const ukS=uk?uk.replace(/'/g,'ˈ').replace(/,/g,'ˌ').replace(/:/g,'ː').replace(/ә/g,'ə'):'';
+ $('res').innerHTML=`<div class="hw">${wordHTML(w,ph,M)}</div>
+ <div class="ipa big">${esc(ipaStr(ph))}</div>
+ <div class="alt">${prs[1]?`另一种读法 <span class="ipa">${esc(ipaStr(parse(prs[1])))}</span>`:''}${prs[1]&&uk?'<span class="sep"></span>':''}${uk?`英音参考 <span class="ipa">/${esc(ukS)}/</span>`:''}</div>
+ <p class="tr">${esc(tr)}</p>
+ <div class="acts"><button class="play" data-say="${esc(w)}">${IC}整词发音</button><button class="ghost" data-say="${esc(w)}" data-slow="1">慢速</button>${links(w)}</div>
+ <div class="tiles">${ph.map(p=>`<button class="tile ${p.v?'v s'+p.st:'c'}" data-sym="${esc(p.sym)}" aria-pressed="false"><span class="ipa">${esc(p.sym)}</span><small>${p.v?(p.st===1?'重读':p.st===2?'次重读':'弱读'):'辅音'}</small></button>`).join('')}</div>`;
+ $('why').innerHTML=`<div class="why1"><h3>拼写线索</h3>${clues.length?clueList(clues):'<p class="mute">这个词的拼写比较规则，没有特别要注意的地方。</p>'}
+  <h3>读的时候注意</h3><ul class="dots">${hintsFor(ph).map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div><div class="why2" id="famb"></div>`;
+ if(M){const tok=w;setTimeout(()=>{if(cur!==tok||!RK.length)return;const F=family(w,ph,M);if(cur===tok)$('famb').innerHTML=famHTML(w,F)},30)}
+ const first=ph.find(p=>p.v&&p.st===1)||ph.find(p=>p.v);if(first)panel(first.sym,false,'detail');
+ let r=(store('vr')||[]).filter(x=>x!==w);r.unshift(w);r=r.slice(0,6);store('vr',r);recent(r);
+ if(!VIEWS[w]&&location.hash!=='#'+w&&view==='look')history.replaceState(null,'','#'+w)};
+
+const recent=r=>{$('recent').innerHTML=r.length?'<span class="mute">最近</span>'+r.map(x=>`<button class="lnk en" data-go="${esc(x)}">${esc(x)}</button>`).join(''):''};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('q').value=g.dataset.go;goView('look');show(g.dataset.go);scrollTo({top:0,behavior:'smooth'})}});
+
+/* ---------- 嘴型动画（示意） ---------- */
+const ART={'iː':{J:.12,R:0,S:1,H:1,B:.05},'i':{J:.15,R:0,S:.7,H:.9,B:.1},'ɪ':{J:.22,R:0,S:.45,H:.78,B:.2},'ɛ':{J:.42,R:0,S:.4,H:.55,B:.15},
+'æ':{J:.8,R:0,S:.7,H:.18,B:.15},'ʌ':{J:.5,R:0,S:0,H:.4,B:.6},'ə':{J:.3,R:0,S:0,H:.5,B:.5},'ɑ':{J:1,R:0,S:0,H:0,B:.85},
+'ɔ':{J:.65,R:.6,S:0,H:.3,B:1},'ʊ':{J:.22,R:.5,S:0,H:.78,B:.85},'uː':{J:.1,R:1,S:0,H:1,B:1},
+'ɝ':{J:.3,R:.35,S:0,H:.55,B:.6,X:1},'ɚ':{J:.25,R:.3,S:0,H:.55,B:.6,X:1}};
+const A2={'eɪ':[{J:.38,R:0,S:.45,H:.62,B:.12},'ɪ'],'aɪ':[{J:.9,R:0,S:.2,H:.05,B:.45},'ɪ'],'ɔɪ':['ɔ','ɪ'],'aʊ':[{J:.9,R:0,S:.2,H:.05,B:.45},'ʊ'],'oʊ':[{J:.4,R:.75,S:0,H:.55,B:1},'ʊ']};
+const REST={J:.04,R:0,S:0,H:.45,B:.55,X:0};
+const st=x=>typeof x==='string'?ART[x]:x;
+const lerp=(a,b,t)=>{const o={};for(const k of ['J','R','S','H','B','X'])o[k]=(a[k]||0)+((b[k]||0)-(a[k]||0))*t;return o};
+const SK='light-dark(#f6dccb,#6b5244)',LIP='#c4505e',MO='#3a1117',TG='#e8848e',TGS='#b3434f',TE='#fffdf7',INK='light-dark(#5a4a42,#2a1f1a)';
+const featOf=o=>{const lip=o.R>.5?'圆、往前突':o.R>.25?'微圆':o.S>.55?'扁、往两边拉':o.S>.25?'微扁':'自然放松';
+ const jaw=o.J>.7?'大开':o.J>.4?'半开':o.J>.2?'微开':'几乎闭合';
+ const h=o.H>.75?'高':o.H>.45?'中':'低',b=o.B<.35?'前':o.B<.7?'中':'后';return [['嘴唇',lip],['下巴',jaw],['舌位',h+'、'+b]]};
+const chartXY=(H,B)=>{const y=18+(1-H)*104,l=24+(y-18)/104*66;return [l+B*(216-l),y]};
+const artHTML=sym=>{const d=A2[sym],tgt=d?st(d[1]):ART[sym],src=d?st(d[0]):tgt;
+ const others=Object.keys(ART).filter(k=>!['i','ɚ'].includes(k));
+ const [x1,y1]=chartXY(src.H,src.B),[x2,y2]=chartXY(tgt.H,tgt.B);
+ const fe=d?featOf(src).map((f,i)=>[f[0],f[1]+' → '+featOf(tgt)[i][1]]):featOf(tgt);
+ return `<div id="art"><div class="figs">
+ <figure><svg viewBox="0 0 220 170" role="img" aria-label="正面嘴型">
+  <rect width="220" height="170" rx="14" fill="${SK}"/>
+  <path d="M92 16 Q110 30 128 16" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <path d="M104 34 L104 46 M116 34 L116 46" stroke="${INK}" stroke-width="1.2" opacity=".25"/>
+  <path id="fcl" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+  <path id="flp" fill="${LIP}"/>
+  <defs><clipPath id="fmc"><path id="fmcp"/></clipPath></defs>
+  <path id="fmo" fill="${MO}"/>
+  <g clip-path="url(#fmc)"><rect id="fut" x="70" width="80" height="11" rx="3" fill="${TE}"/><rect id="flt" x="74" width="72" height="8" rx="3" fill="${TE}"/><ellipse id="ftg" cx="110" rx="34" ry="20" fill="${TG}"/></g>
+  <path id="fhl" fill="#fff" opacity=".25"/>
+ </svg><figcaption>正面：嘴唇和开口</figcaption></figure>
+ <figure><svg viewBox="0 0 240 200" role="img" aria-label="侧面剖面">
+  <path d="M44 56 L130 38 L212 38 L212 200 L62 200 L38 124Z" fill="light-dark(#c9746f,#4a2224)"/>
+  <path id="sup" fill="${SK}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+  <g id="sj1"><path id="slo" fill="${SK}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <path id="stn" fill="${TG}" stroke="${TGS}" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M44 64 L52 64 L51 79 Q48 82 45 79Z" fill="${TE}" stroke="${INK}" stroke-width="1"/>
+  <g id="sj2"><path d="M45 99 Q48 96 51 99 L52 112 L44 112Z" fill="${TE}" stroke="${INK}" stroke-width="1"/><path id="sll" fill="${LIP}"/></g>
+  <path id="sul" fill="${LIP}"/>
+  <text x="118" y="44" font-size="11" fill="${INK}" text-anchor="middle" font-family="Noto Sans SC">上颚</text>
+  <text id="stt" font-size="11" fill="#7a1f2a" text-anchor="middle" font-family="Noto Sans SC">舌头</text>
+ </svg><figcaption>侧面：舌头和下巴</figcaption></figure>
+ <figure><svg viewBox="0 0 240 150" role="img" aria-label="舌位图">
+  <path d="M24 18 L216 18 L216 122 L90 122Z" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <path d="M57 70 L216 70" stroke="var(--line)" stroke-dasharray="3 4"/><path d="M120 18 L153 122" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <text x="6" y="22" font-size="10" fill="var(--mute)" font-family="Noto Sans SC">高</text><text x="62" y="126" font-size="10" fill="var(--mute)" font-family="Noto Sans SC">低</text>
+  <text x="24" y="142" font-size="10" fill="var(--mute)" font-family="Noto Sans SC">舌位靠前</text><text x="216" y="142" font-size="10" fill="var(--mute)" text-anchor="end" font-family="Noto Sans SC">舌位靠后</text>
+  ${others.map(k=>{const [x,y]=chartXY(ART[k].H,ART[k].B);return `<text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="var(--mute)" opacity=".55" font-family="Charis SIL">${esc(k)}</text>`}).join('')}
+  ${d?`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--v)"/></marker></defs><path d="M${x1} ${y1} L${x2} ${y2}" stroke="var(--v)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah)" opacity=".6"/>`:''}
+  <circle id="vdot" r="9" fill="var(--v)" opacity=".9"/><text id="vlab" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="Charis SIL" dy="4.5"></text>
+ </svg><figcaption>舌位图：舌头最高点的位置</figcaption></figure>
+ </div><div class="feat">${fe.map(([k,v])=>`<span>${k}<b>${esc(v)}</b></span>`).join('')}</div></div>`};
+let artSym='';
+const drawArt=o0=>{const o={J:0,R:0,S:0,H:.5,B:.5,X:0,...o0};const g=id=>document.getElementById(id);if(!g('flp'))return;
+ /* 正面 */
+ const cx=110,cy=96+o.J*6,W=50+o.S*12-o.R*22,op=1.5+o.J*24+o.R*2,wi=Math.max(7,W-9-o.R*10),th=10+o.R*5,bh=15+o.R*5;
+ g('flp').setAttribute('d',`M${cx-W} ${cy} C${cx-W*.65} ${cy-op-th} ${cx-20} ${cy-op-th-3} ${cx-8} ${cy-op-th+1} Q${cx} ${cy-op-th+5} ${cx+8} ${cy-op-th+1} C${cx+20} ${cy-op-th-3} ${cx+W*.65} ${cy-op-th} ${cx+W} ${cy} C${cx+W*.6} ${cy+op+bh} ${cx-W*.6} ${cy+op+bh} ${cx-W} ${cy}Z`);
+ const mo=`M${cx-wi} ${cy} C${cx-wi*.6} ${cy-op*1.33} ${cx+wi*.6} ${cy-op*1.33} ${cx+wi} ${cy} C${cx+wi*.6} ${cy+op*1.33} ${cx-wi*.6} ${cy+op*1.33} ${cx-wi} ${cy}Z`;
+ g('fmo').setAttribute('d',mo);g('fmcp').setAttribute('d',mo);
+ g('fut').setAttribute('y',cy-op-2);g('fut').style.opacity=o.R>.75?0:1;
+ g('flt').setAttribute('y',cy+op-6+(1-o.J)*4);g('flt').style.opacity=o.J>.45?.9:0;
+ g('ftg').setAttribute('cy',cy+op*(1.05-.75*(1-o.H))+14);
+ g('fhl').setAttribute('d',`M${cx-W*.35} ${cy+op+bh*.45} Q${cx} ${cy+op+bh*.7} ${cx+W*.35} ${cy+op+bh*.45} Q${cx} ${cy+op+bh*.55} ${cx-W*.35} ${cy+op+bh*.45}Z`);
+ g('fcl').setAttribute('d',o.S>.3?`M${cx-W-4} ${cy-6} Q${cx-W-9} ${cy} ${cx-W-4} ${cy+7} M${cx+W+4} ${cy-6} Q${cx+W+9} ${cy} ${cx+W+4} ${cy+7}`:'');
+ /* 侧面 */
+ const ux=29-o.R*9+o.S*3,lx=30-o.R*9+o.S*3,ang=-o.J*13,drop=o.J*34;
+ g('sup').setAttribute('d',`M40 0 C38 18 22 30 14 44 Q11 51 22 53 L34 55 Q${ux-1} 58 ${ux} 68 Q${ux+1} 77 ${ux+9} 79 L46 79 L46 70 Q52 58 74 55 Q110 45 150 51 Q172 55 184 66 Q195 77 191 93 Q198 96 208 92 L208 200 L240 200 L240 0Z`);
+ g('sul').setAttribute('d',`M34 56 Q${ux-1} 59 ${ux} 68 Q${ux+1} 77 ${ux+9} 79 L46 79 L45 62Z`);
+ g('slo').setAttribute('d',`M46 85 L${lx+9} 85 Q${lx} 89 ${lx+1} 97 Q${lx+3} 105 41 108 Q32 116 36 129 Q42 147 80 153 L132 162 L142 200 L200 200 L198 168 Q150 146 92 132 Q62 124 52 102Z`);
+ g('sll').setAttribute('d',`M46 85 L${lx+9} 85 Q${lx} 89 ${lx+1} 97 Q${lx+3} 105 41 108 L45 98Z`);
+ for(const id of ['sj1','sj2'])g(id).setAttribute('transform',`rotate(${ang} 210 62)`);
+ const tx=58+o.B*6+o.X*12,ty=92+drop-o.X*20,hx=86+o.B*82,hy=67+(1-o.H)*44+o.J*14,c2=Math.min(hx+28,200),ry=168+o.J*8;
+ g('stn').setAttribute('d',`M${tx} ${ty} C${tx+(o.X?-2:6)} ${ty-14} ${hx-30} ${hy} ${hx} ${hy} C${c2} ${hy} 195 ${hy+22+(1-o.B)*16} 197 ${ry} L150 ${152+o.J*16} Q84 ${130+o.J*28} ${tx+2} ${ty+11}Z`);
+ g('stt').setAttribute('x',hx-6);g('stt').setAttribute('y',hy+26);
+ /* 舌位图 */
+ const [vx,vy]=chartXY(o.H,o.B);g('vdot').setAttribute('cx',vx);g('vdot').setAttribute('cy',vy);g('vlab').setAttribute('x',vx);g('vlab').setAttribute('y',vy);g('vlab').textContent=artSym;g('vlab').setAttribute('font-size',artSym.length>2?10:13);g('vdot').setAttribute('r',artSym.length>2?11:9)};
+let araf=0,AC=null;
+/* 元音共振峰（美式英语成年男性平均值，Peterson & Barney 1952） */
+const FM={'iː':[270,2290,3010],'i':[300,2200,2900],'ɪ':[390,1990,2550],'ɛ':[530,1840,2480],'æ':[660,1720,2410],'ʌ':[640,1190,2390],'ə':[500,1500,2500],'ɑ':[730,1090,2440],'ɔ':[570,840,2410],'ʊ':[440,1020,2240],'uː':[300,870,2240],'ɝ':[490,1350,1690],'ɚ':[490,1350,1690]};
+const FM2={'eɪ':[[480,2050,2650],'ɪ'],'aɪ':[[750,1300,2500],'ɪ'],'ɔɪ':['ɔ','ɪ'],'aʊ':[[750,1300,2500],'ʊ'],'oʊ':[[500,900,2400],'ʊ']};
+const DUR={'iː':.55,'uː':.55,'ɑ':.55,'ɔ':.55,'ɝ':.5,'æ':.42,'ɪ':.28,'ɛ':.3,'ʌ':.28,'ʊ':.28,'ə':.2,'ɚ':.26,'i':.3};
+const vdur=sym=>FM2[sym]?.62:(DUR[sym]||.4);
+const synth=(sym,delay,slow)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+ const fm=x=>typeof x==='string'?FM[x]:x,d2=FM2[sym],A=d2?fm(d2[0]):FM[sym],B=d2?fm(d2[1]):null;if(!A)return;
+ const dur=vdur(sym)*slow,t=AC.currentTime+delay;
+ const osc=AC.createOscillator();osc.type='sawtooth';osc.frequency.setValueAtTime(132,t);osc.frequency.linearRampToValueAtTime(108,t+dur+.12);
+ const vib=AC.createOscillator(),vg=AC.createGain();vib.frequency.value=5;vg.gain.value=1.5;vib.connect(vg);vg.connect(osc.frequency);
+ const pre=AC.createBiquadFilter();pre.type='lowpass';pre.frequency.value=3800;osc.connect(pre);
+ const env=AC.createGain();env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(1,t+.05);env.gain.setValueAtTime(1,t+dur);env.gain.linearRampToValueAtTime(0,t+dur+.14);
+ [[0,1,70],[1,.55,90],[2,.3,140]].forEach(([k,g,bw])=>{const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=A[k]/bw;bp.frequency.setValueAtTime(A[k],t);
+  if(B){bp.frequency.setValueAtTime(A[k],t+dur*.3);bp.frequency.linearRampToValueAtTime(B[k],t+dur*.85)}
+  const gn=AC.createGain();gn.gain.value=g*2.4;pre.connect(bp);bp.connect(gn);gn.connect(env)});
+ const comp=AC.createDynamicsCompressor();env.connect(comp);comp.connect(AC.destination);
+ osc.start(t);vib.start(t);osc.stop(t+dur+.2);vib.stop(t+dur+.2)};
+const playArt=(sym,mode)=>{cancelAnimationFrame(araf);const d=A2[sym],slow=rate<.7?2:1,D=vdur(sym)*slow*1000,L=220*slow;let keys;
+ if(d){const a=st(d[0]),b=st(d[1]);keys=[[0,REST],[L,a],[L+D*.3,a],[L+D*.85,b],[L+D+120,b]]}
+ else{const t=ART[sym];keys=[[0,REST],[L,t],[L+D+120,t]]}
+ if(mode==='word'&&V[sym]){keys=keys.map(([t,o])=>[t*1.6,o]);setTimeout(()=>say(V[sym].ex[0],.6),200)}
+ else if(mode!=='mute')synth(sym,(L-40)/1000,slow);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawArt(d?st(d[1]):ART[sym]);return}
+ const t0=performance.now(),end=keys[keys.length-1][0];
+ const step=now=>{const t=now-t0;let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const [ta,a]=keys[i],[tb,b]=keys[i+1];let u=Math.min(1,Math.max(0,(t-ta)/(tb-ta)));u=u<.5?2*u*u:1-((-2*u+2)**2)/2;
+  drawArt(lerp(a,b,u));if(t<end)araf=requestAnimationFrame(step)};araf=requestAnimationFrame(step)};
+
+let qans=null,score=[0,0];
+const pi=(w,sym)=>{if(!DB||!DB[w])return '';const ps=DB[w][2].map(parse);return ipaStr(ps.find(p=>p.some(x=>x.sym===sym))||ps[0])};
+const panel=(sym,auto,tgt)=>{const v=V[sym],c=C[sym];if(!v&&!c)return;
+ tgt=tgt||(view==='vowels'?'detail2':'detail');const other=tgt==='detail'?'detail2':'detail';if($(other))$(other).innerHTML='';
+ document.querySelectorAll('.tile,.gw,.vcard').forEach(t=>t.setAttribute('aria-pressed',t.dataset.sym===sym));
+ const tip=v?v.t:(c[2]||'和中文的音接近，注意词尾不要加“呃”。'),ex=v?v.ex:[c[1]],cf=v?v.cf:(c[3]||[]),art=!!(ART[sym]||A2[sym]);
+ $(tgt).innerHTML=`<div class="det">
+ <div class="det-top"><div class="det-sym ipa${v?'':' c'}">${esc(sym)}</div>
+  <div class="det-txt"><div class="kind">${v?(A2[sym]?'双元音':'元音'):'辅音'}</div><p class="tip">${esc(tip)}</p>
+   ${v&&v.sp?`<p class="kv"><span>常见拼写</span>${esc(v.sp)}</p>`:''}${v&&v.cue?`<p class="kv"><span>拼写线索</span>${esc(v.cue)}</p>`:''}
+   <div class="acts">${art?`<button id="apl" class="play">${IC}听这个元音</button>`:''}<button id="aplw" class="ghost" data-word="${esc(ex[0])}">听例词 <span class="en">${esc(ex[0])}</span></button></div></div></div>
+ ${art?artHTML(sym):''}
+ <div class="det-cols">
+  <div><h4>例词</h4><div class="chips">${ex.map(x=>`<button class="en" data-say="${esc(x)}" data-slow="1">${esc(x)}</button>`).join('')}</div></div>
+  ${cf.length?`<div><h4>易混对比 <button class="tag" data-ch="14">手册 14</button></h4>${cf.map(([a,b])=>`<div class="pair"><button class="en" data-say="${esc(a)}" data-slow="1">${esc(a)}</button><span class="vs">vs</span><button class="en" data-say="${esc(b)}" data-slow="1">${esc(b)}</button><span class="ipa pi">${esc(pi(a,sym))} ${esc(pi(b,sym))}</span></div>`).join('')}</div>
+  <div class="quiz"><h4>听辨练习</h4><p class="mute">随机读一个，选出你听到的那个。</p><div class="acts"><button class="play" id="qbtn">播放一题</button><button class="ghost" id="qrep" hidden>再听一遍</button></div><div id="qopts"></div><div id="qfb"></div></div>`:''}
+ </div>
+ ${art?'<p class="note">元音的声音由网页按美式英语元音的平均共振峰合成，音色像机器，但元音的听感是对的。图为示意，不是真实比例；最终以真人发音为准。</p>':''}</div>`;
+ if(art){artSym=sym;const a=A2[sym];drawArt(a?st(a[1]):ART[sym]);$('apl').onclick=()=>playArt(sym);$('aplw').onclick=()=>playArt(sym,'word');if(auto)setTimeout(()=>playArt(sym),150)}
+ else $('aplw').onclick=()=>say(ex[0],.6);
+ if(cf.length){$('qbtn').onclick=()=>{const pr=cf[Math.floor(Math.random()*cf.length)];qans=pr[Math.random()<.5?0:1];say(qans);$('qrep').hidden=false;$('qfb').textContent='';
+  $('qopts').innerHTML=pr.map(x=>`<button class="en" data-q="${esc(x)}">${esc(x)}</button>`).join('')};
+  $('qrep').onclick=()=>qans&&say(qans);
+  $('qopts').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||!qans)return;const ok=b.dataset.q===qans;score[1]++;if(ok)score[0]++;
+   $('qfb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'对了':'不对，是 '+esc(qans)}</span>　本次 ${score[0]} / ${score[1]}`;qans=null}}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sym]');if(!t)return;panel(t.dataset.sym,true);
+ const sec=view==='vowels'?$('detail2'):$('sec-sound');if(sec){const r=sec.getBoundingClientRect();if(r.top>innerHeight*.6||r.top<0)sec.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+$('vg').innerHTML=Object.keys(V).map(k=>`<button class="vcard" data-sym="${esc(k)}"><b class="ipa">${esc(k)}</b><small class="en">${esc(V[k].ex[0])}</small></button>`).join('');
+const hard=['θ','ð','v','w','l','n','r','ŋ','ʃ'];
+$('cg').innerHTML=[...hard,...Object.keys(C).filter(k=>!hard.includes(k))].map(k=>`<button class="vcard c" data-sym="${esc(k)}"><b class="ipa">${esc(k)}</b><small class="en">${esc(C[k][1])}</small></button>`).join('');
+
+/* ---------- 105 词练习（手册第 17、18 章） ---------- */
+const P={
+A:['基础长短音与 VCe','cat|闭音节 a /æ/;bed|闭音节 e /ɛ/;sit|闭音节 i /ɪ/;hot|闭音节 o /ɑ/（美）;cup|闭音节 u /ʌ/;name|a_e → /eɪ/;these|e_e → /iː/;time|i_e → /aɪ/;home|o_e → /oʊ/;cute|u_e → /juː/;plan|闭音节 a /æ/;step|闭音节 e /ɛ/;fish|闭音节 i /ɪ/;clock|闭音节 o /ɑ/（美）;sun|闭音节 u /ʌ/'],
+B:['元音组合与 r 音节','rain|ai /eɪ/;play|ay /eɪ/;green|ee /iː/;clean|ea /iː/;head|ea 词族 /ɛ/;boat|oa /oʊ/;book|oo /ʊ/;food|oo /uː/;coin|oi /ɔɪ/;boy|oy /ɔɪ/;house|ou /aʊ/;snow|ow /oʊ/;bird|ir /ɝ/（美）;park|ar /ɑr/;short|or /ɔr/'],
+C:['多音节与音节划分','tiger|ti-ger；开音节 i /aɪ/;robot|ro-bot；开音节 o /oʊ/;music|mu-sic；首音节 u /juː/;river|riv-er；闭音节 i /ɪ/;lemon|lem-on；闭音节 e /ɛ/;cabin|cab-in；闭音节 a /æ/;rabbit|rab-bit；闭音节 a /æ/;picnic|pic-nic；首音节 i /ɪ/;table|ta-ble；首音节 a /eɪ/;little|lit-tle；首音节 i /ɪ/;purple|pur-ple；ur /ɝ/;happy|hap-py；a /æ/ + y /i/;city|首 i /ɪ/；词尾 y /i/;about|首 a /ə/；ou /aʊ/;banana|首尾弱化 /ə/，中间重读 a /æ/'],
+D:['高频陷阱与例外','have|final e 不是长音功能；a /æ/;give|final e 不是长音功能；i /ɪ/;love|o /ʌ/；final e 不是长音功能;come|高频例外 o /ʌ/;done|高频例外 o /ʌ/;child|-ild 词族 i /aɪ/;find|-ind 词族 i /aɪ/;build|高频例外 ui /ɪ/;old|-old 词族 o /oʊ/;most|-ost 中的长 o 词族 /oʊ/;lost|与 most 不同，o 不读 /oʊ/（/ɔ/ 或 /ɑ/）;want|w+a 特殊环境 /ɑ/;wash|w+a 特殊环境 /ɑ/ 或 /ɔ/;put|u /ʊ/;full|u /ʊ/'],
+E:['多音值与语境词','night|igh /aɪ/;eight|eigh /eɪ/;great|ea /eɪ/ 词族;break|ea /eɪ/ 词族;blood|oo /ʌ/ 例外词族;young|ou /ʌ/;soup|ou /uː/;through|ough /uː/;thought|ough /ɔ/;rough|ough /ʌf/;bough|ough /aʊ/;read|现在时 /riːd/；过去时 /rɛd/;live|动词 /lɪv/；形容词 /laɪv/;wind|名词 /wɪnd/；动词 /waɪnd/;tear|眼泪 /tɪr/；撕裂 /tɛr/'],
+F:['重音与弱读（先标重音再读）','begin|动词，重音第二音节 /bɪˈɡɪn/；首音节弱读 /ɪ/;doctor|名词首重 /ˈdɑktɚ/；-or 弱读 /ɚ/;record (n.)|名词首重 /ˈrɛkɚd/;record (v.)|动词尾重 /rɪˈkɔrd/;education|-tion 前重读 /ˌɛdʒəˈkeɪʃən/；du → /dʒə/;economic|-ic 前重读 /ˌɛkəˈnɑmɪk/;photographer|/fəˈtɑɡrəfɚ/；重音在 -tog-；首音节弱化;engineer|-eer 自带重音 /ˌɛndʒəˈnɪr/;ability|-ity 前重读 /əˈbɪləti/;development|词根 deVELop 重音不变 /dɪˈvɛləpmənt/'],
+G:['词尾 -ed / -s','wanted|/t/ 后 → /ɪd/ /ˈwɑntɪd/;played|元音后 → /d/ /pleɪd/;stopped|清辅音 /p/ 后 → /t/ /stɑpt/;washed|清辅音 /ʃ/ 后 → /t/ /wɑʃt/;needed|/d/ 后 → /ɪd/ /ˈniːdɪd/;watches|/tʃ/ 后 → /ɪz/ /ˈwɑtʃɪz/;books|清辅音 /k/ 后 → /s/ /bʊks/;dogs|浊辅音后 → /z/ /dɔɡz/;judges|/dʒ/ 后 → /ɪz/；u /ʌ/ /ˈdʒʌdʒɪz/;buses|/s/ 后 → /ɪz/；u /ʌ/ /ˈbʌsɪz/'],
+H:['高频词族','month|o 在 m/n 旁 → /ʌ/ /mʌnθ/;mother|同上；-er → /ɚ/ /ˈmʌðɚ/;world|wor- → /wɝ/ /wɝld/;warm|war- → /wɔr/ /wɔrm/;heart|ear 例外 → /ɑr/ /hɑrt/;learn|ear（远）→ /ɝ/ /lɝn/;friend|ie 例外 → /ɛ/ /frɛnd/;business|usi → /ɪz/ /ˈbɪznəs/;women|o → /ɪ/ /ˈwɪmɪn/;country|ou → /ʌ/；词尾 y /i/ /ˈkʌntri/']
+};
+for(const k in P)P[k][1]=P[k][1].split(';').map(s=>s.split('|'));
+let pg='A',pi_=0,pmode='guess',gs=[0,0];
+const CONF={'iː':['ɪ','ɛ'],'ɪ':['iː','ɛ'],'ɛ':['æ','ɪ','eɪ'],'æ':['ɛ','ʌ','ɑ'],'ʌ':['ɑ','æ','ʊ'],'ɑ':['ʌ','ɔ','oʊ'],'ɔ':['oʊ','ɑ'],'ʊ':['uː','ʌ'],'uː':['ʊ','oʊ'],'ɝ':['ɔ','ɑ','ɛ'],'eɪ':['ɛ','aɪ','æ'],'aɪ':['eɪ','ɪ'],'ɔɪ':['aɪ','oʊ'],'aʊ':['oʊ','ɔ'],'oʊ':['ɔ','aʊ','uː'],'ə':['ʌ','æ'],'i':['iː','ɪ'],'ɚ':['ɝ','ɑ']};
+for(const b of $('pmode').children)b.onclick=()=>{pmode=b.dataset.m;for(const x of $('pmode').children)x.setAttribute('aria-pressed',x===b);renderCard()};
+const renderGroups=()=>{$('groups').innerHTML=Object.keys(P).map(k=>`<button data-g="${k}" aria-pressed="${k===pg}"><b>${k}</b>${esc(P[k][0])}</button>`).join('')};
+const renderCard=()=>{const [w,ans]=P[pg][1][pi_];const base=w.replace(/ \(.*\)$/,'');
+ $('pmeta').textContent=`${pg} 组，第 ${pi_+1} / ${P[pg][1].length} 个`;
+ $('pw').textContent=w;$('psay').dataset.say=base;$('pans').style.display='none';
+ const d=DB&&DB[base];const ph=d?parse(d[2][0]):null;
+ $('pans').innerHTML=`<div><b>判断：</b>${esc(ans)}</div>${ph&&!/\(/.test(w)?`<div class="ipa" style="margin-top:6px">${esc(ipaStr(ph))} <button class="lnk" data-go="${esc(base)}">查看拆解</button></div>`:''}`;
+ $('pguess').innerHTML='';$('pshow').hidden=false;
+ if(pmode==='guess'&&ph&&!/\(/.test(w)){const p=ph.find(x=>x.v&&x.st===1)||ph.find(x=>x.v);const opts=[p.sym,...(CONF[p.sym]||['ə','ɪ']).filter(x=>x!==p.sym).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+  $('pshow').hidden=true;$('pguess').innerHTML=`<p class="mute q">重读音节的元音是哪一个？</p>`+opts.map(o=>`<button data-o="${esc(o)}"><b>${esc(o)}</b><small>如 ${esc(((V[o]&&V[o].ex.find(x=>x!==base))||''))}</small></button>`).join('');
+  $('pguess').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||$('pguess').dataset.done===w)return;$('pguess').dataset.done=w;const ok=b.dataset.o===p.sym;gs[1]++;if(ok)gs[0]++;
+   b.classList.add(ok?'right':'wrong');$('pguess').querySelector(`[data-o="${CSS.escape(p.sym)}"]`).classList.add('right');$('pans').style.display='block';say(base);$('pscore').textContent=`本次猜对 ${gs[0]} / ${gs[1]}`}}
+ $('pguess').dataset.done='';
+ $('pnav').innerHTML=`<button class="ghost" id="pprev">上一个</button><button class="play" id="pnext">下一个</button>`;
+ $('pprev').onclick=()=>{pi_=(pi_-1+P[pg][1].length)%P[pg][1].length;renderCard()};
+ $('pnext').onclick=()=>{pi_=(pi_+1)%P[pg][1].length;renderCard()}};
+$('pshow').onclick=()=>{$('pans').style.display='block'};
+$('groups').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;pg=b.dataset.g;pi_=0;renderGroups();renderCard()};
+
+/* ---------- 打开手册某一节 ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const c=b.dataset.ch==='附录'?'app':b.dataset.ch;
+ const el=$('hb-'+c)||$('hb-'+c.split('.')[0]);if(!el)return;goView('handbook');requestAnimationFrame(()=>{el.scrollIntoView({block:'start'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')})});
+$('toc').innerHTML=[...document.querySelectorAll('#hbody .hbc')].map(s=>`<button data-ch="${esc(s.id.slice(3))}">${esc(s.querySelector('h3').textContent)}</button>`).join('');
+
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.gw');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.click()}});
+/* ---------- 搜索 ---------- */
+let keys=[],si=-1;
+$('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();si=-1;
+ if(!DB||!q){$('sug').style.display='none';return}
+ const m=[];for(const k of keys){if(k.startsWith(q)){m.push(k);if(m.length>=7)break}}
+ $('sug').innerHTML=m.map(k=>`<div data-go="${esc(k)}"><span>${esc(k)}</span><small>${esc(DB[k][0].split('\n')[0])}</small></div>`).join('');$('sug').style.display=m.length?'block':'none'});
+$('q').addEventListener('keydown',e=>{const it=[...$('sug').children];if(!it.length||$('sug').style.display==='none')return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle('on',i===si))}
+ else if(e.key==='Enter'&&si>=0){e.preventDefault();$('q').value=it[si].dataset.go;$('sug').style.display='none';show($('q').value)}});
+document.addEventListener('click',e=>{if(!e.target.closest('form')||e.target.closest('#sug'))$('sug').style.display='none'});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('sug').style.display='none';show($('q').value)});
+addEventListener('hashchange',route);
+
+recent(store('vr')||[]);renderGroups();renderCard();{const h=decodeURIComponent(location.hash.slice(1));if(VIEWS[h])goView(h,1)}
+(async()=>{try{const r=await fetch('words.json');const rd=r.body.getReader();const parts=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('load').textContent=`正在载入词库　${(n/1048576).toFixed(1)} MB`}
+ const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+ DB=JSON.parse(new TextDecoder().decode(buf));keys=Object.keys(DB);RK=keys.filter(k=>DB[k][3]<99999).sort((a,b)=>DB[a][3]-DB[b][3]);
+ const h=decodeURIComponent(location.hash.slice(1));const w=h&&!VIEWS[h]?h:'banana';$('q').value=w;show(w);renderCard();if(VIEWS[h])goView(h,1)}
+ catch(e){$('load').textContent='词库载入失败，请刷新页面重试。'}})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1325 @@
+% !TEX program = xelatex
+% 英语元音字母发音完整判断手册 v3（美音版）
+% 编译：xelatex vowel_v3.tex（需运行两次以生成目录页码）
+% 字体：中文用 Noto Sans CJK SC（或回退到系统中的 Source Han Sans SC / PingFang SC /
+%       Microsoft YaHei 等），音标用 DejaVu Sans（或回退到 Charis SIL / Doulos SIL 等）。
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.8in,right=0.8in,top=0.85in,bottom=0.8in]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{longtable,array,booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks,bookmarksnumbered=false]{hyperref}
+\usepackage{etoolbox}
+\usepackage{needspace}
+
+% ---------- 字体 ----------
+\makeatletter
+\newcommand{\trysetfonts}{%
+  \IfFontExistsTF{Noto Sans CJK SC}{\setmainfont{Noto Sans CJK SC}}{%
+  \IfFontExistsTF{Source Han Sans SC}{\setmainfont{Source Han Sans SC}}{%
+  \IfFontExistsTF{PingFang SC}{\setmainfont{PingFang SC}}{%
+  \IfFontExistsTF{Microsoft YaHei}{\setmainfont{Microsoft YaHei}}{%
+  \IfFontExistsTF{SimHei}{\setmainfont{SimHei}}{%
+  \IfFontExistsTF{Noto Sans SC}{\setmainfont{Noto Sans SC}}{\setmainfont{Latin Modern Roman}}}}}}}%
+  \IfFontExistsTF{DejaVu Sans}{\newfontfamily\ipafont{DejaVu Sans}}{%
+  \IfFontExistsTF{Charis SIL}{\newfontfamily\ipafont{Charis SIL}}{%
+  \IfFontExistsTF{Doulos SIL}{\newfontfamily\ipafont{Doulos SIL}}{%
+  \IfFontExistsTF{Gentium Plus}{\newfontfamily\ipafont{Gentium Plus}}{%
+  \IfFontExistsTF{Arial Unicode MS}{\newfontfamily\ipafont{Arial Unicode MS}}{%
+  \newfontfamily\ipafont{Latin Modern Roman}}}}}}%
+}
+\makeatother
+\trysetfonts
+\let\sfdefault\rmdefault
+% 让 XeTeX 用 ICU 规则在汉字之间断行（无需 xeCJK / ctex）
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\sloppy
+\emergencystretch=3em
+\newcommand{\ipaf}[1]{\raisebox{0pt}[0.78em][0.22em]{{\ipafont #1}}}
+\newcommand{\ipa}[1]{\raisebox{0pt}[0.78em][0.22em]{{\ipafont\small\color{ipac}\mbox{#1}}}}
+
+% ---------- 颜色 ----------
+\definecolor{navy}{HTML}{1B4565}
+\definecolor{teal}{HTML}{2B6A8F}
+\definecolor{slate}{HTML}{3D5A70}
+\definecolor{muted}{HTML}{6B7F90}
+\definecolor{ipac}{HTML}{123F5F}
+\definecolor{rulec}{HTML}{8EA9BD}
+\definecolor{tblhead}{HTML}{DBE9F4}
+\definecolor{tblalt}{HTML}{F6F9FC}
+\definecolor{blueb}{HTML}{E9F2F9}
+\definecolor{orangeb}{HTML}{FDF2E2}
+\definecolor{orangel}{HTML}{E0922F}
+\definecolor{orangea}{HTML}{A8610F}
+\definecolor{greenb}{HTML}{E9F6EE}
+\definecolor{greenl}{HTML}{3E9B5B}
+\definecolor{greena}{HTML}{26703F}
+\definecolor{redb}{HTML}{FBEBEC}
+\definecolor{redl}{HTML}{C4474F}
+\definecolor{reda}{HTML}{A02A32}
+
+% ---------- 标题 ----------
+\newcommand{\chapsec}[3]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}%
+  \phantomsection #2%
+  \pdfbookmark[1]{#3}{}%
+  {\Large\bfseries\color{navy} #1\par}\vspace{-3pt}%
+  {\color{rulec}\hrule height 1.2pt}\vspace{6pt}}
+\newcommand{\subsec}[1]{\par\vspace{9pt}\needspace{4\baselineskip}{\large\bfseries\color{teal} #1\par}\vspace{3pt}}
+
+% ---------- 提示框 ----------
+\newenvironment{callout}[2]
+  {\par\begingroup
+   \def\cb{blueb}\def\cl{teal}\def\ca{navy}%
+   \ifstrequal{#1}{orange}{\def\cb{orangeb}\def\cl{orangel}\def\ca{orangea}}{}%
+   \ifstrequal{#1}{green}{\def\cb{greenb}\def\cl{greenl}\def\ca{greena}}{}%
+   \ifstrequal{#1}{red}{\def\cb{redb}\def\cl{redl}\def\ca{reda}}{}%
+   \begin{tcolorbox}[enhanced,breakable=false,colback=\cb,colframe=\cb,boxrule=0pt,
+     borderline west={3pt}{0pt}{\cl},arc=1.5pt,left=7pt,right=7pt,top=5pt,bottom=5pt,
+     before skip=8pt,after skip=8pt]
+   {\bfseries\color{\ca} #2\par}\vspace{2pt}\small}
+  {\end{tcolorbox}\endgroup\par}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{8pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\footnotesize\color{muted}英语元音字母发音完整判断手册 · v3}
+\fancyfoot[C]{\footnotesize\color{muted}第 \thepage\ 页}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{muted}第 \thepage\ 页}}
+\hypersetup{pdftitle={英语元音字母发音完整判断手册 v3},pdfauthor={}}
+
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{0.22\textheight}
+{\fontsize{30}{36}\selectfont\bfseries\color{navy} 英语元音字母发音\par}
+\vspace{4pt}
+{\fontsize{24}{30}\selectfont\bfseries\color{teal} 完整判断手册\par}
+\vspace{16pt}{\large\color{slate} 从“看到字母就猜”到“按结构判断陌生单词”\par}
+\vspace{10pt}{\small\color{muted} v3 增强版 · 全部采用通用美式英语（General American）\par}
+\vspace{22pt}\begin{minipage}{0.8\textwidth}\centering\footnotesize\color{slate} 长短元音｜6 类音节｜音节划分｜silent e｜元音组合｜r-controlled vowels｜弱读｜
+  重音预测｜词尾读法｜易混音辨听｜高频例外｜判断树｜练习｜学习计划\end{minipage}
+\vspace{26pt}
+
+\begin{callout}{blue}{一句话核心}
+不要问“a/e/i/o/u 固定读什么”，而要问：它现在处在什么拼写结构、什么音节、有没有重音？
+\end{callout}
+\end{titlepage}
+
+\clearpage
+
+\needspace{31\baselineskip}
+
+\chapsec{目录与使用方法}{}{目录与使用方法}
+
+{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0788\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2660\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5418\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0985\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{章节} & \textbf{标题} & \textbf{你会解决的问题} & \textbf{页码} \\ \hline
+\endfirsthead
+\hline\rowcolor{tblhead}\textbf{章节} & \textbf{标题} & \textbf{你会解决的问题} & \textbf{页码} \\ \hline
+\endhead
+1. & 先建立正确模型 & 为什么 5 个元音字母却有很多元音音？ & \pageref{ch:1} \\ \hline
+2. & 元音音标总表 & 美式音标总表；不同词典符号怎么对应 & \pageref{ch:2} \\ \hline
+3. & 六类音节 & 闭音节、开音节、VCe、元音组合、r 音节、consonant-le & \pageref{ch:3} \\ \hline
+4. & 音节划分 & VCV / VCCV / consonant-le 怎么切；tiger 与 river 为什么不同 & \pageref{ch:4} \\ \hline
+5. & Silent e & 什么时候让前元音变长；什么时候 e 在做别的工作 & \pageref{ch:5} \\ \hline
+6. & 元音组合 & 稳定组合 + 多音值词族（ea/oo/ou/ow/ie/ei/ui）+ ough + u 的两种读法 & \pageref{ch:6} \\ \hline
+7. & R-controlled vowels & ar/or/er/ir/ur、wor-/war-、air/ear/ore/ire/ure、双写 rr & \pageref{ch:7} \\ \hline
+8. & 单元音特殊环境 & w/qu、all/alk、-ind/-ild、-old/-olt、o 读 \ipa{/ʌ/} 的词族等 & \pageref{ch:8} \\ \hline
+9. & y / gh / 特殊拼写 & y 作元音、igh、gh、ew/ue 等 & \pageref{ch:9} \\ \hline
+10. & 重音与弱读 & schwa、弱 \ipa{/ɪ/}、功能词弱读、为什么拼写看起来“不守规则” & \pageref{ch:10} \\ \hline
+11. & 重音预测规则 & 新增：怎么在查词典之前先猜出重音位置 & \pageref{ch:11} \\ \hline
+12. & 词缀、词尾与词形变化 & -ing、非重读词尾、-ed 与 -s/-es 的三种读法、派生词重音变化 & \pageref{ch:12} \\ \hline
+13. & 同形异音与美音要点 & read/live/wind 等；美式口音要点 & \pageref{ch:13} \\ \hline
+14. & 易混元音对：怎么听、怎么发 & 新增：sit/seat、full/fool、bad/bed 等最小对立词 & \pageref{ch:14} \\ \hline
+15. & 完整判断树 & 拿到陌生词时按什么顺序判断 & \pageref{ch:15} \\ \hline
+16. & 30 个逐词拆解 & 从简单到复杂的示范 & \pageref{ch:16} \\ \hline
+17. & 分级练习：105 个词 & A–H 八组，覆盖结构、重音、词尾、例外 & \pageref{ch:17} \\ \hline
+18. & 练习答案 & 先看结构，再核对音值 & \pageref{ch:18} \\ \hline
+19. & 查词典 & 不确定时只看重音、目标 IPA、录音三件事 & \pageref{ch:19} \\ \hline
+20. & 四周学习计划与错题本 & 新增：每天 15 分钟怎么练；错题怎么记 & \pageref{ch:20} \\ \hline
+21. & 一页速查 & 一页式复习框架 & \pageref{ch:21} \\ \hline
+22. & 最终记忆 & 真正需要留下的 10 条核心原则 & \pageref{ch:22} \\ \hline
+附录 & 高频例外词表 & 新增：按词族整理，可直接背、可打印 & \pageref{ch:app} \\ \hline
+\end{longtable}}
+
+\begin{callout}{blue}{三种读法，按需选择}
+\textbf{第一次（建立框架）}：按顺序读第 1–5、7 章，做第 17 章 A–C 组。\newline\hspace*{0pt}\textbf{第二次（查漏补缺）}：读第 6、8、10–12 章，做 D–H 组，把读错的词记进第 20 章的错题本。\newline\hspace*{0pt}\textbf{以后（日常使用）}：只看第 15 章判断树 + 第 21 章速查表 + 附录例外词表；真正不确定时再查词典音标和录音。
+\end{callout}
+
+\begin{callout}{green}{v3 相比 v2 的主要改进}
+① 新增第 2 章音标总表（美式）；② 新增第 11 章重音预测——v2 一直说“先找重音”，但没教怎么找；③ 新增第 12 章 -ed / -s 读法与非重读词尾；④ 新增第 14 章易混元音对的听与发；⑤ 新增附录例外词表和第 20 章学习计划；⑥ 练习从 75 词扩到 105 词（v2 标题写“60 个词”，实际是 75 个，已更正）；⑦ 补全 ure、wor-/war-、u 的 \ipa{/uː/} 与 \ipa{/juː/}、o 读 \ipa{/ʌ/} 等高频规律。
+\end{callout}
+
+\clearpage
+
+\needspace{15\baselineskip}
+
+\chapsec{1. 先建立正确模型：字母不是声音}{\label{ch:1}}{1. 先建立正确模型：字母不是声音}
+
+英语主要有 5 个元音字母 a/e/i/o/u（y 有时也充当元音），但实际元音声音远多于 5 个。因此“一个字母 = 一个固定声音”的思维从一开始就会导致混乱。
+
+
+\par\needspace{9\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3448\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{同一个 a} & \textbf{结构/环境} & \textbf{常见美式读音} \\ \hline
+cat & 闭音节 & \ipa{/æ/} \\ \hline
+cake & a\_e (VCe) & \ipa{/eɪ/} \\ \hline
+car & ar & \ipa{/ɑr/} \\ \hline
+rain & ai & \ipa{/eɪ/} \\ \hline
+about & 非重读 & \ipa{/ə/} \\ \hline
+all & a + ll & \ipa{/ɔ/}（部分口音接近 \ipa{/ɑ/}） \\ \hline
+father & a 在 f/th 前的少数词 & \ipa{/ɑ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{orange}{目标不是“100\% 猜中”}
+自然拼读（phonics）的作用是提高首读正确率。英语受历史拼写和外来词影响很大，所以遇到多音值组合、专有名词或借词，最终仍应以词典音标和录音为准。一个现实的目标：高频词和规则词读得稳，陌生词能说出判断依据，不确定时知道怎么查。
+\end{callout}
+
+\begin{callout}{blue}{本手册不处理什么}
+辅音（如 th、flap t、-ng）、句子重音和语调不在范围内。它们同样影响“听起来像不像”，但需要另外练习。
+\end{callout}
+
+\needspace{5\baselineskip}\subsec{1.1 为什么会这样？一句话版历史}
+
+英语拼写大体在 15–17 世纪定型，而此后元音发音发生了“元音大推移”（Great Vowel Shift），再加上法语、拉丁语、希腊语借词带来的拼写，所以今天的字母和读音常常对不上。这不是你的问题，而是英语本身的特点——规则多半管“高频的大多数”，剩下的靠词族和例外词表。
+
+
+\needspace{8\baselineskip}
+
+\chapsec{2. 元音音标总表（美式）}{\label{ch:2}}{2. 元音音标总表（美式）}
+
+先看清“目标声音”有哪些，后面所有规则才有落点。下表为通用美式英语（General American）。
+
+
+\needspace{16\baselineskip}\subsec{2.1 单元音}
+
+\par\needspace{13\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2660\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{音标} & \textbf{例词} & \textbf{常见拼写} & \textbf{备注} \\ \hline
+\ipa{/iː/}（也写 \ipa{/i/}） & see, tea, key；词尾 happy & ee, ea, e\_e, ie, ey, y & 词尾 happy 的 \ipa{/i/} 较短 \\ \hline
+\ipa{/ɪ/} & sit, big, build, gym & i, y, ui & 放松、短，不是中文“衣” \\ \hline
+\ipa{/ɛ/}（有的词典写 \ipa{/e/}） & bed, head, many & e, ea, a &  \\ \hline
+\ipa{/æ/} & cat, plan, hand & a & bath, class, ask 在美式里也读 \ipa{/æ/} \\ \hline
+\ipa{/ɑ/}（也写 \ipa{/ɑː/}） & hot, father, palm, want & o, a & 与 \ipa{/ɔ/} 在很多美音中合并（cot–caught） \\ \hline
+\ipa{/ɔ/} & thought, all, saw, long & au, aw, all, ough, o & 部分美音与 \ipa{/ɑ/} 合并 \\ \hline
+\ipa{/ʊ/} & book, put, could & oo, u, ou &  \\ \hline
+\ipa{/uː/}（也写 \ipa{/u/}） & food, blue, rule, fruit & oo, ue, ew, u\_e, ui &  \\ \hline
+\ipa{/ʌ/} & cup, love, young & u, o, ou &  \\ \hline
+\ipa{/ə/}（schwa） & about, banana, sofa & 任何非重读元音 & 最常见的元音 \\ \hline
+\ipa{/ɝ/} 与 \ipa{/ɚ/} & bird, turn；teacher & ir, er, ur, wor-；非重读 er/or/ar & r 音色；重读 \ipa{/ɝ/}，非重读 \ipa{/ɚ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{10\baselineskip}\subsec{2.2 双元音}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3448\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{音标} & \textbf{例词} & \textbf{常见拼写} \\ \hline
+\ipa{/eɪ/} & day, cake, rain, eight & a\_e, ai, ay, eigh, ea \\ \hline
+\ipa{/aɪ/} & time, my, night, pie & i\_e, y, igh, ie \\ \hline
+\ipa{/ɔɪ/} & boy, coin & oy, oi \\ \hline
+\ipa{/aʊ/} & now, house & ow, ou \\ \hline
+\ipa{/oʊ/} & go, home, snow, boat & o, o\_e, ow, oa \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{12\baselineskip}\subsec{2.3 带 r 的元音（美式 r 要实际发出来）}
+
+\par\needspace{9\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2955\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6895\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{音标} & \textbf{例词} \\ \hline
+\ipa{/ɑr/} & car, park, heart \\ \hline
+\ipa{/ɔr/} & door, short, four \\ \hline
+\ipa{/ɛr/} & air, care, there \\ \hline
+\ipa{/ɪr/} & near, deer, here \\ \hline
+\ipa{/ʊr/} & tour, sure, poor \\ \hline
+\ipa{/aɪr/} & fire, tired \\ \hline
+\ipa{/aʊr/} & hour, flower \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{2.4 怎么读词典里的符号}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0985\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4925\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{符号} & \textbf{含义} & \textbf{例子} \\ \hline
+\ipaf{ˈ} & 主重音，标在重读音节之前 & about \ipa{/əˈbaʊt/}（重音在 -bout） \\ \hline
+\ipaf{ˌ} & 次重音 & education \ipa{/ˌɛdʒəˈkeɪʃən/} \\ \hline
+\ipaf{ː} & 长音符；在美式里“长”同时意味着更紧、更靠近嘴角发力 & see \ipa{/siː/} 与 sit \ipa{/sɪt/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{orange}{同一个音，不同词典写法不同}
+\ipa{/ɛ/} ≈ \ipa{/e/}；\ipa{/ɝ/} ≈ \ipa{/ɜːr/}；\ipa{/i/} ≈ \ipa{/iː/}；\ipa{/ɑ/} ≈ \ipa{/ɑː/}。看到不熟悉的符号时，先查该词典自带的“音标表”，不要把两本词典的符号混在一起背。
+\end{callout}
+
+\needspace{14\baselineskip}
+
+\chapsec{3. 六类音节：元音判断的骨架}{\label{ch:3}}{3. 六类音节：元音判断的骨架}
+
+\par\needspace{8\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1872\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2856\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2364\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{音节类型} & \textbf{核心特征} & \textbf{常见元音行为} & \textbf{例词} \\ \hline
+Closed 闭音节 & 元音后被辅音关住 & 常读短音 & cat, bed, sit, hot, cup \\ \hline
+Open 开音节 & 音节以元音结尾 & 常读长音 & he, go, hi; ti-ger \\ \hline
+VCe / silent e & 元音 + 辅音 + 词尾 e & 前元音常读长音 & name, these, time, home, cute \\ \hline
+Vowel team & 两个或更多字母共同表示元音 & 按组合判断 & rain, green, boat, night \\ \hline
+R-controlled & 元音后紧跟 r & r 改变元音 & car, bird, turn, short \\ \hline
+Consonant-le & 词尾 辅音+le 构成音节 & 末尾 -le 自成弱音节 & table, little, purple \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{10\baselineskip}\subsec{3.1 五个元音字母的基础“短音 vs 长音”}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0985\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{字母} & \textbf{典型短音} & \textbf{例词} & \textbf{典型长音} & \textbf{例词} \\ \hline
+a & \ipa{/æ/} & cat, map & \ipa{/eɪ/} & cake, name \\ \hline
+e & \ipa{/ɛ/} & bed, ten & \ipa{/iː/} & he, these \\ \hline
+i & \ipa{/ɪ/} & sit, big & \ipa{/aɪ/} & bike, time \\ \hline
+o & \ipa{/ɑ/}（美） & hot, box & \ipa{/oʊ/} & home, nose \\ \hline
+u & \ipa{/ʌ/} & cup, bus & \ipa{/juː/} 或 \ipa{/uː/} & cute, rule \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{blue}{记忆抓手}
+长音通常接近字母名：A \ipa{/eɪ/}，E \ipa{/iː/}，I \ipa{/aɪ/}，O \ipa{/oʊ/}，U \ipa{/juː/}。这只是“典型长音”，不是所有读音。
+\end{callout}
+
+\begin{callout}{orange}{判断优先级（很重要）}
+元音组合（如 ai、ee、oa）和 r 音节（如 ar、or、ur）的优先级\textbf{高于}普通开/闭音节。也就是说，先认出组合和 r，再谈开闭。
+\end{callout}
+
+\needspace{8\baselineskip}
+
+\chapsec{4. 音节划分：最容易被遗漏、却最关键的一步}{\label{ch:4}}{4. 音节划分：最容易被遗漏、却最关键的一步}
+
+要判断开音节还是闭音节，必须先知道单词如何切音节。音节划分不是绝对机械规则，下面的“先尝试，再修正”方法很实用。
+
+
+\needspace{5\baselineskip}\subsec{4.1 VCV：两个元音之间只有一个辅音}
+
+先尝试把中间辅音划到第二个音节，让第一个音节开放，第一个元音尝试读长音；如果读出来不像常见的词，就把辅音划到前面，使第一个音节闭合、元音读短音。
+
+
+\par\needspace{8\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5418\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{单词} & \textbf{尝试划分} & \textbf{结果} \\ \hline
+tiger & ti-ger & ti- 开音节，i → \ipa{/aɪ/} \\ \hline
+robot & ro-bot & ro- 开音节，o → \ipa{/oʊ/} \\ \hline
+music & mu-sic & mu- 开音节，u → \ipa{/juː/} \\ \hline
+river & riv-er & 第一个音节实际闭合，i → \ipa{/ɪ/} \\ \hline
+lemon & lem-on & 第一个音节闭合，e → \ipa{/ɛ/} \\ \hline
+cabin & cab-in & 第一个音节闭合，a → \ipa{/æ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{orange}{VCV 不是硬规则}
+“先试开放音节”是解码策略，不是保证。tiger 与 river 看起来相似，但读法不同。下面的锚点词表帮你类比：遇到新词，先找最像的锚点。
+\end{callout}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4925\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4925\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{开放（元音读长音）} & \textbf{闭合（元音读短音）} \\ \hline
+tiger, spider, pilot, silent, final, \textbf{i} → \ipa{/aɪ/} & river, visit, limit, finish, city, habit, \textbf{i} → \ipa{/ɪ/} \\ \hline
+paper, baby, lady, bacon, label, basic, \textbf{a} → \ipa{/eɪ/} & cabin, planet, panic, travel, magic, \textbf{a} → \ipa{/æ/} \\ \hline
+open, robot, moment, total, focus, \textbf{o} → \ipa{/oʊ/} & body, problem, lobby, \textbf{o} → \ipa{/ɑ/} \\ \hline
+even, evil, equal, \textbf{e} → \ipa{/iː/} & seven, never, lemon, level, \textbf{e} → \ipa{/ɛ/} \\ \hline
+music, human, future, \textbf{u} → \ipa{/juː/} & study, punish, public, \textbf{u} → \ipa{/ʌ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{10\baselineskip}\subsec{4.2 双写辅音是“闭音节信号”}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3251\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3251\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3349\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{开放（单写）} & \textbf{闭合（双写）} & \textbf{元音变化} \\ \hline
+diner \ipa{/ˈdaɪnɚ/} & dinner \ipa{/ˈdɪnɚ/} & \ipa{/aɪ/} → \ipa{/ɪ/} \\ \hline
+super \ipa{/ˈsuːpɚ/} & supper \ipa{/ˈsʌpɚ/} & \ipa{/uː/} → \ipa{/ʌ/} \\ \hline
+later \ipa{/ˈleɪtɚ/} & latter \ipa{/ˈlætɚ/} & \ipa{/eɪ/} → \ipa{/æ/} \\ \hline
+hoping \ipa{/ˈhoʊpɪŋ/} & hopping \ipa{/ˈhɑpɪŋ/} & \ipa{/oʊ/} → \ipa{/ɑ/} \\ \hline
+taping \ipa{/ˈteɪpɪŋ/} & tapping \ipa{/ˈtæpɪŋ/} & \ipa{/eɪ/} → \ipa{/æ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+反过来，看到 rabbit、little、summer、happy、dinner 里的双写，就知道前面的元音读短音。
+
+
+\needspace{5\baselineskip}\subsec{4.3 VCCV：两个元音之间有两个辅音}
+
+通常尝试在两个辅音之间切开：rab-bit, nap-kin, pic-nic。若两个字母构成不可拆的辅音组合（sh/ch/th/ph/ck），通常保持在一起（fa-ther 里 th 不拆；pick-le 里 ck 不拆）。复合词应优先按词素边界切分。
+
+
+\needspace{5\baselineskip}\subsec{4.4 consonant-le：结尾“辅音 + le”}
+
+词尾出现“辅音 + le”时，从末尾往前数三个字母，在该辅音前切分：ta-ble, lit-tle, pur-ple, ap-ple。前一个音节是否开/闭，再据此判断前面的元音：ta-ble（开，\ipa{/eɪ/}）与 lit-tle（闭，\ipa{/ɪ/}）。
+
+
+\needspace{5\baselineskip}\subsec{4.5 前缀、后缀和复合词优先保留词素}
+
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item un-happy、re-play、help-less：能识别前后缀时，优先保留词素边界。
+\item sun-set、bed-room：复合词通常先按两个已知单词拆。
+\item 音节划分的最终目标不是“漂亮分隔”，而是帮助你识别元音结构和重音。
+\end{itemize}
+
+\needspace{13\baselineskip}
+
+\chapsec{5. Silent e：不仅仅是“让前元音变长”}{\label{ch:5}}{5. Silent e：不仅仅是“让前元音变长”}
+
+\needspace{10\baselineskip}\subsec{5.1 经典 VCe}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3251\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3251\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3349\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{短音} & \textbf{加 e 后} & \textbf{变化} \\ \hline
+cap \ipa{/kæp/} & cape \ipa{/keɪp/} & a: \ipa{/æ/} → \ipa{/eɪ/} \\ \hline
+pet \ipa{/pɛt/} & Pete \ipa{/piːt/} & e: \ipa{/ɛ/} → \ipa{/iː/} \\ \hline
+kit \ipa{/kɪt/} & kite \ipa{/kaɪt/} & i: \ipa{/ɪ/} → \ipa{/aɪ/} \\ \hline
+hop \ipa{/hɑp/} & hope \ipa{/hoʊp/} & o: \ipa{/ɑ/} → \ipa{/oʊ/} \\ \hline
+cub \ipa{/kʌb/} & cube \ipa{/kjuːb/} & u: \ipa{/ʌ/} → \ipa{/juː/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{5\baselineskip}\subsec{5.2 为什么 have / give / love / come 不遵守“magic e”？}
+
+因为 final e 还有其他拼写功能。英语单词通常不以字母 v 结尾，所以 have、give、love 末尾需要 e，但这个 e 并没有把前元音变成长音。come、done、some 等则属于高频历史拼写例外。
+
+
+\par\needspace{6\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3152\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{final e 的其他作用} & \textbf{例词} & \textbf{说明} \\ \hline
+避免词尾 v & have, give, love, above & e 多数不负责把元音变长 \\ \hline
+让 c/g 变“软” & race, huge & c → \ipa{/s/}，g → \ipa{/dʒ/} \\ \hline
+维持传统拼写/词形 & come, done, some & 高频例外需整词记忆 \\ \hline
+构成其他元音组合 & blue, true & 这里 ue 更适合整体看待 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{11\baselineskip}\subsec{5.3 VCe 失效清单（高频）}
+
+\par\needspace{8\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7092\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{类型} & \textbf{例词与读音} \\ \hline
+o\_e 读 \ipa{/ʌ/} & come \ipa{/kʌm/}, some, done \ipa{/dʌn/}, none, love \ipa{/lʌv/}, above, glove, dove（鸽子） \\ \hline
+o\_e 读 \ipa{/uː/} & move \ipa{/muːv/}, prove \ipa{/pruːv/}, lose \ipa{/luːz/}, whose \ipa{/huːz/} \\ \hline
+a\_e 读 \ipa{/æ/} & have \ipa{/hæv/} \\ \hline
+i\_e 读 \ipa{/ɪ/} & give \ipa{/ɡɪv/}, live（动词）\ipa{/lɪv/} \\ \hline
+非重读 -ate/-ive/-ine/-age & private \ipa{/ˈpraɪvɪt/}, active \ipa{/ˈæktɪv/}, village \ipa{/ˈvɪlɪdʒ/}（见第 12 章） \\ \hline
+功能词 & are \ipa{/ɑr/}, were \ipa{/wɝ/}, there \ipa{/ðɛr/}, where \ipa{/wɛr/}, one \ipa{/wʌn/}, once \ipa{/wʌns/}, gone \ipa{/ɡɔn/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{orange}{看到词尾 e 时先问}
+它真的是 VCe 的“长音 e”，还是在做别的工作？尤其 have/give/love/come/done/some 不要机械套规则。
+\end{callout}
+
+\needspace{16\baselineskip}
+
+\chapsec{6. 元音组合：先整体识别，再判断音值}{\label{ch:6}}{6. 元音组合：先整体识别，再判断音值}
+
+\needspace{13\baselineskip}\subsec{6.1 相对稳定、值得优先记住的组合}
+
+\par\needspace{10\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1576\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1675\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3448\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3152\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{组合} & \textbf{常见音} & \textbf{例词} & \textbf{提示} \\ \hline
+ai / ay & \ipa{/eɪ/} & rain, train / day, play & ay 常见于词尾 \\ \hline
+ee & \ipa{/iː/} & see, green, meet & 较稳定 \\ \hline
+oa & \ipa{/oʊ/} & boat, road, coat & 较稳定 \\ \hline
+oi / oy & \ipa{/ɔɪ/} & coin, point / boy, toy & oy 常见于词尾 \\ \hline
+igh & \ipa{/aɪ/} & night, light, high & gh 不单独发音 \\ \hline
+eigh & \ipa{/eɪ/} & eight, weigh, neighbor & 例外：height \ipa{/haɪt/}, sleight \\ \hline
+au / aw & \ipa{/ɔ/} & author, August / saw, law & 部分美音与 \ipa{/ɑ/} 合并 \\ \hline
+ew / ue & \ipa{/uː/} 或 \ipa{/juː/} & grew, few / blue, cue & 见 6.4 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{6.2 多音值组合：必须按词族记，而不是只背一个音}
+
+{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0985\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1477\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7388\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{组合} & \textbf{读音} & \textbf{高频例词} \\ \hline
+\endfirsthead
+\hline\rowcolor{tblhead}\textbf{组合} & \textbf{读音} & \textbf{高频例词} \\ \hline
+\endhead
+ea & \ipa{/iː/} & eat, sea, team, clean, mean, speak, please, teach, dream, season \\ \hline
+ & \ipa{/ɛ/} & head, bread, dead, breath, health, heavy, ready, weather, instead, measure, pleasure, feather \\ \hline
+ & \ipa{/eɪ/} & great, break, steak（几乎只有这三个） \\ \hline
+oo & \ipa{/uː/} & food, moon, school, soon, tool, cool, pool, boot, choose \\ \hline
+ & \ipa{/ʊ/} & book, look, good, foot, wood, cook, stood, hook, wool, took \\ \hline
+ & \ipa{/ʌ/} 或 \ipa{/ɔr/} & blood, flood（\ipa{/ʌ/}）；door, floor（\ipa{/ɔr/}）；room/roof/root 两读都有 \\ \hline
+ou & \ipa{/aʊ/} & out, house, mouth, found, cloud, sound, round, mouse \\ \hline
+ & \ipa{/ʌ/} & young, country, touch, couple, double, trouble, enough, cousin \\ \hline
+ & \ipa{/uː/} & soup, group, through, youth \\ \hline
+ & \ipa{/ʊ/} & could, would, should \\ \hline
+ & \ipa{/ɔr/}、\ipa{/ɝ/} & four, course, court, pour（\ipa{/ɔr/}）；journey, courage（\ipa{/ɝ/}） \\ \hline
+ow & \ipa{/aʊ/} & now, how, cow, town, brown, down, crowd, flower, power, allow \\ \hline
+ & \ipa{/oʊ/} & snow, know, show, grow, slow, low, window, yellow, follow, own \\ \hline
+ie & \ipa{/aɪ/} & pie, tie, die, lie；cried, tried, flies；diet, quiet, science \\ \hline
+ & \ipa{/iː/} & field, piece, believe, chief, thief, niece, relief, brief \\ \hline
+ & \ipa{/ɛ/} & friend \\ \hline
+ei & \ipa{/iː/} & receive, ceiling, either, neither, seize, protein \\ \hline
+ & \ipa{/eɪ/} & eight, weigh, vein, reign, neighbor, veil \\ \hline
+ & \ipa{/aɪ/}、\ipa{/ɛr/} & height（\ipa{/aɪ/}）；their, heir（\ipa{/ɛr/}） \\ \hline
+ui & \ipa{/uː/} & fruit, juice, suit, cruise, bruise \\ \hline
+ & \ipa{/ɪ/} & build, guilt, guitar, circuit \\ \hline
+\end{longtable}}
+
+\begin{callout}{green}{几条实用的“小助记”}
+\textbf{ow}：单音节词尾的 how/now/cow 读 \ipa{/aʊ/}；know/show/grow/slow/blow 读 \ipa{/oʊ/}。再看后面：-own 里 down/town/brown/crown 读 \ipa{/aʊn/}，但 known/shown/grown/blown 读 \ipa{/oʊn/}。\newline\hspace*{0pt}\textbf{ie / ei}：“i 在 e 前，除非在 c 后”（believe / receive）只对 \ipa{/iː/} 有效，且有 weird、seize、protein 等例外，别把它当成通用规则。\newline\hspace*{0pt}\textbf{ea}：先猜 \ipa{/iː/}；若是 head、bread、health 一类，则用词族记 \ipa{/ɛ/}；great、break、steak 三个词单独记 \ipa{/eɪ/}。
+\end{callout}
+
+\needspace{12\baselineskip}\subsec{6.3 ough：不要试图用一条规则解决}
+
+\par\needspace{9\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7388\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{读音类型} & \textbf{例词} \\ \hline
+\ipa{/oʊ/} & though, dough, although \\ \hline
+\ipa{/uː/} & through \\ \hline
+\ipa{/ɔ/} & thought, bought, ought, brought \\ \hline
+\ipa{/ʌf/} & rough, tough, enough \\ \hline
+\ipa{/ɔf/} & cough, trough（常见美式） \\ \hline
+\ipa{/aʊ/} & bough \\ \hline
+弱读/其他 & thorough \ipa{/ˈθɝoʊ/}, borough \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{blue}{ough 的学习策略}
+把它当成“多个词族”，不要把 ough 当作一个固定元音组合。看到陌生 ough 词时，词典确认通常比硬猜更高效。
+\end{callout}
+
+\needspace{5\baselineskip}\subsec{6.4 u / ue / ew：\ipa{/uː/} 还是 \ipa{/juː/}？}
+
+这一条有明确规律，值得单独记：
+
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3743\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2660\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3448\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{前面的辅音} & \textbf{读音} & \textbf{例词} \\ \hline
+p, b, m, f, v, k, g, h（唇音、喉音） & \ipa{/juː/} & pure, beauty, music, few, view, cute, argue, huge \\ \hline
+l, r, \ipaf{ʃ}, \ipaf{ʒ}, t\ipaf{ʃ}, d\ipaf{ʒ}, j & \ipa{/uː/}（不带 /j/） & blue, rule, true, June, chew, flute \\ \hline
+t, d, n, s, z, \ipaf{θ} & \ipa{/uː/}（美式不带 /j/） & tune \ipa{/tuːn/}, due, new, suit, student \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{20\baselineskip}
+
+\chapsec{7. R-controlled vowels：r 会重塑前面的元音}{\label{ch:7}}{7. R-controlled vowels：r 会重塑前面的元音}
+
+\par\needspace{14\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2364\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2167\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5319\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{拼写} & \textbf{常见美式读音} & \textbf{例词} \\ \hline
+ar & \ipa{/ɑr/} & car, park, star, large \\ \hline
+or & \ipa{/ɔr/} & short, sport, north, horse \\ \hline
+er / ir / ur & 重读常 \ipa{/ɝ/} & her, term / bird, first / turn, nurse \\ \hline
+非重读 er / or / ar & \ipa{/ɚ/} & teacher, doctor, sugar, calendar \\ \hline
+air / are & \ipa{/ɛr/} & hair, chair / care, share \\ \hline
+eer / ear（近） & \ipa{/ɪr/} & deer, cheer, engineer / hear, near, clear, year \\ \hline
+ear（远） & \ipa{/ɝ/} & learn, earth, early, search, heard \\ \hline
+ear（其他） & \ipa{/ɛr/} 或 \ipa{/ɑr/} & bear, wear, pear（\ipa{/ɛr/}）；heart（\ipa{/ɑr/}） \\ \hline
+ore / oar / oor & \ipa{/ɔr/} & more, store, before / board, roar / door, floor \\ \hline
+ire & \ipa{/aɪr/} & fire, tired, wire, hire \\ \hline
+ure（重读） & \ipa{/jʊr/} & cure, pure \\ \hline
+-ure（非重读） & \ipa{/ɚ/} & picture \ipa{/ˈpɪktʃɚ/}, future, nature, measure \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{7\baselineskip}\subsec{7.1 两个重要的“拼写改读音”家族}
+
+\par\needspace{4\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1576\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2955\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5319\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{结构} & \textbf{读音} & \textbf{例词} \\ \hline
+wor- & \ipa{/wɝ/}（不是 \ipa{/wɔr/}） & word, work, world, worse, worst, worm, worth, worship, worry \\ \hline
+war- & \ipa{/wɔr/}（不是 \ipa{/wɑr/}） & war, warm, warn, ward, quarter \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+规律：w 后面的元音往往被“带圆”，所以 war 里的 a 靠近 \ipa{/ɔ/}，wor 里的 o 靠近 \ipa{/ɝ/}。
+
+
+\needspace{5\baselineskip}\subsec{7.2 双写 rr 常使元音保持短音}
+
+VrrV 结构里的元音通常不是 r-controlled：carry \ipa{/ˈkæri/}, mirror \ipa{/ˈmɪrɚ/}, terrible \ipa{/ˈtɛrəbəl/}, sorry \ipa{/ˈsɑri/}。对比 care \ipa{/kɛr/}, fire \ipa{/faɪr/}：r 后面不再接发音元音时，才形成 r 音节。
+
+
+\begin{callout}{blue}{美式英语重点}
+美式为 rhotic accent，r 通常实际发出来。因此 er/ir/ur 在重读音节里听起来非常接近；不要按字母分别想三个完全不同的元音。
+\end{callout}
+
+\needspace{18\baselineskip}
+
+\chapsec{8. 单个元音的特殊环境：规则之外还有“高频词族”}{\label{ch:8}}{8. 单个元音的特殊环境：规则之外还有“高频词族”}
+
+\par\needspace{12\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1576\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1477\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2856\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{结构} & \textbf{常见倾向} & \textbf{例词} & \textbf{注意} \\ \hline
+a + ll / lk / lt & 常向 \ipa{/ɔ/} 靠近 & all, call, talk, walk, salt, ball & 不同美音可能与 \ipa{/ɑ/} 合并 \\ \hline
+a 在 w / qu 后 & 不读普通 \ipa{/æ/} & want, wash, watch, water, quality, squash & wax, wag 等仍读 \ipa{/æ/} \\ \hline
+a 在 lm / f 前 & \ipa{/ɑ/} 或 \ipa{/æ/} & calm \ipa{/kɑm/}, palm, father / half \ipa{/hæf/} & 需整词记 \\ \hline
+-ild / -ind & 长 i \ipa{/aɪ/} & child, wild, mild, find, mind, kind, blind & build \ipa{/bɪld/}；wind 有同形异音 \\ \hline
+-old / -olt / -oll & 长 o \ipa{/oʊ/} & old, cold, hold, gold, told, bold / bolt, colt / roll, toll, stroll & doll \ipa{/dɑl/} 例外 \\ \hline
+-ost & 多数长 o & most, post, host, ghost & cost, lost 例外 \\ \hline
+-oth & 两读 & both \ipa{/boʊθ/} / cloth \ipa{/klɔθ/}, moth & 按词记 \\ \hline
+o 在 m / n / v / th 旁 & 常读 \ipa{/ʌ/} & come, some, son, ton, month, mother, brother, other, love, above, glove, cover, money, monkey, Monday, wonder, oven & 常见解释：古代手写 u/m/n/v 笔画拥挤，常以 o 代 u \\ \hline
+u 读 \ipa{/ʊ/} & 不要一律 \ipa{/ʌ/} & put, push, pull, full, bull, bush, sugar, pudding, butcher, cushion & 但 but, cut, much 读 \ipa{/ʌ/} \\ \hline
+o 读 \ipa{/uː/} 或 \ipa{/ʊ/} & 少数高频词 & do, to, who, two, tomb / wolf, woman \ipa{/ˈwʊmən/} & women \ipa{/ˈwɪmɪn/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+这些规律更适合按“词族”记忆，而不是升级成绝对规则。它们的价值在于：当普通闭音节规则读出来明显不对时，你会知道还有第二种高频可能。完整词表见附录。
+
+
+\needspace{18\baselineskip}
+
+\chapsec{9. y、gh 和其他特殊拼写}{\label{ch:9}}{9. y、gh 和其他特殊拼写}
+
+\par\needspace{12\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2955\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4432\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{结构} & \textbf{常见行为} & \textbf{例词} \\ \hline
+词尾 y（多音节） & 常 \ipa{/i/} & happy, city, baby \\ \hline
+词尾 y（单音节） & 常 \ipa{/aɪ/} & my, try, fly \\ \hline
+词中 y & 可读 \ipa{/ɪ/} 或 \ipa{/aɪ/} & gym, symbol；type, cycle \\ \hline
+词首 y & 辅音 /j/，不是元音 & yes, yellow, young \\ \hline
+igh & 整体常 \ipa{/aɪ/} & night, light, right \\ \hline
+gh & 可不发音 & though, through, high \\ \hline
+gh & 少数读 \ipa{/f/} & laugh, enough, rough \\ \hline
+ew & \ipa{/uː/} 或 \ipa{/juː/} & grew, new, few \\ \hline
+ue & \ipa{/uː/} 或 \ipa{/juː/} & blue, true, cue \\ \hline
+uy / ye / eye & \ipa{/aɪ/} & buy, guy, bye, eye \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{orange}{不要逐字母拼 gh}
+night 不是“g+h 各发一个音”。把 igh 当整体更有效；rough/enough 则把 -ough 看成另一个词族。
+\end{callout}
+
+\needspace{8\baselineskip}
+
+\chapsec{10. 重音与弱读：多音节词真正的分水岭}{\label{ch:10}}{10. 重音与弱读：多音节词真正的分水岭}
+
+英语中非重读音节的元音经常弱化。即使拼写完全一样，重读位置变化也可能让元音明显改变。
+
+
+\needspace{10\baselineskip}\subsec{10.1 Schwa \ipa{/ə/}：最常见的弱元音}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3448\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.6402\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{单词} & \textbf{现象} \\ \hline
+about \ipa{/əˈbaʊt/} & 首音节 a 非重读 → \ipa{/ə/} \\ \hline
+ago \ipa{/əˈɡoʊ/} & 首音节 a → \ipa{/ə/} \\ \hline
+banana \ipa{/bəˈnænə/} & 首尾元音都弱化 \\ \hline
+support \ipa{/səˈpɔrt/} & 首音节 u 弱化 \\ \hline
+sofa \ipa{/ˈsoʊfə/} & 末尾 a 弱化 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{5\baselineskip}\subsec{10.2 非重读不一定都是 \ipa{/ə/}}
+
+非重读元音还可能接近 \ipa{/ɪ/} 或 \ipa{/i/}。例如很多词尾 -y 是 \ipa{/i/}；某些非重读 i/e 也常接近 \ipa{/ɪ/}：begin \ipa{/bɪˈɡɪn/}, decide \ipa{/dɪˈsaɪd/}, return \ipa{/rɪˈtɝn/}。因此正确思路是“非重读 = 可能弱化”，而不是“非重读 = 一律 \ipa{/ə/}”。
+
+
+\needspace{9\baselineskip}\subsec{10.3 重音改变会带来元音改变}
+
+\par\needspace{6\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4432\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5418\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{重音/元音变化} \\ \hline
+PHOtograph \ipa{/ˈfoʊtəɡræf/} & 第一音节重读，o 饱满读 \ipa{/oʊ/} \\ \hline
+phoTOGraphy \ipa{/fəˈtɑɡrəfi/} & 重音向后移动，首音节弱化为 \ipa{/ə/} \\ \hline
+photoGRAPHic \ipa{/ˌfoʊtəˈɡræfɪk/} & 重音再后移，graph 重读，-ic 读 \ipa{/ɪk/} \\ \hline
+REcord (n.) / reCORD (v.) & 名词/动词重音不同，元音随之变化 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{5\baselineskip}\subsec{10.4 功能词的弱读形式}
+
+a、the、to、for、and 等功能词在句子里通常不重读，读成弱形式；这也是“教科书读音”与“实际口语”最明显的差别之一。
+
+
+\par\needspace{12\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{强读（单独说/强调）} & \textbf{弱读（句中常见）} \\ \hline
+the & \ipa{/ðiː/} & \ipa{/ðə/}（元音前 \ipa{/ði/}） \\ \hline
+a / an & \ipa{/eɪ/} \ipa{/æn/} & \ipa{/ə/} \ipa{/ən/} \\ \hline
+to & \ipa{/tuː/} & \ipa{/tə/} \\ \hline
+for & \ipa{/fɔr/} & \ipa{/fɚ/} \\ \hline
+of & \ipa{/ʌv/} 或 \ipa{/ɑv/} & \ipa{/əv/} \\ \hline
+and & \ipa{/ænd/} & \ipa{/ən/} \\ \hline
+can & \ipa{/kæn/} & \ipa{/kən/} \\ \hline
+at & \ipa{/æt/} & \ipa{/ət/} \\ \hline
+was & \ipa{/wʌz/} & \ipa{/wəz/} \\ \hline
+her & \ipa{/hɝ/} & \ipa{/hɚ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{blue}{多音节词优先级}
+如果你已经识别了字母组合，但读起来仍不自然，下一步不要继续“硬套拼写”，而要检查主重音在哪里（见第 11 章）。
+\end{callout}
+
+\needspace{8\baselineskip}
+
+\chapsec{11. 重音预测规则：在查词典之前先猜一遍}{\label{ch:11}}{11. 重音预测规则：在查词典之前先猜一遍}
+
+v2 多次说“先找重音”，但没有给出方法。重音位置有相当多的规律，掌握后猜对率会明显提高。每个多音节词有且只有一个主重音；重读元音饱满，其余元音容易弱化。
+
+
+\needspace{5\baselineskip}\subsec{11.1 三步找重音}
+
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item \textbf{先看后缀}（11.3 表）：有些后缀自己带重音，有些把重音固定在前一个音节。
+\item \textbf{再看双音节词的词性}：名词、形容词多重读第一音节；动词多重读第二音节。
+\item \textbf{复合名词}重读第一部分（BLACKboard）；其余情况查词典，并把词记进错题本。
+\end{enumerate}
+
+\needspace{9\baselineskip}\subsec{11.2 双音节词}
+
+\par\needspace{6\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3152\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4728\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{类型} & \textbf{规律} & \textbf{例词} \\ \hline
+名词 / 形容词 & 多重读第一音节 & TEAcher, DOCtor, HAPpy, PREtty, TABle, MOTHer \\ \hline
+动词 & 多重读第二音节 & reLAX, deCIDE, beGIN, forGET, aCCEPT, rePORT \\ \hline
+名词/动词同形 & 名词首重，动词尾重 & REcord / reCORD, PREsent / preSENT, OBject / obJECT, INcrease / inCREASE \\ \hline
+常见例外 & 借词、非重读前缀+重读词根 & hoTEL, maCHINE, poLICE, guiTAR, baLLOON \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{12\baselineskip}\subsec{11.3 后缀决定重音位置}
+
+\par\needspace{9\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3152\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2266\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{后缀} & \textbf{重音落点} & \textbf{例词} & \textbf{例外/提醒} \\ \hline
+-tion / -sion / -cian & 紧挨后缀之前的音节 & eduCAtion, deCIsion, muSIcian & 几乎没有例外 \\ \hline
+-ic / -ical & 后缀前一音节 & ecoNOMic, hisTORical, eLECtric & POLitics, CATHolic, LUnatic 等 \\ \hline
+-ity & 后缀前一音节 & aBILity, poSSIbility, eLECTRICity & 稳定 \\ \hline
+-ial / -ian / -ious / -eous & 后缀前一音节 & maTErial, iTALian, SERious, couRAgeous & 稳定 \\ \hline
+-ee / -eer / -ese / -ette / -ique & 后缀本身重读 & employEE, engiNEER, JapaNESE, cigaRETTE, techNIQUE & coffee, committee 例外 \\ \hline
+-ate（三音节以上，动词） & 倒数第三音节 & EDucate, CELebrate, NAvigate & create 等短词不适用 \\ \hline
+中性后缀 -ful, -less, -ness, -ment, -ing, -ed, -ly, -er, -y & 不改变词根重音 & deVELop → deVELopment；HAPpy → HAPpiness & -ment 前的元音往往弱化 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{11.4 同一个词根，重音随词性变化}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.5122\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4728\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词族} & \textbf{重音与元音变化} \\ \hline
+PHOtograph → phoTOGraphy → photoGRAPHic & 重音随后缀向后移动，原重读元音依次弱化 \\ \hline
+eCONomy → ecoNOMic → eCONomist & economy 和 economist 重音都在 -con-，只有 economic 后移到 -nom- \\ \hline
+DEMocrat → deMOCracy → democRATic & 同一词根出现三种重音位置 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{orange}{诚实的提醒}
+这些规律预测的是“大多数”。借词（hotel, police）、专有名词和部分高频词是例外。规则的价值是让你猜得更准、更快发现错在哪，不是取代词典。
+\end{callout}
+
+\needspace{13\baselineskip}
+
+\chapsec{12. 词缀、词尾与词形变化}{\label{ch:12}}{12. 词缀、词尾与词形变化}
+
+\needspace{10\baselineskip}\subsec{12.1 -ing：双写辅音 vs 保留长音}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2660\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4432\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{原词} & \textbf{变化} & \textbf{为什么} \\ \hline
+hop → hopping & 双写 p & 保持 hop 的短 o，不让它看起来像 hope \\ \hline
+run → running & 双写 n & 保持短 u \\ \hline
+hope → hoping & 去掉 final e & 原本 o\_e 的长音仍保留 \\ \hline
+make → making & 去掉 final e & a 仍读 \ipa{/eɪ/} \\ \hline
+ride → riding & 去掉 final e & i 仍读 \ipa{/aɪ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{20\baselineskip}\subsec{12.2 高频后缀与非重读词尾}
+
+\par\needspace{17\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2561\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2364\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4925\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词尾} & \textbf{常见读法} & \textbf{例词} \\ \hline
+-tion & \ipa{/ʃən/} & nation, station, education \\ \hline
+-sion & \ipa{/ʒən/} 或 \ipa{/ʃən/} & vision, decision, tension \\ \hline
+-cian & \ipa{/ʃən/} & musician, technician \\ \hline
+-age & \ipa{/ɪdʒ/} & village, message, image, package \\ \hline
+-ate（名词/形容词） & \ipa{/ət/} 或 \ipa{/ɪt/} & private, climate, accurate；separate（形容词） \\ \hline
+-ate（动词） & \ipa{/eɪt/} & create, educate；separate（动词） \\ \hline
+-ive & \ipa{/ɪv/} & active, native, positive \\ \hline
+-ity & \ipa{/əti/} & ability, quality, city \\ \hline
+-ous & \ipa{/əs/} & famous, nervous, serious \\ \hline
+-ment / -ness / -ful & \ipa{/mənt/} \ipa{/nəs/} \ipa{/fəl/} & movement, kindness, careful \\ \hline
+-al & \ipa{/əl/} & normal, final \\ \hline
+-en / -on / -an & \ipa{/ən/} & listen, lemon, person, human \\ \hline
+-er / -or / -ar & \ipa{/ɚ/}（美） & teacher, actor, sugar \\ \hline
+-ary（美） & 常 \ipa{/ɛri/} & library, dictionary, necessary \\ \hline
+-y（多音节） & \ipa{/i/} & happy, easy, family \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{12.3 -ed 的三种读法（词尾元音 \ipa{/ɪ/} 的来源）}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2660\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4432\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{前一个音} & \textbf{-ed 读法} & \textbf{例词} \\ \hline
+\ipa{/t/}、\ipa{/d/} & \ipa{/ɪd/}（多一个音节） & wanted \ipa{/ˈwɑntɪd/}, needed \ipa{/ˈniːdɪd/}, decided \\ \hline
+清辅音 /p k f s \ipaf{ʃ} t\ipaf{ʃ} \ipaf{θ}/ & \ipa{/t/} & stopped \ipa{/stɑpt/}, looked, laughed, missed, washed, watched \\ \hline
+浊辅音和元音 & \ipa{/d/} & played \ipa{/pleɪd/}, called, opened, loved, stayed \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+少数形容词中 -ed 读 \ipa{/ɪd/}：naked, wicked, beloved, rugged（按词记）。
+
+
+\needspace{8\baselineskip}\subsec{12.4 -s / -es 的三种读法}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2660\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4432\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{前一个音} & \textbf{-s 读法} & \textbf{例词} \\ \hline
+/s z \ipaf{ʃ} \ipaf{ʒ} t\ipaf{ʃ} d\ipaf{ʒ}/ & \ipa{/ɪz/}（多一个音节） & buses \ipa{/ˈbʌsɪz/}, watches, judges, roses, washes \\ \hline
+清辅音 /p t k f \ipaf{θ}/ & \ipa{/s/} & cups, cats, books, laughs \\ \hline
+浊辅音和元音 & \ipa{/z/} & dogs \ipa{/dɔɡz/}, boys, plays, bags \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{5\baselineskip}\subsec{12.5 “词根相同”也不保证元音永远不变}
+
+派生词可能改变重音，从而导致元音弱化或改变（见 11.4）。学习较长词时，最好把 base word + suffix 一起观察，而不是把每个元音字母逐个硬拼。
+
+
+\needspace{20\baselineskip}
+
+\chapsec{13. 拼写本身有时无法唯一决定发音}{\label{ch:13}}{13. 拼写本身有时无法唯一决定发音}
+
+\needspace{17\baselineskip}\subsec{13.1 同形异音词（heteronyms）}
+
+\par\needspace{14\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2167\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3841\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3841\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{拼写} & \textbf{读法 1} & \textbf{读法 2} \\ \hline
+read & \ipa{/riːd/} 现在时 & \ipa{/rɛd/} 过去时 \\ \hline
+live & \ipa{/lɪv/} “居住” & \ipa{/laɪv/} “现场的/活的” \\ \hline
+wind & \ipa{/wɪnd/} “风” & \ipa{/waɪnd/} “缠绕” \\ \hline
+bow & \ipa{/boʊ/} “弓” & \ipa{/baʊ/} “鞠躬” \\ \hline
+tear & \ipa{/tɪr/} “眼泪” & \ipa{/tɛr/} “撕裂” \\ \hline
+lead & \ipa{/liːd/} “带领” & \ipa{/lɛd/} “铅” \\ \hline
+row & \ipa{/roʊ/} “一排；划船” & \ipa{/raʊ/} “争吵” \\ \hline
+close & \ipa{/kloʊs/} “近的” & \ipa{/kloʊz/} “关闭” \\ \hline
+minute & \ipa{/ˈmɪnɪt/} “分钟” & \ipa{/maɪˈnuːt/} “微小的” \\ \hline
+wound & \ipa{/wuːnd/} “伤口；使受伤” & \ipa{/waʊnd/} wind 的过去式 \\ \hline
+does & \ipa{/dʌz/} “做（第三人称）” & \ipa{/doʊz/} “母鹿（复数）” \\ \hline
+polish / Polish & \ipa{/ˈpɑlɪʃ/} “擦亮” & \ipa{/ˈpoʊlɪʃ/} “波兰的” \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+这类词说明：有时必须依赖词义和句子语境；任何纯拼写规则都不可能解决 100\% 的发音。
+
+
+\needspace{12\baselineskip}\subsec{13.2 美式口音的几个特点}
+
+\par\needspace{9\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2561\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2955\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.4334\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{现象} & \textbf{美式读法} & \textbf{说明} \\ \hline
+hot/lot 的 o & \ipa{/ɑ/} & 嘴张大，舌位低 \\ \hline
+go/home 的 o & \ipa{/oʊ/} & 双元音，嘴唇收圆 \\ \hline
+car/bird 的 r & r 发出来 & 元音带 r 音色（\ipa{/ɑr/}、\ipa{/ɝ/}） \\ \hline
+bath/class 一类 a & \ipa{/æ/} & 和 cat 里的 a 同音 \\ \hline
+tune/new 的 u & \ipa{/uː/} & 不带 /j/ \\ \hline
+caught/cot & 很多美音已合并 & 是否合并因地区而异，练习时可统一读 \ipa{/ɑ/} 或 \ipa{/ɔ/}，保持一致即可 \\ \hline
+either/neither & \ipa{/ˈiːðɚ/} & 也有少数人读 \ipa{/ˈaɪðɚ/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{blue}{本手册默认}
+示例全部使用通用美式英语（General American）。选一种口音坚持练，比两种混着练效果好。
+\end{callout}
+
+\needspace{17\baselineskip}
+
+\chapsec{14. 易混元音对：怎么听、怎么发}{\label{ch:14}}{14. 易混元音对：怎么听、怎么发}
+
+对中文母语者来说，很多元音是“中文里没有的区别”，光靠拼写规则不够，还要训练耳朵和嘴型。下面的口型描述是经验性的近似，最终以音频为准。
+
+
+\par\needspace{11\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1379\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2462\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3743\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2266\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{对比} & \textbf{最小对立词} & \textbf{区别要点} & \textbf{拼写线索} \\ \hline
+\ipa{/iː/} vs \ipa{/ɪ/} & sheep–ship, seat–sit, leave–live, feel–fill & \ipa{/iː/} 嘴角向两侧拉开、肌肉绷紧、时间长；\ipa{/ɪ/} 放松、短而轻，\textbf{不是}中文“衣”。区别主要在“紧/松”，不只是长短。 & ee/ea/e\_e 多为 \ipa{/iː/}；闭音节 i 多为 \ipa{/ɪ/} \\ \hline
+\ipa{/uː/} vs \ipa{/ʊ/} & pool–pull, fool–full, Luke–look, suit–soot & \ipa{/uː/} 嘴唇明显收圆前伸、紧；\ipa{/ʊ/} 嘴唇略圆、放松、短，\textbf{不是}中文“乌”。 & oo 要按词族：food 类 \ipa{/uː/}，book 类 \ipa{/ʊ/}；put, full 读 \ipa{/ʊ/} \\ \hline
+\ipa{/æ/} vs \ipa{/ɛ/} & bad–bed, man–men, pan–pen, sad–said & \ipa{/æ/} 下巴放低、嘴张大、略向两侧拉，像“诶”和“啊”之间；\ipa{/ɛ/} 开口中等，较短。 & a 闭音节 \ipa{/æ/}；e 闭音节 \ipa{/ɛ/}；ea (head) \ipa{/ɛ/} \\ \hline
+\ipa{/ɪ/} vs \ipa{/ɛ/} & pin–pen, bit–bet, lid–led, sit–set & \ipa{/ɪ/} 开口小，舌位高；\ipa{/ɛ/} 开口更大。 & i 闭音节 \ipa{/ɪ/}；e 闭音节 \ipa{/ɛ/} \\ \hline
+\ipa{/ʌ/} vs \ipa{/ɑ/} & cup–cop, luck–lock, duck–dock, cut–cot & \ipa{/ʌ/} 短促，嘴半开，舌放松居中；\ipa{/ɑ/} 嘴张大，舌位低、靠后。 & u 多为 \ipa{/ʌ/}；o 闭音节多为 \ipa{/ɑ/}，但 love/come/month 的 o 是 \ipa{/ʌ/} \\ \hline
+\ipa{/eɪ/} vs \ipa{/ɛ/} & late–let, pain–pen, wait–wet, tale–tell & \ipa{/eɪ/} 是双元音：从 \ipa{/e/} 滑向 \ipa{/ɪ/}，更长；\ipa{/ɛ/} 是短单元音。 & VCe / ai / ay → \ipa{/eɪ/} \\ \hline
+\ipa{/oʊ/} vs \ipa{/ɔ/} & boat–bought, low–law, so–saw, cold–called & \ipa{/oʊ/} 双元音，嘴唇收圆并滑向 \ipa{/ʊ/}；\ipa{/ɔ/} 单元音，嘴较张。 & oa / ow / o\_e → \ipa{/oʊ/}；aw/au/all → \ipa{/ɔ/} \\ \hline
+\ipa{/ɝ/} vs \ipa{/ɔr/} & fur–four, word–ward, heard–hoard & \ipa{/ɝ/} 不圆唇，舌面抬起；\ipa{/ɔr/} 先圆唇再带 r。 & wor- → \ipa{/ɝ/}；war- / or → \ipa{/ɔr/} \\ \hline
+\ipa{/aʊ/} vs \ipa{/oʊ/} & now–no, town–tone & \ipa{/aʊ/} 从大开口滑向 \ipa{/ʊ/}；\ipa{/oʊ/} 从圆唇 \ipa{/o/} 起步。 & ow 要按词族 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{green}{最小对立词训练法（每天 5 分钟）}
+① 选一对（如 sheep–ship），从词典或 Forvo 听 3 遍；\newline\hspace*{0pt}② 闭眼听别人随机读，判断是哪一个（可以请朋友读，或用 YouGlish 找真实例句）；\newline\hspace*{0pt}③ 自己各读 5 遍并录音，和原音对比嘴型与时长；\newline\hspace*{0pt}④ 把每对词放进短句里读，例如 “Please leave.” / “I live here.”，再换另一个词重读。
+\end{callout}
+
+\needspace{8\baselineskip}
+
+\chapsec{15. 完整判断树：看到陌生单词时按这个顺序走}{\label{ch:15}}{15. 完整判断树：看到陌生单词时按这个顺序走}
+
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item 先确认是不是专有名词、外来词或明显特殊拼写。如果是，降低“规则必然正确”的预期。
+\item 圈出所有元音字母（a/e/i/o/u，以及可能作元音的 y）。
+\item 先找多字母元音组合：ai/ay, ee/ea, oa, oo, ou/ow, oi/oy, igh, eigh, ew/ue, ie/ei/ey/ui 等，多音值的按词族。
+\item 找 r-controlled 结构：ar/or/er/ir/ur，以及 air/ear/eer/ore/ire/ure，别忘了 wor-、war- 两个家族。
+\item 检查词尾 e：它是真正的 VCe，还是在 have/give/race/huge 里做别的工作（见 5.3 失效清单）？
+\item 对多音节词先划分音节：优先识别前后缀、复合词、consonant-le，再尝试 VCV/VCCV；看到双写辅音，前一个元音多读短音。
+\item \textbf{找主重音}：按第 11 章三步（后缀 → 词性 → 复合词），猜不出就先标记，稍后查词典。
+\item 判断每个重读音节是开音节还是闭音节：开放 → 倾向长音；闭合 → 倾向短音。
+\item 检查高频特殊词族：a+ll/lk，w/qu+a，-ind/-ild，-old/-olt，o 在 m/n/v/th 旁，put/push/full 等（见附录）。
+\item 非重读音节：警惕 \ipa{/ə/}、\ipa{/ɪ/}、\ipa{/i/}、\ipa{/ɚ/}，并检查词尾（-tion/-ate/-ive/-ous/-ed/-s，见第 12 章）。
+\item 如果同一拼写存在多个合法读音（read/live/wind/tear 等），用词义和语境决定。
+\item 仍不确定，查词典：先看重音符号 \ipaf{ˈ}，再看 IPA，最后听录音；读错的词记进错题本（第 20 章）。
+\end{enumerate}
+
+\begin{callout}{blue}{压缩口诀}
+先找组合和 R → 再看尾 e → 再切音节 → 先猜重音 → 判断开/闭 → 查特殊词族与例外 → 看词尾和弱读 → 最后用词典验证。
+\end{callout}
+
+\needspace{38\baselineskip}
+
+\chapsec{16. 30 个逐词拆解：从规则词到真实英语}{\label{ch:16}}{16. 30 个逐词拆解：从规则词到真实英语}
+
+前 20 个沿用 v2，后 10 个是 v3 新增，覆盖弱读、词尾和高频例外。
+
+
+\par\needspace{32\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0493\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1477\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.5910\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{\#} & \textbf{词} & \textbf{读音（美）} & \textbf{判断过程} \\ \hline
+1 & \textbf{cat} & \ipa{/kæt/} & 单音节，无组合、无 r、无 final e → 闭音节 → a \ipa{/æ/}。 \\ \hline
+2 & \textbf{name} & \ipa{/neɪm/} & a + m + e → VCe → a \ipa{/eɪ/}。 \\ \hline
+3 & \textbf{home} & \ipa{/hoʊm/} & o + m + e → VCe → o \ipa{/oʊ/}。 \\ \hline
+4 & \textbf{rain} & \ipa{/reɪn/} & 先识别 ai → \ipa{/eɪ/}。 \\ \hline
+5 & \textbf{book} & \ipa{/bʊk/} & oo 是多音值组合；此词属于 \ipa{/ʊ/} 词族。 \\ \hline
+6 & \textbf{food} & \ipa{/fuːd/} & oo 在此属于 \ipa{/uː/} 词族。 \\ \hline
+7 & \textbf{bird} & \ipa{/bɝd/} & ir → r-controlled → 美式通常 \ipa{/ɝ/}。 \\ \hline
+8 & \textbf{teacher} & \ipa{/ˈtiːtʃɚ/} & ea → \ipa{/iː/}（先猜 \ipa{/iː/}）；词尾非重读 er → \ipa{/ɚ/}；名词，重音首音节。 \\ \hline
+9 & \textbf{tiger} & \ipa{/ˈtaɪɡɚ/} & VCV 先试 ti-ger → ti- 开音节 → i \ipa{/aɪ/}。 \\ \hline
+10 & \textbf{river} & \ipa{/ˈrɪvɚ/} & 相似拼写但实际 riv-er → 第一音节闭合 → i \ipa{/ɪ/}。 \\ \hline
+11 & \textbf{little} & \ipa{/ˈlɪtəl/} & consonant-le：lit-tle；双写 t → 第一音节闭合 → i \ipa{/ɪ/}。 \\ \hline
+12 & \textbf{about} & \ipa{/əˈbaʊt/} & 首音节非重读 a → \ipa{/ə/}；ou → \ipa{/aʊ/}；重音在第二音节。 \\ \hline
+13 & \textbf{happy} & \ipa{/ˈhæpi/} & hap-py；双写 p → a \ipa{/æ/}；词尾 y → \ipa{/i/}。 \\ \hline
+14 & \textbf{night} & \ipa{/naɪt/} & igh 整体 → \ipa{/aɪ/}；gh 不单独发音。 \\ \hline
+15 & \textbf{have} & \ipa{/hæv/} & 末尾 e 不是“长音 e”（避免词尾 v）；a 仍 \ipa{/æ/}。 \\ \hline
+16 & \textbf{love} & \ipa{/lʌv/} & o 在 v 旁读 \ipa{/ʌ/}；final e 主要满足拼写结构。 \\ \hline
+17 & \textbf{wanted} & \ipa{/ˈwɑntɪd/} & w+a 环境，a 读 \ipa{/ɑ/}；-ed 在 \ipa{/t/} 后读 \ipa{/ɪd/}，增加一个音节。 \\ \hline
+18 & \textbf{photography} & \ipa{/fəˈtɑɡrəfi/} & 先找重音：-graphy 类词重音在 -tog-；其余音节弱化为 \ipa{/ə/}；词尾 y \ipa{/i/}。 \\ \hline
+19 & \textbf{read} & \ipa{/riːd/} \ipa{/rɛd/} & 必须结合时态：现在时 \ipa{/riːd/}，过去时 \ipa{/rɛd/}。 \\ \hline
+20 & \textbf{through} & \ipa{/θruː/} & ough 属特殊词族；此词 \ipa{/uː/}。 \\ \hline
+21 & \textbf{business} & \ipa{/ˈbɪznəs/} & 拼写 usi 读 \ipa{/ɪz/}，实际两个音节；非重读 -ness → \ipa{/nəs/}。 \\ \hline
+22 & \textbf{education} & \ipa{/ˌɛdʒəˈkeɪʃən/} & -tion 前一音节 ca 重读 → \ipa{/eɪ/}；du 读 \ipa{/dʒə/}；次重音在首音节。 \\ \hline
+23 & \textbf{important} & \ipa{/ɪmˈpɔrtənt/} & 重音在 por；or → \ipa{/ɔr/}；首音节弱读 \ipa{/ɪ/}；-ant → \ipa{/ənt/}。 \\ \hline
+24 & \textbf{beautiful} & \ipa{/ˈbjuːtəfəl/} & eau 整体读 \ipa{/juː/}（外来拼写）；-ful → \ipa{/fəl/}。 \\ \hline
+25 & \textbf{women} & \ipa{/ˈwɪmɪn/} & 拼写 o 读 \ipa{/ɪ/}；单数 woman \ipa{/ˈwʊmən/} 里是 \ipa{/ʊ/}，两者都按词记。 \\ \hline
+26 & \textbf{vegetable} & \ipa{/ˈvɛdʒtəbəl/} & 第二个 e 常被省略，实际 3 个音节；consonant-le 末尾弱读。 \\ \hline
+27 & \textbf{comfortable} & \ipa{/ˈkʌmftɚbəl/} & o 在 m 旁 → \ipa{/ʌ/}；中间音节弱读甚至省略；consonant-le 弱读。 \\ \hline
+28 & \textbf{country} & \ipa{/ˈkʌntri/} & ou → \ipa{/ʌ/} 词族；词尾 y → \ipa{/i/}。 \\ \hline
+29 & \textbf{journey} & \ipa{/ˈdʒɝni/} & our 在此读 \ipa{/ɝ/}；词尾 ey → \ipa{/i/}。 \\ \hline
+30 & \textbf{student} & \ipa{/ˈstuːdənt/} & u 在 t/d/n 后读 \ipa{/uː/}（美式不带 /j/）；非重读 -ent → \ipa{/ənt/}。 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}
+
+\chapsec{17. 分级练习：105 个词}{\label{ch:17}}{17. 分级练习：105 个词}
+
+做法：先不要看答案。每个词至少写出两项：(1) 你识别到的结构；(2) 目标元音大致发什么音。F 组再加一项：主重音在哪个音节。
+
+
+\needspace{8\baselineskip}\subsec{A. 基础长短音与 VCe}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+cat & bed & sit & hot & cup \\ \hline
+name & these & time & home & cute \\ \hline
+plan & step & fish & clock & sun \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{B. 元音组合与 r-controlled}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+rain & play & green & clean & head \\ \hline
+boat & book & food & coin & boy \\ \hline
+house & snow & bird & park & short \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{C. 多音节与音节划分}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+tiger & robot & music & river & lemon \\ \hline
+cabin & rabbit & picnic & table & little \\ \hline
+purple & happy & city & about & banana \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{D. 高频陷阱与例外}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+have & give & love & come & done \\ \hline
+child & find & build & old & most \\ \hline
+lost & want & wash & put & full \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}\subsec{E. 进阶多音值/语境词}
+
+\par\needspace{5\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+night & eight & great & break & blood \\ \hline
+young & soup & through & thought & rough \\ \hline
+bough & read & live & wind & tear \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{7\baselineskip}\subsec{F. 重音与弱读（先标重音再读）}
+
+\par\needspace{4\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+begin & doctor & record (n.) & record (v.) & education \\ \hline
+economic & photographer & engineer & ability & development \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{7\baselineskip}\subsec{G. 词尾 -ed / -s 的读法}
+
+\par\needspace{4\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+wanted & played & stopped & washed & needed \\ \hline
+watches & books & dogs & judges & buses \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{7\baselineskip}\subsec{H. 新增高频词族}
+
+\par\needspace{4\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1970\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+month & mother & world & warm & heart \\ \hline
+learn & friend & business & women & country \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{16\baselineskip}
+
+\chapsec{18. 练习答案：先看“结构”，再看音}{\label{ch:18}}{18. 练习答案：先看“结构”，再看音}
+
+\needspace{13\baselineskip}\subsec{A. 基础长短音与 VCe}
+
+\par\needspace{10\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{cat} & 闭音节 a \ipa{/æ/} & \textbf{bed} & 闭音节 e \ipa{/ɛ/} \\ \hline
+\textbf{sit} & 闭音节 i \ipa{/ɪ/} & \textbf{hot} & 闭音节 o \ipa{/ɑ/}（美） \\ \hline
+\textbf{cup} & 闭音节 u \ipa{/ʌ/} & \textbf{name} & a\_e → \ipa{/eɪ/} \\ \hline
+\textbf{these} & e\_e → \ipa{/iː/} & \textbf{time} & i\_e → \ipa{/aɪ/} \\ \hline
+\textbf{home} & o\_e → \ipa{/oʊ/} & \textbf{cute} & u\_e → \ipa{/juː/} \\ \hline
+\textbf{plan} & 闭音节 a \ipa{/æ/} & \textbf{step} & 闭音节 e \ipa{/ɛ/} \\ \hline
+\textbf{fish} & 闭音节 i \ipa{/ɪ/} & \textbf{clock} & 闭音节 o \ipa{/ɑ/}（美） \\ \hline
+\textbf{sun} & 闭音节 u \ipa{/ʌ/} & \textbf{} &  \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{13\baselineskip}\subsec{B. 元音组合与 r-controlled}
+
+\par\needspace{10\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{rain} & ai \ipa{/eɪ/} & \textbf{play} & ay \ipa{/eɪ/} \\ \hline
+\textbf{green} & ee \ipa{/iː/} & \textbf{clean} & ea \ipa{/iː/} \\ \hline
+\textbf{head} & ea 词族 \ipa{/ɛ/} & \textbf{boat} & oa \ipa{/oʊ/} \\ \hline
+\textbf{book} & oo \ipa{/ʊ/} & \textbf{food} & oo \ipa{/uː/} \\ \hline
+\textbf{coin} & oi \ipa{/ɔɪ/} & \textbf{boy} & oy \ipa{/ɔɪ/} \\ \hline
+\textbf{house} & ou \ipa{/aʊ/} & \textbf{snow} & ow \ipa{/oʊ/} \\ \hline
+\textbf{bird} & ir \ipa{/ɝ/}（美） & \textbf{park} & ar \ipa{/ɑr/} \\ \hline
+\textbf{short} & or \ipa{/ɔr/} & \textbf{} &  \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{13\baselineskip}\subsec{C. 多音节与音节划分}
+
+\par\needspace{10\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{tiger} & ti-ger；开音节 i \ipa{/aɪ/} & \textbf{robot} & ro-bot；开音节 o \ipa{/oʊ/} \\ \hline
+\textbf{music} & mu-sic；首音节 u \ipa{/juː/} & \textbf{river} & riv-er；闭音节 i \ipa{/ɪ/} \\ \hline
+\textbf{lemon} & lem-on；闭音节 e \ipa{/ɛ/} & \textbf{cabin} & cab-in；闭音节 a \ipa{/æ/} \\ \hline
+\textbf{rabbit} & rab-bit；闭音节 a \ipa{/æ/} & \textbf{picnic} & pic-nic；首音节 i \ipa{/ɪ/} \\ \hline
+\textbf{table} & ta-ble；首音节 a \ipa{/eɪ/} & \textbf{little} & lit-tle；首音节 i \ipa{/ɪ/} \\ \hline
+\textbf{purple} & pur-ple；ur \ipa{/ɝ/} & \textbf{happy} & hap-py；a \ipa{/æ/} + y \ipa{/i/} \\ \hline
+\textbf{city} & 词尾 y \ipa{/i/}；首 i \ipa{/ɪ/} & \textbf{about} & 首 a \ipa{/ə/}；ou \ipa{/aʊ/} \\ \hline
+\textbf{banana} & 首尾弱化 \ipa{/ə/}，中间重读 a \ipa{/æ/} & \textbf{} &  \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{13\baselineskip}\subsec{D. 高频陷阱与例外}
+
+\par\needspace{10\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{have} & final e 非长音功能；a \ipa{/æ/} & \textbf{give} & final e 非长音功能；i \ipa{/ɪ/} \\ \hline
+\textbf{love} & o \ipa{/ʌ/}；final e 非长音功能 & \textbf{come} & 高频例外 o \ipa{/ʌ/} \\ \hline
+\textbf{done} & 高频例外 o \ipa{/ʌ/} & \textbf{child} & -ild 词族 i \ipa{/aɪ/} \\ \hline
+\textbf{find} & -ind 词族 i \ipa{/aɪ/} & \textbf{build} & 高频例外 ui \ipa{/ɪ/} \\ \hline
+\textbf{old} & -old 词族 o \ipa{/oʊ/} & \textbf{most} & -ost 中的长 o 词族 \\ \hline
+\textbf{lost} & 与 most 不同，o 非 \ipa{/oʊ/}（\ipa{/ɔ/} 或 \ipa{/ɑ/}） & \textbf{want} & w+a 特殊环境 \ipa{/ɑ/} \\ \hline
+\textbf{wash} & w+a 特殊环境 \ipa{/ɑ/} 或 \ipa{/ɔ/} & \textbf{put} & u \ipa{/ʊ/} \\ \hline
+\textbf{full} & u \ipa{/ʊ/} & \textbf{} &  \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{13\baselineskip}\subsec{E. 进阶多音值/语境词}
+
+\par\needspace{10\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{night} & igh \ipa{/aɪ/} & \textbf{eight} & eigh \ipa{/eɪ/} \\ \hline
+\textbf{great} & ea \ipa{/eɪ/} 词族 & \textbf{break} & ea \ipa{/eɪ/} 词族 \\ \hline
+\textbf{blood} & oo \ipa{/ʌ/} 例外词族 & \textbf{young} & ou \ipa{/ʌ/} \\ \hline
+\textbf{soup} & ou \ipa{/uː/} & \textbf{through} & ough \ipa{/uː/} \\ \hline
+\textbf{thought} & ough \ipa{/ɔ/} & \textbf{rough} & ough \ipa{/ʌf/} \\ \hline
+\textbf{bough} & ough \ipa{/aʊ/} & \textbf{read} & 现在 \ipa{/riːd/}；过去 \ipa{/rɛd/} \\ \hline
+\textbf{live} & 动词 \ipa{/lɪv/}；形容词 \ipa{/laɪv/} & \textbf{wind} & 名词 \ipa{/wɪnd/}；动词 \ipa{/waɪnd/} \\ \hline
+\textbf{tear} & 眼泪 \ipa{/tɪr/}；撕裂 \ipa{/tɛr/} & \textbf{} &  \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{10\baselineskip}\subsec{F. 重音与弱读（先标重音再读）}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{begin} & 动词，重音第二音节 \ipa{/bɪˈɡɪn/}；首音节弱读 \ipa{/ɪ/} & \textbf{doctor} & 名词，首重 \ipa{/ˈdɑktɚ/}；-or 非重读 \ipa{/ɚ/} \\ \hline
+\textbf{record (n.)} & 名词首重 \ipa{/ˈrɛkɚd/} & \textbf{record (v.)} & 动词尾重 \ipa{/rɪˈkɔrd/} \\ \hline
+\textbf{education} & -tion 前重读 \ipa{/ˌɛdʒəˈkeɪʃən/}；du → \ipa{/dʒə/} & \textbf{economic} & -ic 前重读 \ipa{/ˌɛkəˈnɑmɪk/} \\ \hline
+\textbf{photographer} & \ipa{/fəˈtɑɡrəfɚ/}；重音在 -tog-；首音节弱化 & \textbf{engineer} & -eer 自带重音 \ipa{/ˌɛndʒəˈnɪr/} \\ \hline
+\textbf{ability} & -ity 前重读 \ipa{/əˈbɪləti/} & \textbf{development} & 词根 deVELop 重音不变 \ipa{/dɪˈvɛləpmənt/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{10\baselineskip}\subsec{G. 词尾 -ed / -s 的读法}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{wanted} & \ipa{/t/} 后 → \ipa{/ɪd/} \ipa{/ˈwɑntɪd/} & \textbf{played} & 元音后 → \ipa{/d/} \ipa{/pleɪd/} \\ \hline
+\textbf{stopped} & 清辅音 \ipa{/p/} 后 → \ipa{/t/} \ipa{/stɑpt/} & \textbf{washed} & 清辅音 \ipa{/ʃ/} 后 → \ipa{/t/} \ipa{/wɑʃt/} \\ \hline
+\textbf{needed} & \ipa{/d/} 后 → \ipa{/ɪd/} \ipa{/ˈniːdɪd/} & \textbf{watches} & \ipa{/tʃ/} 后 → \ipa{/ɪz/} \ipa{/ˈwɑtʃɪz/} \\ \hline
+\textbf{books} & 清辅音 \ipa{/k/} 后 → \ipa{/s/} \ipa{/bʊks/} & \textbf{dogs} & 浊辅音后 → \ipa{/z/} \ipa{/dɔɡz/} \\ \hline
+\textbf{judges} & \ipa{/dʒ/} 后 → \ipa{/ɪz/}；u \ipa{/ʌ/} \ipa{/ˈdʒʌdʒɪz/} & \textbf{buses} & \ipa{/s/} 后 → \ipa{/ɪz/}；u \ipa{/ʌ/} \ipa{/ˈbʌsɪz/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{10\baselineskip}\subsec{H. 新增高频词族}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1280\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3644\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{判断} & \textbf{词} & \textbf{判断} \\ \hline
+\textbf{month} & o 在 m/n 旁 → \ipa{/ʌ/} \ipa{/mʌnθ/} & \textbf{mother} & 同上；-er → \ipa{/ɚ/} \ipa{/ˈmʌðɚ/} \\ \hline
+\textbf{world} & wor- → \ipa{/wɝ/} \ipa{/wɝld/} & \textbf{warm} & war- → \ipa{/wɔr/} \ipa{/wɔrm/} \\ \hline
+\textbf{heart} & ear 例外 → \ipa{/ɑr/} \ipa{/hɑrt/} & \textbf{learn} & ear（远）→ \ipa{/ɝ/} \ipa{/lɝn/} \\ \hline
+\textbf{friend} & ie 例外 → \ipa{/ɛ/} \ipa{/frɛnd/} & \textbf{business} & usi → \ipa{/ɪz/} \ipa{/ˈbɪznəs/} \\ \hline
+\textbf{women} & o → \ipa{/ɪ/} \ipa{/ˈwɪmɪn/} & \textbf{country} & ou → \ipa{/ʌ/}；词尾 y \ipa{/i/} \ipa{/ˈkʌntri/} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{8\baselineskip}
+
+\chapsec{19. 不确定时如何查词典：只看 3 件事}{\label{ch:19}}{19. 不确定时如何查词典：只看 3 件事}
+
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item 看主重音符号 \ipa{/ˈ/}：它出现在重读音节前。例如 computer \ipa{/kəmˈpjuːtɚ/}，先知道重音在第二音节。
+\item 看目标元音的 IPA，而不是试图把整行音标一次背下来。比如只确认 ea 在这个词里究竟是 \ipa{/iː/}、\ipa{/ɛ/} 还是 \ipa{/eɪ/}。
+\item 听一遍录音，重点听“重读音节是否清楚、非重读音节是否弱化”。规则负责预测，录音负责校准。
+\end{enumerate}
+
+\begin{callout}{green}{最值得建立的习惯}
+每当你读错一个词，不要只记“这个词这么读”，再加一句原因：它属于哪个结构？是正常规则、词族例外、重音弱化，还是拼写本身有多个合法读音？这句“原因”才是以后能迁移到新词的东西。
+\end{callout}
+
+\needspace{10\baselineskip}\subsec{19.1 工具与设置}
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\small\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7092\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{工具} & \textbf{用法要点} \\ \hline
+Cambridge Dictionary & 每个词有 UK / US 两种音标和录音；只点 US \\ \hline
+Oxford Learner's Dictionaries & 提供 US 音标与录音，例句多 \\ \hline
+Merriam-Webster & 美式词典，但音标用自己的符号体系（不是 IPA），只用来听录音 \\ \hline
+Forvo & 真人母语者录音，适合人名、地名和冷僻词 \\ \hline
+YouGlish & 输入单词，播放它在真实视频里的读法，适合练弱读和语流 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{orange}{注意口音一致}
+本手册用美式音标。如果词典默认显示英式音标，请切到 US，否则会出现符号对不上的困惑。
+\end{callout}
+
+\needspace{12\baselineskip}
+
+\chapsec{20. 四周学习计划与错题本}{\label{ch:20}}{20. 四周学习计划与错题本}
+
+每天 15 分钟比周末突击 2 小时更有效。每天固定三件事：\textbf{判断 5 个词（5 分钟）→ 词典验证（5 分钟）→ 朗读并录音（5 分钟）}。
+
+
+\par\needspace{6\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0985\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2955\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3152\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{周} & \textbf{学什么} & \textbf{练什么} & \textbf{自测标准} \\ \hline
+第 1 周 & 第 1–5 章：音标总表、六类音节、音节划分、silent e & 第 17 章 A、C 组；每天 5 个新词做结构判断 & A 组 15 词不看答案，能说出结构，正确率 ≥ 90\% \\ \hline
+第 2 周 & 第 6–9 章：元音组合、r 音节、特殊环境 & B 组；整理 ea/oo/ou/ow 词族卡片；H 组前 5 个 & B 组正确率 ≥ 85\%；ea 三种读音各举 3 个词 \\ \hline
+第 3 周 & 第 10–12 章：弱读、重音预测、词尾 & F 组、G 组；每天标 5 个词的重音再查词典 & F 组重音位置全对 8/10 以上；-ed/-s 三种读法各举 3 个词 \\ \hline
+第 4 周 & 第 13–14 章：同形异音、易混音；附录例外词表 & D、E、H 组；最小对立词训练 & D、E 组 ≥ 80\%；\ipa{/iː/}-\ipa{/ɪ/}、\ipa{/uː/}-\ipa{/ʊ/} 两对能听辨 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\needspace{5\baselineskip}\subsec{20.1 错题本模板}
+
+每读错一个词，只记一行。重点是“原因类型”这一列，它决定你该回哪一章复习。
+
+
+\par\needspace{7\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1379\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1576\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1576\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2955\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2364\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词} & \textbf{我读成} & \textbf{正确读音} & \textbf{原因类型} & \textbf{同类词（用于类比）} \\ \hline
+river & \ipa{/ˈraɪvɚ/} & \ipa{/ˈrɪvɚ/} & VCV 闭合（第 4 章） & visit, limit, city \\ \hline
+love & \ipa{/loʊv/} & \ipa{/lʌv/} & o 在 v 旁读 \ipa{/ʌ/}（第 8 章） & come, month, glove \\ \hline
+wor- 类 & \ipa{/wɔrd/} & \ipa{/wɝd/} & wor- 家族（第 7 章） & work, world, worse \\ \hline
+（你的词） &  &  &  &  \\ \hline
+（你的词） &  &  &  &  \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\par\needspace{3\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.9850\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{原因类型（统一用这几个标签）} \\ \hline
+① 结构判断错（开闭音节/VCe/组合）　② 词族例外　③ 重音找错　④ 弱读没读出来　⑤ 拼写多音值　⑥ 口音差异 \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{blue}{怎么复习错题本}
+每周日把本周的错题按“原因类型”分组，同一类里挑一个词写成例句，大声读 3 遍。如果某一类错得最多，就回到对应章节重读那一章，而不是继续刷新词。
+\end{callout}
+
+\needspace{28\baselineskip}
+
+\chapsec{21. 一页速查：真正需要反复看的内容}{\label{ch:21}}{21. 一页速查：真正需要反复看的内容}
+
+\par\needspace{22\baselineskip}\vspace{4pt}\noindent{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2758\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3940\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3152\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{看到什么} & \textbf{优先判断} & \textbf{例子} \\ \hline
+ai/ay, ee, oa, oi/oy, igh... & 先按元音组合 & rain, green, boat, boy, night \\ \hline
+ea, oo, ou, ow, ie, ei... & 多音值组合：按词族 & head/great；book/food；house/soup \\ \hline
+ar/or/er/ir/ur... & r-controlled & park, short, bird, turn \\ \hline
+wor- / war- & 分别读 \ipa{/wɝ/} 与 \ipa{/wɔr/} & work, world / warm, war \\ \hline
+V+C+e & 先尝试长音 & name, time, home \\ \hline
+have/give/love/come... & 检查 final e 是否在做其他工作 & 不要机械长音化 \\ \hline
+VCV & 先试开放，再尝试闭合 & tiger vs river \\ \hline
+双写辅音 & 前面元音读短音 & diner vs dinner \\ \hline
+VCCV & 常在两辅音之间切 & rabbit, picnic \\ \hline
+consonant + le & 从末尾往前数三字母切 & table, little \\ \hline
+多音节词 & 先猜重音（后缀 → 词性 → 复合词） & eduCAtion, TEAcher, beGIN \\ \hline
+非重读音节 & 警惕 \ipa{/ə/}、\ipa{/ɪ/}、\ipa{/i/}、\ipa{/ɚ/} & about, banana, happy, teacher \\ \hline
+词尾 -ed / -s & 看前一个音：\ipa{/ɪd/} \ipa{/t/} \ipa{/d/}；\ipa{/ɪz/} \ipa{/s/} \ipa{/z/} & wanted, stopped, played；buses, cats, dogs \\ \hline
+w/qu + a；a+ll/lk & 检查特殊环境 & want, wash, all, talk \\ \hline
+o 在 m/n/v/th 旁 & 常读 \ipa{/ʌ/} & come, month, love, mother \\ \hline
+-ind/-ild/-old/-olt & 检查高频长音词族 & find, child, cold, bolt \\ \hline
+u + 辅音 + 闭音节 & 多数 \ipa{/ʌ/}；put/push/full 是 \ipa{/ʊ/} & cup, but / put, full \\ \hline
+u / ew / ue & 按前面的辅音判断 \ipa{/uː/} 或 \ipa{/juː/} & blue, rule / cute, music \\ \hline
+ough & 几乎必须按词族/词典 & though, through, rough, bough \\ \hline
+同形异音 & 必须用语境 & read, live, wind, tear \\ \hline
+\end{tabular}}\par\vspace{4pt}
+
+\begin{callout}{blue}{最终口诀}
+先找组合，再看 R；再看尾 e，再切音节；先猜重音，判断开闭；特殊词族和例外最后检查。
+\end{callout}
+
+\needspace{8\baselineskip}
+
+\chapsec{22. 你真正需要记住的 10 条}{\label{ch:22}}{22. 你真正需要记住的 10 条}
+
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item 元音字母没有固定读音，结构比单个字母更重要。
+\item 闭音节倾向短音；开音节和典型 VCe 倾向长音。
+\item 元音组合和 r-controlled 的优先级高于普通开闭音节。
+\item 多音节词不会划音节，就很难正确应用开闭音节规则；双写辅音是“闭音节信号”。
+\item VCV 只能“先尝试”，不是硬规则：tiger 和 river 就是经典对比。
+\item 非重读元音经常弱化，所以拼写看起来“不守规则”常常其实是重音问题。
+\item 重音有规律可循：后缀 → 词性 → 复合词。预测不准时，查词典并记下原因。
+\item ea/oo/ou/ow/ough 等必须按高频词族记；不要强迫它们只有一个音。
+\item -ed 和 -s 的读法由前一个音决定，不由字母决定。
+\item 自然拼读负责高概率预测；词典和录音负责最终确认；错题本负责让错误只犯一次。
+\end{enumerate}
+
+\begin{callout}{green}{学习目标}
+看到陌生词时，不是“蒙一个音”，而是能说出你的判断依据。
+\end{callout}
+
+\clearpage
+
+\needspace{10\baselineskip}
+
+\chapsec{附录：高频例外词表（按词族整理，可打印）}{\label{ch:app}}{附录：高频例外词表（按词族整理，可打印）}
+
+这些词用规则预测容易出错，建议整族记忆。每个词族都用“例词 + 读音”的形式，读的时候带着读音一起大声念。
+
+
+{\footnotesize\arrayrulecolor{rulec}\rowcolors{2}{white}{tblalt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2167\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.7683\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{tblhead}\textbf{词族} & \textbf{词与读音} \\ \hline
+\endfirsthead
+\hline\rowcolor{tblhead}\textbf{词族} & \textbf{词与读音} \\ \hline
+\endhead
+o 读 \ipa{/ʌ/}（m/n/v/th 旁） & come \ipa{/kʌm/}, some, done, none, one \ipa{/wʌn/}, once, son, ton, month \ipa{/mʌnθ/}, mother \ipa{/ˈmʌðɚ/}, brother, other, another, love, above, glove, cover, discover, money \ipa{/ˈmʌni/}, monkey, Monday, wonder, oven, govern, company, comfort \\ \hline
+o\_e 读 \ipa{/uː/} & move \ipa{/muːv/}, prove \ipa{/pruːv/}, lose \ipa{/luːz/}, whose \ipa{/huːz/} \\ \hline
+a 在 w / qu 后 & want, wash, watch, water, swan, swamp, wallet, was \ipa{/wʌz/}, what \ipa{/wʌt/}, quality, quantity, squad, squash \\ \hline
+a 读 \ipa{/ɑ/} & father \ipa{/ˈfɑðɚ/}, calm, palm, spa, drama, pasta, lava \\ \hline
+-ind / -ild（长 i） & kind, find, mind, blind, behind, remind, grind, child, wild, mild（例外：wind 名词 \ipa{/wɪnd/}） \\ \hline
+-old / -olt / -oll（长 o） & old, cold, hold, gold, told, bold, fold, bolt, colt, jolt, roll, toll, stroll（例外：doll \ipa{/dɑl/}） \\ \hline
+-ost & most, post, host, ghost（例外：cost, lost） \\ \hline
+u 读 \ipa{/ʊ/} & put, push, pull, full, bull, bush, sugar \ipa{/ˈʃʊɡɚ/}, pudding, butcher, cushion \\ \hline
+o 读 \ipa{/ʊ/} 或 \ipa{/uː/} & woman \ipa{/ˈwʊmən/}, wolf \ipa{/wʊlf/}；do \ipa{/duː/}, to, who, two, tomb \\ \hline
+ea 读 \ipa{/ɛ/} & head, bread, dead, breath, health, heavy, ready, steady, weather, feather, instead, measure, pleasure, treasure, sweat, threat \\ \hline
+ea 读 \ipa{/eɪ/} & great, break, steak \\ \hline
+ea + r & hear \ipa{/hɪr/}, near, clear；bear \ipa{/bɛr/}, wear, pear；learn \ipa{/lɝn/}, earth, early, search；heart \ipa{/hɑrt/} \\ \hline
+oo 读 \ipa{/ʌ/} & blood \ipa{/blʌd/}, flood \ipa{/flʌd/} \\ \hline
+ou 读 \ipa{/ʌ/} & young, country, touch, couple, double, trouble, enough, cousin, southern, rough, tough \\ \hline
+ou 读 \ipa{/ʊ/} & could, would, should \\ \hline
+ou 读 \ipa{/uː/} & soup, group, through, youth \\ \hline
+ie / ei 例外 & friend \ipa{/frɛnd/}；their \ipa{/ðɛr/}, heir；height \ipa{/haɪt/}；weird \ipa{/wɪrd/}；seize \ipa{/siːz/} \\ \hline
+ui & fruit, juice, suit \ipa{/uː/}；build, guilt, guitar, circuit \ipa{/ɪ/} \\ \hline
+ough & though, dough \ipa{/oʊ/}；through \ipa{/uː/}；thought, bought, ought \ipa{/ɔ/}；rough, tough, enough \ipa{/ʌf/}；cough \ipa{/ɔf/}；bough \ipa{/aʊ/} \\ \hline
+wor- / war- & word, work, world, worse, worth, worry \ipa{/wɝ/}；war, warm, warn, quarter \ipa{/wɔr/} \\ \hline
+其他单词 & said \ipa{/sɛd/}, says \ipa{/sɛz/}, any \ipa{/ˈɛni/}, many \ipa{/ˈmɛni/}, again \ipa{/əˈɡɛn/}, bury \ipa{/ˈbɛri/}, busy \ipa{/ˈbɪzi/}, business \ipa{/ˈbɪznəs/}, guess \ipa{/ɡɛs/}, guide \ipa{/ɡaɪd/}, guy \ipa{/ɡaɪ/}, tongue \ipa{/tʌŋ/}, colonel \ipa{/ˈkɝnəl/}, women \ipa{/ˈwɪmɪn/} \\ \hline
+\end{longtable}}
+
+\begin{callout}{blue}{怎么用这张表}
+不要一次背完。每周挑 3–4 个词族，每个词族选 3 个词写例句；读错的词放进第 20 章的错题本。背词族时请带着读音一起读，避免只记字形。
+\end{callout}
+
+\end{document}
