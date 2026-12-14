@@ -249,7 +249,6 @@ a.lk:hover{color:var(--ink)}
 @keyframes hl{from{background:color-mix(in srgb,var(--acc) 45%,transparent)}to{background:transparent}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:28px 0 40px;margin-top:40px}
-footer a{color:var(--ink);text-underline-offset:3px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <section class="view" id="v-handbook" hidden>
@@ -414,7 +413,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
  </div></div>
 </section>
 </main>
-<footer><div class="wrap"><a href="https://english.ning.im/">全部英语小工具</a>　美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。单词读音由你设备上的浏览器朗读，元音由网页合成，不同设备音色不同。</div></footer>
+<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。单词读音由你设备上的浏览器朗读，元音由网页合成，不同设备音色不同。</div></footer>
 <script>
 {
 /* ---------- 元音（手册第 2 章写法） ---------- */
