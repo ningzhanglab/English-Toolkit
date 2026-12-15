@@ -104,6 +104,8 @@ a.lk:hover{color:var(--ink)}
 .tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--v)}
 .msg{color:var(--mute)}
 </style>
+ <div class="acts" style="justify-content:center"><button id="mic" class="ghost">录制跟读</button><audio id="take" hidden controls></audio></div>
+ <p class="mute" id="micHint" role="status" style="text-align:center">录音只保留在本页，不上传。最长 20 秒。</p>
  <div id="res"><p class="msg" id="load">正在载入词库</p></div>
 
 <style>
@@ -214,10 +216,10 @@ a.lk:hover{color:var(--ink)}
 #pnav{display:flex;gap:10px;justify-content:center;margin-top:40px}
 </style>
 <section class="view" id="v-practice" hidden>
- <div class="ph wrap"><h1>分级练习：105 个词</h1><p>先别听，自己读出来。“先猜”模式里选出重读元音，选完会播放读音并给出判断依据。</p></div>
+ <div class="ph wrap"><h1>分级练习：105 个词</h1><p>先别听，自己读出来。答错后点“复习错题”重练，答对即移除。“先猜”模式里选出重读元音，选完会播放读音并给出判断依据。</p></div>
  <div class="wrap">
   <div class="pctl"><div class="seg" id="pmode"><span class="mute">练法</span><button data-m="guess" aria-pressed="true">先猜重读元音</button><button data-m="see" aria-pressed="false">直接看答案</button></div><span id="pscore"></span></div>
-  <div id="groups"></div>
+  <button id="retry" class="ghost" hidden>复习错题</button><div id="groups"></div>
   <div class="card">
    <div id="pmeta"></div><div id="pw"></div>
    <div class="acts"><button class="play" id="psay">听发音</button><button class="ghost" id="pshow">看答案</button></div>
@@ -415,11 +417,10 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
  </div></div>
 </section>
 </main>
-<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。部分单词使用 Dvortygirl 的美式原录音，其余由设备朗读，可能与所选读音不同。单元音由网页合成。
+<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。部分单词使用美式真人录音，其余由设备朗读，可能与音标不同。通用 IPA 示范可能带辅助元音。
 <details><summary>录音来源与更多练习</summary>
-Wikimedia Commons · 公有领域
-<a href="https://commons.wikimedia.org/wiki/File:En-us-read.ogg">read 现在时</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-read-past.ogg">read 过去时</a><br>
-<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-banana.ogg">banana</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-ship.ogg">ship</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg">sheep</a><br>
+Wikimedia Commons · 原录音未修改 · CC 表示 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>，PD 表示公有领域。
+<div id="credits"></div>
 <a href="https://soundsamerican.net/">Sounds American 发音示范</a> · <a href="https://pronuncian.com/minimal-pairs">Pronuncian 易混音练习</a></details></div></footer>
 <script>
 {
@@ -455,8 +456,8 @@ const C={
 'ʒ':['ZH','vision'],'h':['HH','hat'],'tʃ':['CH','chair'],'dʒ':['JH','job'],
 'm':['M','man'],'n':['N','no','舌尖顶上齿龈，气从鼻子出。和 l 不能混。',[['night','light'],['no','low'],['knee','lee']]],
 'ŋ':['NG','sing','舌根顶软腭，气从鼻子出，结尾不要加 g 音。',[['sing','sin'],['thing','thin'],['rang','ran']]],
-'l':['L','light','舌尖顶住上齿龈，气从两侧出。词尾的 l 舌尖也要抬。',[['light','right'],['light','night'],['lead','read']]],
-'r':['R','red','舌尖往后卷但不碰上颚，嘴唇略圆。美音里元音后的 r 也要发出来。',[['right','light'],['read','lead'],['rice','lice']]],
+'l':['L','light','舌尖顶住上齿龈，气从两侧出。词尾的 l 舌尖也要抬。',[['light','right'],['light','night'],['led','red']]],
+'r':['R','red','舌尖往后卷但不碰上颚，嘴唇略圆。美音里元音后的 r 也要发出来。',[['right','light'],['red','led'],['rice','lice']]],
 'w':['W','we','嘴唇收圆突出再迅速放开，不碰牙齿。',[['west','vest'],['wine','vine']]],
 'j':['Y','yes']
 };
@@ -548,7 +549,7 @@ const R=[
 [/ei(?!gh)/,['iː'],'ei 读 iː：receive、ceiling','6.2'],
 [/ei(?!gh)/,['eɪ'],'ei 读 eɪ：vein、reign','6.2'],
 [/[pbmfvkgh](ew|ue|u)/,['juː','jʊ'],'u / ew / ue 在 p b m f v k g h 后读 juː（cute、music、few）','6.4'],
-[/(ew|ue)/,['uː'],'ew / ue 在 t d n s l r 后读 uː，美音不带 j（new、blue）','6.4'],
+[/[tdnslr](ew|ue)/,['uː'],'ew / ue 在 t d n s l r 后读 uː，美音不带 j（new、blue）','6.4'],
 [/ar(?!r|[aeiouy])/,['ɑr'],'ar 读 ɑr','7'],
 [/or(?!r|[aeiouy])/,['ɔr'],'or 读 ɔr','7'],
 [/(er|ir|ur)(?!r|[aeiouy])/,['ɝ'],'er / ir / ur 重读时都读 ɝ，美音里几乎一样','7'],
@@ -574,7 +575,15 @@ const R=[
 const ENDS=new Set(['12.3','12.4']);
 const ruleHits=(w,ph)=>{const flat=ph.map(p=>p.sym).join('');const out=[];
  for(const [re,need,txt,ch] of R){if(!re.test(w))continue;
-  if(ENDS.has(ch)){const last=ph[ph.length-1].sym,two=ph.slice(-2).map(p=>p.sym).join('');
+  if(ENDS.has(ch)){
+   // Only teach suffixes when a stem and its pronunciation support the analysis.
+   if(!DB)continue;
+   const root=w.slice(0,-2);
+   if(ch==='12.3'&&/eed$/.test(w))continue;
+   const stems=[root,root+'e',root.replace(/(.)\1$/,'$1'),root.replace(/i$/,'y')];
+   const ending=need[0];
+   if(!stems.some(x=>DB[x]?.[2]?.some(pr=>parse(pr).map(p=>p.sym).join('')+ending===flat)))continue;
+   const last=ph[ph.length-1].sym,two=ph.slice(-2).map(p=>p.sym).join('');
    if(need[0]==='ɪd'?two==='ɪd':need[0]==='ɪz'?two==='ɪz':last===need[0]&&!(two==='ɪd'))out.push([txt,ch]);continue}
   if(need.some(n=>n===''||flat.includes(n)))out.push([txt,ch])}
  /* VCe */
@@ -589,7 +598,7 @@ const ruleHits=(w,ph)=>{const flat=ph.map(p=>p.sym).join('');const out=[];
  if(/(^|[^aeiou])u(sh|ll|t$|g)/.test(w)&&flat.includes('ʊ')&&!/oo|ou/.test(w))out.push(['u 读 ʊ（put、push、full 词族）','8']);
  /* VCV */
  const vv=w.match(/^[^aeiou]*([aeiou])([^aeiouwyrx])([aeiou])/);
- if(vv&&!(vv.index+vv[0].length===w.length&&vv[3]==='e')&&fv&&fv.st===1&&ph.filter(p=>p.v).length>1){const c1=vv[1],cs=vv[2],tail=w.slice(vv[0].length-1);
+ if(vv&&!EX[w]&&!(vv.index+vv[0].length===w.length&&vv[3]==='e')&&fv&&fv.st===1&&ph.filter(p=>p.v).length>1){const c1=vv[1],cs=vv[2],tail=w.slice(vv[0].length-1);
   const fi=ph.indexOf(fv),lab=fi>0&&ph[fi-1].sym==='j'?'juː':fv.sym;
   if(['eɪ','iː','aɪ','oʊ','uː'].includes(fv.sym))out.push([`VCV：先把 ${cs} 划到后面（${w.slice(0,vv[0].length-2)}-${cs}${tail}），第一个音节开放，${c1} 读长音 ${lab}`,'4.1']);
   else if(['ɪ','ɛ','æ','ɑ','ʌ'].includes(fv.sym))out.push([`VCV，但这里第一个音节是闭合的（${w.slice(0,vv[0].length-1)}-${tail}），${c1} 读短音 ${fv.sym}。VCV 只是“先试开放”，不是硬规则`,'4.1'])}
@@ -600,8 +609,9 @@ const ruleHits=(w,ph)=>{const flat=ph.map(p=>p.sym).join('');const out=[];
 /* ---------- 字母和元音对齐 ---------- */
 const DIG=new Set(['ai','ay','ee','ea','oa','oo','ou','ow','oi','oy','au','aw','ew','ue','ie','ei','ey','ui','igh','eigh','ough','augh','eau','oe','uy','ye','aye','eye']);
 const isVL=(w,i)=>{const c=w[i];if('aeiou'.includes(c)){if(c==='u'&&i>0&&(w[i-1]==='q'||(w[i-1]==='g'&&i+1<w.length&&'aeiouy'.includes(w[i+1]))))return false;return true}
- if(c==='y')return i>0&&!(i+1<w.length&&'aeiou'.includes(w[i+1]));return false};
+ if(c==='y')return i>0&&(/[aoe]/.test(w[i-1])&&/^e[ds]$/.test(w.slice(i+1))||!(i+1<w.length&&'aeiou'.includes(w[i+1])));return false};
 const groups=w=>{const G=[],n=w.length;let i=0;while(i<n){if(!isVL(w,i)){i++;continue}let j=i;while(j<n&&isVL(w,j))j++;
+ if(/^[aoe]ye$/.test(w.slice(i,j))&&/^[ds]$/.test(w.slice(j))){G.push({s:i,e:j-1});i=j;continue}
  if(w.slice(j,j+2)==='gh'&&/(i|ei|ou|au)$/.test(w.slice(i,j)))j+=2;
  else if(w[j]==='w'&&!(j+1<n&&'aeiouy'.includes(w[j+1]))&&/[oae]$/.test(w.slice(i,j)))j++;
  G.push({s:i,e:j});i=j}return G};
@@ -620,13 +630,33 @@ const fkey=(w,m)=>{const gt=w.slice(m.s,m.e0),after=w.slice(m.e0),cons=after.mat
  const c=cons===''?'0':cons[0]==='r'?'r':(rest==='e'&&cons.length===2&&cons[1]==='l'&&cons[0]!=='l')?'Cle':cons.length>=2?'CC':'C';
  return gt+'|'+c+'|'+(rest===''?'#':(c==='C'&&/^e[sd]?$/.test(rest))?'e#':'V')};
 const fdesc=k=>{const [g,c,tl]=k.split('|');if(tl===undefined)return c==='r'?`${g} + r`:`${g}`;
- if(c==='r')return `${g} + r`;if(c==='0')return `${g} 后面直接跟元音`;
+ if(c==='r')return `${g} + r`;if(c==='0'&&tl==='#')return `${g} 位于词尾`;if(c==='0')return `${g} 后面直接跟元音`;
  if(c==='Cle')return `${g} + 辅音 + le（consonant-le）`;if(c==='CC')return `${g} + 两个辅音（闭音节信号）`;
  return tl==='e#'?`${g} + 辅音 + 词尾 e（VCe）`:tl==='#'?`${g} + 辅音结尾（闭音节）`:`${g} + 一个辅音 + 元音（VCV）`};
 let RK=[];
-const family=(w,ph,M)=>{const m=target(ph,M),key=fkey(w,m),sym=ph[m.vi].sym,gt=w.slice(m.s,m.e0);const B={};
- for(const c of RK){if(c===w||!c.includes(gt))continue;const p2=parse(DB[c][2][0]),M2=align(c,p2);if(!M2)continue;const t2=target(p2,M2);if(fkey(c,t2)!==key)continue;const s2=p2[t2.vi].sym;(B[s2]=B[s2]||[]).push(c)}
- return {key,sym,B}};
+const families=new Map();
+async function indexFamilies(){
+ for(let i=0;i<RK.length;i+=300){
+  for(const word of RK.slice(i,i+300)){
+   const ph=parse(DB[word][2][0]),M=align(word,ph);
+   if(!M)continue;
+   const m=target(ph,M),key=fkey(word,m),sym=ph[m.vi].sym;
+   if(!families.has(key))families.set(key,{});
+   const bucket=families.get(key);
+   (bucket[sym]??=[]).push(word)
+  }
+  await new Promise(resolve=>setTimeout(resolve,0))
+ }
+}
+let indexed;
+const family=(w,ph,M)=>{
+ const m=target(ph,M),key=fkey(w,m),sym=ph[m.vi].sym,B={};
+ for(const [v,list] of Object.entries(families.get(key)||{})){
+  const others=list.filter(x=>x!==w);
+  if(others.length)B[v]=others
+ }
+ return {key,sym,B}
+};
 const famHTML=(w,F)=>{if(!F)return '';const tot=Object.values(F.B).reduce((a,b)=>a+b.length,0)+1;const ks=Object.keys(F.B).sort((a,b)=>F.B[b].length-F.B[a].length);
  if(!F.B[F.sym])ks.unshift(F.sym);else{ks.splice(ks.indexOf(F.sym),1);ks.unshift(F.sym)}
  const rows=ks.filter(k=>k===F.sym||F.B[k].length>=Math.max(2,tot*0.03)).slice(0,5);
@@ -651,52 +681,304 @@ const goView=(v,fromHash)=>{if(!VIEWS[v])v='look';const changed=v!==view;view=v;
  if(!fromHash){const h=v==='look'?(cur&&!VIEWS[cur]?'#'+cur:''):'#'+v;if(h&&location.hash!==h)history.pushState(null,'',h)}
  if(v==='vowels'&&!$('detail2').innerHTML)panel(document.querySelector('.vcard[aria-pressed=true]')?.dataset.sym||'iː',false,'detail2');
  if(v==='look'&&cur&&!$('detail').innerHTML&&DB&&DB[cur]){const ph=parse(DB[cur][2][selectedReading]);const f=ph.find(p=>p.v&&p.st===1)||ph.find(p=>p.v);if(f)panel(f.sym,false,'detail')}
- if(changed)scrollTo(0,0)};
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(VIEWS[h]&&h!=='look'){goView(h,1);return}goView('look',1);if(h&&h!==cur&&DB){$('q').value=h;show(h)}};
+ if(changed){stopSound();scrollTo(0,0)}};
+function readHash(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}}
+const route=()=>{const h=readHash();if(VIEWS[h]&&h!=='look'){goView(h,1);return}goView('look',1);if(h&&h!==cur&&DB){$('q').value=h;show(h)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();goView(b.dataset.view)}});
 const loadVoices=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 /* 提示：浏览器不能朗读时告诉用户，而不是没有反应 */
 const toast=m=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5000)};
 /* 手机浏览器只允许在点击的那一刻开始发声：先停掉上一句再读（iPhone 上连续 cancel+speak 会吞掉声音，所以只在确实在读时才停） */
-const recordings=new Map([
-  ['banana','https://upload.wikimedia.org/wikipedia/commons/6/61/En-us-banana.ogg'],
-  ['ship','https://upload.wikimedia.org/wikipedia/commons/a/a9/En-us-ship.ogg'],
-  ['sheep','https://upload.wikimedia.org/wikipedia/commons/8/82/En-us-sheep.ogg'],
-  ['read','https://upload.wikimedia.org/wikipedia/commons/5/50/En-us-read.ogg'],
-  ['read-past','https://upload.wikimedia.org/wikipedia/commons/8/84/En-us-read-past.ogg']
-]);
-let playing=null;
-function say(t,r){
+const sources=[
+ ['sun','0/03/En-us-sun.ogg','Dvortygirl','cc'],
+ ['ability','6/66/En-us-ability.ogg','Dvortygirl','cc'],
+ ['about','e/ee/En-us-about.ogg','Dvortygirl','cc'],
+ ['bad','f/f2/En-us-bad.ogg','Dvortygirl','cc'],
+ ['banana','6/61/En-us-banana.ogg','Dvortygirl','cc'],
+ ['bed','1/14/En-us-bed.ogg','Dvortygirl','cc'],
+ ['begin','1/1e/En-us-begin.ogg','Dvortygirl','cc'],
+ ['bet','9/98/En-us-bet.ogg','Dvortygirl','cc'],
+ ['bird','0/07/En-us-bird.ogg','Dvortygirl','cc'],
+ ['bit','d/de/En-us-bit.ogg','Dvortygirl','cc'],
+ ['blood','c/c9/En-us-blood.ogg','Dvortygirl','cc'],
+ ['boat','c/cb/En-us-boat.ogg','Dvortygirl','cc'],
+ ['book','3/3d/En-us-book.ogg','Dvortygirl','cc'],
+ ['books','4/41/En-us-books.ogg','Dvortygirl','cc'],
+ ['bought','d/dd/En-us-bought.ogg','Dvortygirl','cc'],
+ ['boy','7/7f/En-us-boy.ogg','Dvortygirl','cc'],
+ ['break','e/e6/En-us-break.ogg','Dvortygirl','pd'],
+ ['breathe','4/4b/En-us-breathe.ogg','Dvortygirl','cc'],
+ ['breeze','2/26/En-us-breeze.ogg','Dvortygirl','cc'],
+ ['build','6/60/En-us-build.ogg','Dvortygirl','cc'],
+ ['business','7/77/En-us-business.ogg','Dvortygirl','cc'],
+ ['buy','c/cf/En-us-buy.ogg','Dvortygirl','cc'],
+ ['cabin','0/0b/En-us-cabin.ogg','Dvortygirl','cc'],
+ ['called','b/bc/En-us-called.ogg','Dvortygirl','cc'],
+ ['cap','0/05/En-us-cap.ogg','Dvortygirl','cc'],
+ ['cat','4/46/En-us-cat.ogg','Dvortygirl','cc'],
+ ['caught','6/69/En-us-caught.ogg','Dvortygirl','cc'],
+ ['city','9/92/En-us-city.ogg','Muke','pd'],
+ ['clean','2/2c/En-us-clean.ogg','Dvortygirl','cc'],
+ ['clock','9/97/En-us-clock.ogg','Dvortygirl','cc'],
+ ['coin','b/b5/En-us-coin.ogg','Dvortygirl','cc'],
+ ['cold','b/bf/En-us-cold.ogg','Dvortygirl','cc'],
+ ['come','d/d9/En-us-come.ogg','Dvortygirl','cc'],
+ ['cot','7/78/En-us-cot.ogg','Dvortygirl','cc'],
+ ['country','9/9b/En-us-country.ogg','Dvortygirl','cc'],
+ ['cup','5/57/En-us-cup.ogg','Dvortygirl','cc'],
+ ['cut','5/53/En-us-cut.ogg','Dvortygirl','cc'],
+ ['day','5/58/En-us-day.ogg','Dvortygirl','cc'],
+ ['dock','f/fd/En-us-dock.ogg','Dvortygirl','cc'],
+ ['doctor','0/0d/En-us-doctor.ogg','Dvortygirl','cc'],
+ ['dogs','3/3e/En-us-dogs.ogg','Dvortygirl','cc'],
+ ['duck','5/5b/En-us-duck.ogg','Dvortygirl','cc'],
+ ['education','9/92/En-us-education.ogg','Dvortygirl','cc'],
+ ['eight','1/16/En-us-eight.ogg','TheDaveRoss','cc'],
+ ['engineer','2/20/En-us-engineer.ogg','Dvortygirl','cc'],
+ ['feel','6/6d/En-us-feel.ogg','Dvortygirl','cc'],
+ ['file','e/e8/En-us-file.ogg','Dvortygirl','cc'],
+ ['fill','a/ad/En-us-fill.ogg','Dvortygirl','cc'],
+ ['fish','3/3e/En-us-fish.ogg','Dvortygirl','pd'],
+ ['four','8/88/En-us-four.ogg','Dvortygirl','pd'],
+ ['free','a/a0/En-us-free.ogg','Dvortygirl','pd'],
+ ['friend','8/89/En-us-friend.ogg','Dvortygirl','cc'],
+ ['full','3/3e/En-us-full.ogg','Dvortygirl','cc'],
+ ['give','6/69/En-us-give.ogg','Muke','pd'],
+ ['great','f/ff/En-us-great.ogg','Dvortygirl','pd'],
+ ['green','c/c0/En-us-green.ogg','Dvortygirl','cc'],
+ ['happy','6/6d/En-us-happy.ogg','Dvortygirl','cc'],
+ ['have','b/be/En-us-have.ogg','Dvortygirl','cc'],
+ ['heard','a/ae/En-us-heard.ogg','Dvortygirl','cc'],
+ ['heart','c/c7/En-us-heart.ogg','Dvortygirl','cc'],
+ ['home','3/37/En-us-home.ogg','Dvortygirl','cc'],
+ ['ipa:b','2/2c/Voiced_bilabial_plosive.ogg','Peter Isotalo','cc'],
+ ['ipa:d','0/01/Voiced_alveolar_plosive.ogg','Peter Isotalo','cc'],
+ ['ipa:dʒ','e/e6/Voiced_palato-alveolar_affricate.ogg','Octane','pd'],
+ ['ipa:f','3/33/Voiceless_labiodental_fricative.ogg','Peter Isotalo','cc'],
+ ['ipa:h','d/da/Voiceless_glottal_fricative.ogg','Peter Isotalo','cc'],
+ ['ipa:iː','9/91/Close_front_unrounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:j','e/e8/Palatal_approximant.ogg','Peter Isotalo','cc'],
+ ['ipa:k','e/e3/Voiceless_velar_plosive.ogg','Peter Isotalo','cc'],
+ ['ipa:l','b/bc/Alveolar_lateral_approximant.ogg','Peter Isotalo','cc'],
+ ['ipa:m','a/a9/Bilabial_nasal.ogg','Peter Isotalo','cc'],
+ ['ipa:n','2/29/Alveolar_nasal.ogg','Peter Isotalo','cc'],
+ ['ipa:p','5/51/Voiceless_bilabial_plosive.ogg','Peter Isotalo','cc'],
+ ['ipa:r','1/1f/Alveolar_approximant.ogg','Erutuon','cc'],
+ ['ipa:s','a/ac/Voiceless_alveolar_sibilant.ogg','Peter Isotalo','cc'],
+ ['ipa:t','0/02/Voiceless_alveolar_plosive.ogg','Peter Isotalo','cc'],
+ ['ipa:tʃ','9/97/Voiceless_palato-alveolar_affricate.ogg','Peter Isotalo','cc'],
+ ['ipa:uː','5/5d/Close_back_rounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:v','8/85/Voiced_labiodental_fricative.ogg','Peter Isotalo','cc'],
+ ['ipa:w','f/f2/Voiced_labio-velar_approximant.ogg','Peter Isotalo','cc'],
+ ['ipa:z','c/c0/Voiced_alveolar_sibilant.ogg','Peter Isotalo','cc'],
+ ['ipa:æ','c/c9/Near-open_front_unrounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:ð','6/6a/Voiced_dental_fricative.ogg','Peter Isotalo','cc'],
+ ['ipa:ŋ','3/39/Velar_nasal.ogg','Peter Isotalo','cc'],
+ ['ipa:ɑ','e/e5/Open_back_unrounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:ɔ','0/02/Open-mid_back_rounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:ə','d/d9/Mid-central_vowel.ogg','Denelson83','cc'],
+ ['ipa:ɛ','7/71/Open-mid_front_unrounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:ɡ','b/b4/Voiced_velar_plosive.ogg','Peter Isotalo','cc'],
+ ['ipa:ɪ','4/4c/Near-close_near-front_unrounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:ʃ','c/cc/Voiceless_palato-alveolar_sibilant.ogg','Peter Isotalo','cc'],
+ ['ipa:ʊ','d/d5/Near-close_near-back_rounded_vowel.ogg','Denelson83','cc'],
+ ['ipa:ʒ','3/30/Voiced_palato-alveolar_sibilant.ogg','Peter Isotalo','cc'],
+ ['ipa:θ','8/80/Voiceless_dental_fricative.ogg','Peter Isotalo','cc'],
+ ['judges','5/53/En-us-judges.ogg','Dvortygirl','cc'],
+ ['knee','9/9e/En-us-knee.ogg','Dvortygirl','cc'],
+ ['law','1/17/En-us-law.ogg','Dvortygirl','cc'],
+ ['learn','5/54/En-us-learn.ogg','Dvortygirl','cc'],
+ ['lee','2/21/En-us-lee.ogg','Dvortygirl','cc'],
+ ['let','2/21/En-us-let.ogg','Dvortygirl','cc'],
+ ['light','c/cf/En-us-light.ogg','Dvortygirl','cc'],
+ ['lip','4/47/En-us-lip.ogg','Dvortygirl','cc'],
+ ['little','9/94/En-us-little.ogg','Dvortygirl','cc'],
+ ['lock','7/73/En-us-lock.ogg','Dvortygirl','cc'],
+ ['loud','e/ef/En-us-loud.ogg','Dvortygirl','cc'],
+ ['love','1/13/En-us-love.ogg','Dvortygirl','cc'],
+ ['low','c/c0/En-us-low.ogg','Dvortygirl','cc'],
+ ['man','4/45/En-us-man.ogg','Dvortygirl','cc'],
+ ['men','7/7c/En-us-men.ogg','Dvortygirl','cc'],
+ ['month','a/a4/En-us-month.ogg','Dvortygirl','cc'],
+ ['most','9/91/En-us-most.ogg','Dvortygirl','cc'],
+ ['mother','0/07/En-us-mother.ogg','Dvortygirl','cc'],
+ ['mouse','4/40/En-us-mouse.ogg','Dvortygirl','cc'],
+ ['mouth','5/52/En-us-mouth.ogg','Dvortygirl','cc'],
+ ['music','4/46/En-us-music.ogg','Dvortygirl','cc'],
+ ['name','c/ce/En-us-name.ogg','Dvortygirl','cc'],
+ ['needed','c/cd/En-us-needed.ogg','Dvortygirl','cc'],
+ ['night','4/46/En-us-night.ogg','Dvortygirl','cc'],
+ ['no','1/19/En-us-no.ogg','Dvortygirl','cc'],
+ ['now','9/9e/En-us-now.ogg','Dvortygirl','cc'],
+ ['old','b/be/En-us-old.ogg','Dvortygirl','cc'],
+ ['pain','5/54/En-us-pain.ogg','Dvortygirl','cc'],
+ ['pan','c/cf/En-us-pan.ogg','Dvortygirl','cc'],
+ ['pen','8/86/En-us-pen.ogg','Dvortygirl','cc'],
+ ['pin','c/cc/En-us-pin.ogg','Muke','pd'],
+ ['plan','5/5a/En-us-plan.ogg','Dvortygirl','cc'],
+ ['play','8/8e/En-us-play.ogg','Dvortygirl','cc'],
+ ['played','7/76/En-us-played.ogg','Dvortygirl','cc'],
+ ['pull','7/77/En-us-pull.ogg','Dvortygirl','cc'],
+ ['purple','b/bb/En-us-purple.ogg','Dvortygirl','cc'],
+ ['put','e/e5/En-us-put.ogg','Dvortygirl','cc'],
+ ['rabbit','f/f0/En-us-rabbit.ogg','Dvortygirl','cc'],
+ ['rain','9/95/En-us-rain.ogg','Dvortygirl','cc'],
+ ['ran','c/c1/En-us-ran.ogg','Dvortygirl','cc'],
+ ['read','5/50/En-us-read.ogg','Dvortygirl','pd'],
+ ['read-past','8/84/En-us-read-past.ogg','Dvortygirl','pd'],
+ ['rice','f/f9/En-us-rice.ogg','Dvortygirl','cc'],
+ ['right','6/6b/En-us-right.ogg','Dvortygirl','cc'],
+ ['river','e/e2/En-us-river.ogg','Dvortygirl','cc'],
+ ['robot','3/3a/En-us-robot.ogg','Dvortygirl','cc'],
+ ['rough','5/56/En-us-rough.ogg','Dvortygirl','cc'],
+ ['sad','5/51/En-us-sad.ogg','Dvortygirl','cc'],
+ ['saw','3/3e/En-us-saw.ogg','Dvortygirl','cc'],
+ ['seat','2/21/En-us-seat.ogg','Dvortygirl','cc'],
+ ['see','a/a2/En-us-see.ogg','Dvortygirl','cc'],
+ ['she','b/b3/En-us-she.ogg','Dvortygirl','cc'],
+ ['sheep','8/82/En-us-sheep.ogg','Dvortygirl','cc'],
+ ['ship','a/a9/En-us-ship.ogg','Dvortygirl','cc'],
+ ['shoe','4/44/En-us-shoe.ogg','Dvortygirl','cc'],
+ ['sick','2/28/En-us-sick.ogg','Dvortygirl','cc'],
+ ['sin','2/2f/En-us-sin.ogg','Muke','pd'],
+ ['sing','3/36/En-us-sing.ogg','Dvortygirl','cc'],
+ ['sink','d/d4/En-us-sink.ogg','Dvortygirl','cc'],
+ ['sit','4/40/En-us-sit.ogg','Dvortygirl','cc'],
+ ['snow','d/d8/En-us-snow.ogg','Dvortygirl','cc'],
+ ['soot','7/76/En-us-soot.ogg','Dvortygirl','cc'],
+ ['suit','d/dd/En-us-suit.ogg','Dvortygirl','cc'],
+ ['table','0/0b/En-us-table.ogg','Dvortygirl','cc'],
+ ['then','a/a5/En-us-then.ogg','Dvortygirl','cc'],
+ ['these','c/ca/En-us-these.ogg','Dvortygirl','cc'],
+ ['they','4/41/En-us-they.ogg','Dvortygirl','cc'],
+ ['thick','3/31/En-us-thick.ogg','Dvortygirl','cc'],
+ ['thin','5/5d/En-us-thin.ogg','Muke','pd'],
+ ['thing','b/b1/En-us-thing.ogg','Muke','pd'],
+ ['think','8/80/En-us-think.ogg','Dvortygirl','cc'],
+ ['thought','d/d4/En-us-thought.ogg','Dvortygirl','cc'],
+ ['three','d/d4/En-us-three.ogg','Dvortygirl','cc'],
+ ['through','f/f5/En-us-through.ogg','Dvortygirl','cc'],
+ ['tie','8/81/En-us-tie.ogg','Dvortygirl','cc'],
+ ['tiger','e/ee/En-us-tiger.ogg','Dvortygirl','cc'],
+ ['time','1/1b/En-us-time.ogg','Dvortygirl','cc'],
+ ['toy','9/98/En-us-toy.ogg','Dvortygirl','pd'],
+ ['very','8/88/En-us-very.ogg','Dvortygirl','pd'],
+ ['vest','1/18/En-us-vest.ogg','Dvortygirl','cc'],
+ ['vine','4/4a/En-us-vine.ogg','Dvortygirl','cc'],
+ ['wait','c/c6/En-us-wait.ogg','Dvortygirl','cc'],
+ ['want','4/4d/En-us-want.ogg','Dvortygirl','cc'],
+ ['wanted','7/7f/En-us-wanted.ogg','Dvortygirl','cc'],
+ ['wash','a/a7/En-us-wash.ogg','Dvortygirl','cc'],
+ ['washed','9/9e/En-us-washed.ogg','Dvortygirl','cc'],
+ ['west','6/61/En-us-west.ogg','Dvortygirl','cc'],
+ ['wet','0/04/En-us-wet.ogg','Dvortygirl','cc'],
+ ['wine','2/21/En-us-wine.ogg','Dvortygirl','cc'],
+ ['word','b/bf/En-us-word.ogg','Dvortygirl','cc'],
+ ['young','6/69/En-us-young.ogg','Dvortygirl','cc']
+];
+const recordings=new Map(sources.map(([key,path])=>[key,'https://upload.wikimedia.org/wikipedia/commons/'+path]));
+$('credits').parentElement.addEventListener('toggle',()=>{
+ if($('credits').innerHTML)return;
+ $('credits').innerHTML=sources.map(([key,path,author,license])=>
+  `<a href="https://commons.wikimedia.org/wiki/File:${path.split('/').pop()}" target="_blank" rel="noopener">${key}</a> · ${author} · ${license.toUpperCase()}`
+ ).join('<br>')
+});
+const localClips=new Map();
+async function cacheClip(key,url){
+ try{
+  const cache=await caches.open('vowel-clips-v1');
+  let response=await cache.match(url);
+  if(!response){
+   response=await fetch(url,{credentials:'omit'});
+   if(!response.ok||!response.headers.get('Content-Type')?.includes('ogg'))return;
+   await cache.put(url,response.clone())
+  }
+  const blob=await response.blob();
+  if(!localClips.has(key)&&localClips.size<80)localClips.set(key,URL.createObjectURL(blob))
+ }catch(e){/* Private browsing or CORS can disable persistent caching. */}
+}
+let playing=null,playID=0;
+function stopSound(){
+ playID++;
  if(playing){playing.pause();playing=null}
- const url=recordings.get(t);
- if(!url){speakDevice(t,r);return}
- window.speechSynthesis?.cancel();
- const clip=playing=new Audio(url);
+ if(typeof activeTone==='function')activeTone();
+ const ss=window.speechSynthesis;
+ if(ss?.speaking||ss?.pending)ss.cancel()
+}
+function say(t,r,finish,started){
+ stopSound();
+ const id=playID,url=recordings.get(t);
+ const done=ok=>{if(id===playID)finish?.(ok)};
+ const device=()=>{
+  if(t==='read'||t==='read-past'){
+   toast('录音暂不可用，请点击页尾的来源核对。');done(false);return
+  }
+  const [word,index]=synthetic.has(t)?t.split('~'):[t];
+  const reference=contexts.get(word)?.[Number(index||0)]?.split(' · ')[1]||word;
+  speakDevice(reference,r,()=>done(false),started)
+ };
+ if(!url){device();return}
+ const clip=playing=new Audio(localClips.get(t)||url);
+ // Cache successful plays for repeat use when the browser permits cross-origin reads.
+
  clip.playbackRate=(r||rate)<.7 ? .75 : 1;
- if(t===qans&&quizRecorded){
-  countable=false;
-  clip.onplaying=()=>{if(playing===clip&&qans===t)countable=true}
- }
- clip.onended=()=>{if(playing===clip)playing=null};
+ clip.onplaying=()=>{if(playing===clip)started?.()};
+ clip.onended=()=>{if(playing===clip){playing=null;done(true);if(window.caches&&url.startsWith("https:")&&!localClips.has(t))cacheClip(t,url)}};
  const fallback=()=>{
   if(playing!==clip)return;
-  playing=null;
-  if(t===qans)countable=false;
-  if(t==='read'||t==='read-past'){toast('真人录音暂不可用，请点击页尾的录音来源核对。');return}
-  toast('录音暂不可用，改用设备朗读，仅供参考。');
-  speakDevice(t,r)
+  clip.pause();playing=null;
+  if(t.startsWith('ipa:')){
+   const sym=t.slice(4);
+   if(V[sym]){toast('录音暂不可用，播放合成示范。');playArt(sym,'synthetic')}
+   else toast('音素录音暂不可用，请听例词。');
+   return
+  }
+  if(t!=='read'&&t!=='read-past')toast('改用设备朗读，仅供参考。');
+  device()
  };
  clip.onerror=fallback;
- clip.play().catch(fallback)
+ clip.play().catch(fallback);
+ setTimeout(()=>{if(playing===clip&&clip.currentTime===0)fallback()},7000)
 }
-const speakDevice=(t,r)=>{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('这个浏览器不支持朗读单词。请换用手机自带的浏览器（如 Safari、Chrome）打开。');return}
+const speakDevice=(t,r,end,start)=>{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('这个浏览器不支持朗读单词。请换用手机自带的浏览器（如 Safari、Chrome）打开。');return}
  try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||rate;
  const vs=voices.filter(v=>v.lang.replace('_','-')==='en-US');const pick=vs.find(v=>/google|samantha|natural|premium|enhanced|aria|jenny/i.test(v.name))||vs[0];if(pick)u.voice=pick;
- u.onerror=e=>{if(e.error&&e.error!=='interrupted'&&e.error!=='canceled')toast('朗读失败。请检查手机是否静音，或换用手机自带的浏览器打开。')};ss.speak(u)}catch(e){toast('朗读失败。请换用手机自带的浏览器打开。')}};
+ u.onstart=start||null;u.onend=end||null;u.onerror=e=>{if(e.error&&e.error!=='interrupted'&&e.error!=='canceled')toast('朗读失败。请检查手机是否静音，或换用手机自带的浏览器打开。')};ss.speak(u)}catch(e){toast('朗读失败。请换用手机自带的浏览器打开。')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.slow?0.55:undefined)});
 for(const b of $('spd').children)b.onclick=()=>{rate=+b.dataset.r;for(const x of $('spd').children)x.setAttribute('aria-pressed',x===b)};
 
+let recorder,takeURL;
+function stopTake(){
+ if(recorder?.state==='recording')recorder.stop();
+ recorder?.stream.getTracks().forEach(t=>t.stop())
+}
+window.addEventListener('pagehide',stopTake);
+$('mic').onclick=async()=>{
+ if(recorder?.state==='recording'){stopTake();return}
+ const btn=$('mic'),hint=$('micHint'),player=$('take');
+ let stream;
+ btn.disabled=true;
+ try{
+  if(!window.MediaRecorder||!navigator.mediaDevices)throw Error();
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const rec=recorder=new MediaRecorder(stream),chunks=[];
+  player.pause();stopSound();
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{
+   stream.getTracks().forEach(t=>t.stop());
+   if(rec!==recorder)return;
+   btn.textContent='重新录制';
+   if(!chunks.length){hint.textContent='未收到声音，请重试。';return}
+   if(takeURL)URL.revokeObjectURL(takeURL);
+   player.src=takeURL=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
+   player.hidden=false;hint.textContent='播放自己的录音，再点上方单词的发音对比。录音不上传。'
+  };
+  rec.start();btn.textContent='停止录音';hint.textContent='正在录音，20 秒后自动停止。';
+  setTimeout(()=>{if(recorder===rec)stopTake()},20000)
+ }catch(e){stream?.getTracks().forEach(t=>t.stop());hint.textContent='无法录音，请检查麦克风权限或浏览器支持。'}
+ finally{btn.disabled=false}
+};
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 
 const hintsFor=ph=>{const h=[],s=new Set(ph.filter(p=>p.v).map(p=>p.sym));
@@ -714,11 +996,25 @@ const contexts=new Map([
  ['live',['形容词 · live music','动词 · I live here.']],
  ['wind',['缠绕 · Wind the thread.','风 · The wind blew.']],
  ['tear',['撕开 · Tear the paper.','眼泪 · A tear fell.']],
+ ['lead',['铅 · made of lead','带领 · Lead the team.']],
+ ['bow',['鞠躬 · Take a bow.','弓 · a bow and arrow']],
+ ['wound',['缠绕的过去式 · She wound the clock.','伤口 · a deep wound']],
+ ['row',['一排 · a row of seats','争吵 · a noisy row']],
+ ['close',['接近 · close to home','关闭 · Close the door.']],
+ ['minute',['分钟 · one minute','微小的 · a minute detail']],
+ ['polish',['擦亮 · Polish the shoes.','波兰的 · Polish food']],
+ ['does',['动词 · She does it.','母鹿复数 · two does and a buck']],
  ['record',['动词 · Record a song.','名词 · a new record']]
 ]);
-const soundKey=(w,i)=>w==='read'&&i===0?'read-past':w;
-let selectedReading=0;
-const show=(w,index=0)=>{w=w.trim().toLowerCase();if(!w)return;if(!DB){toast('词库正在载入，请稍后再查。');return}
+const synthetic=new Set();
+function soundKey(w,i){
+ if(w==='read')return i?'read':'read-past';
+ const key=i?w+'~'+i:w;
+ return recordings.has(key)?key:contexts.get(w)?.[i]?.split(' · ')[1]||w
+}
+let selectedReading=0,pendingWord='';
+const show=(w,index=0)=>{w=w.trim().toLowerCase();if(!w)return;if(!DB){pendingWord=w;toast('词库载入后将自动查询。');return}
+ stopSound();
  const d=Object.prototype.hasOwnProperty.call(DB,w)?DB[w]:null;cur=w;selectedReading=index;
  if(!d){$('res').innerHTML=`<div class="hw">${esc(w)}</div><p class="tr">词库里没有这个词（收录约 4 万个常用词及变形），所以没法拆开音标。可以先按下面的拼写推测试读，再听真人发音核对。</p><div class="acts"><button class="play" data-say="${esc(w)}">${IC}整词发音</button>${links(w)}</div>`;
   $('detail').innerHTML='';$('sec-sound').hidden=true;const g=guessClues(w);$('sec-why').hidden=!g.length;$('why').innerHTML=`<div class="why1"><h3>拼写推测（仅供参考）</h3>${clueList(g.map(([t,c])=>[t,c,0]))}</div>`;return}
@@ -726,18 +1022,26 @@ const show=(w,index=0)=>{w=w.trim().toLowerCase();if(!w)return;if(!DB){toast('�
  const [tr,uk,prs]=d,ph=parse(prs[index]);const M=align(w,ph);const ex=(EX[w]||[]),hits=ruleHits(w,ph);
  const exc=new Set(ex.map(x=>x[1]));const clues=[...ex.map(([t,c])=>[t,c,1]),...hits.filter(([t,c])=>!(exc.has(c)||(ex.length&&c==='5.2'))).map(([t,c])=>[t,c,0])].slice(0,5);
  const choices=contexts.get(w);
- const key=choices&&w!=='read'?choices[index].split(' · ')[1]:soundKey(w,index);
+ const variant=['needed','watches'].includes(w)?'词尾弱读可听到 /ɪ/ 或 /ə/，本练习采用手册中的 /ɪ/。':
+ ['wanted','dogs','wash','lost'].includes(w)?'不同美音口音可使用 /ɑ/ 或 /ɔ/，练习均接受。':'';
+ const key=soundKey(w,index);
+ const nuclei=ph.filter(p=>p.v);
+ const practiceSounds=nuclei.length>1?`<div class="acts">${nuclei.map((x,i)=>`<button class="ghost" data-sym="${esc(x.sym)}">第 ${i+1} 音节 · ${esc(x.sym)}${x.st===1?'（重读）':''}</button>`).join('')}</div>`:'';
  const ukS=uk?uk.replace(/'/g,'ˈ').replace(/,/g,'ˌ').replace(/:/g,'ː').replace(/ә/g,'ə'):'';
  $('res').innerHTML=`<div class="hw">${wordHTML(w,ph,M)}</div>
  <div class="ipa big">${esc(ipaStr(ph))}</div>
  <div class="alt">${choices?prs.map((pr,i)=>`<button class="ghost" data-reading="${i}" aria-pressed="${i===index}">${i===index?'✓ ':''}${choices[i]} ${ipaStr(parse(pr))}</button>`).join(' '):prs[1]?`另一种读法 <span class="ipa">${esc(ipaStr(parse(prs[1])))}</span>`:''}${prs[1]&&uk?'<span class="sep"></span>':''}${uk?`英音参考 <span class="ipa">/${esc(ukS)}/</span>`:''}</div>
- <p class="tr">${esc(tr)}</p>
- <div class="acts"><button class="play" data-say="${esc(key)}">${IC}${recordings.has(key)?'真人美音':choices?'例句朗读（仅供参考）':'设备朗读（仅供参考）'}</button><button class="ghost" data-say="${esc(key)}" data-slow="1">慢速</button>${links(w)}</div>
+ <p class="tr">${esc(tr)}</p><p class="mute">${variant}</p>
+ <div class="acts"><button class="play" data-say="${esc(key)}">${IC}${synthetic.has(key)?'AI 美音':recordings.has(key)?'真人美音':choices?'例句朗读（仅供参考）':'设备朗读（仅供参考）'}</button><button class="ghost" data-say="${esc(key)}" data-slow="1">慢速</button>${links(w)}</div>
+ ${practiceSounds}
  <div class="tiles">${ph.map(p=>`<button class="tile ${p.v?'v s'+p.st:'c'}" data-sym="${esc(p.sym)}" aria-pressed="false"><span class="ipa">${esc(p.sym)}</span><small>${p.v?(p.st===1?'重读':p.st===2?'次重读':'弱读'):'辅音'}</small></button>`).join('')}</div>`;
- $('why').innerHTML=`<div class="why1"><h3>拼写线索</h3>${clues.length?clueList(clues):'<p class="mute">这个词的拼写比较规则，没有特别要注意的地方。</p>'}
+ $('why').innerHTML=`<div class="why1"><h3>拼写线索</h3>${clues.length?clueList(clues):'<p class="mute">没有匹配到可靠的拼写线索，请以音标为准。</p>'}
   <h3>读的时候注意</h3><ul class="dots">${hintsFor(ph).map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div><div class="why2" id="famb"></div>`;
- if(M){const tok=w;setTimeout(()=>{if(cur!==tok||!RK.length)return;const F=family(w,ph,M);if(cur===tok)$('famb').innerHTML=famHTML(w,F)},30)}
- const first=ph.find(p=>p.v&&p.st===1)||ph.find(p=>p.v);if(first)panel(first.sym,false,'detail');
+ if(M)indexed.then(()=>{
+  if(cur===w&&selectedReading===index&&$('famb'))$('famb').innerHTML=famHTML(w,family(w,ph,M))
+ });
+ const first=ph.find(p=>p.v&&p.st===1)||ph.find(p=>p.v);
+ if(first)panel(first.sym,false,'detail');else{$('detail').innerHTML='';$('sec-sound').hidden=true}
  let r=(store('vr')||[]).filter(x=>x!==w);r.unshift(w);r=r.slice(0,6);store('vr',r);recent(r);
  if(!VIEWS[w]&&location.hash!=='#'+w&&view==='look')history.replaceState(null,'','#'+w)};
 
@@ -746,7 +1050,7 @@ $('res').addEventListener('click',e=>{
  if(b){const i=Number(b.dataset.reading);show(cur,i);say($('res').querySelector('[data-say]').dataset.say)}
 });
 const recent=r=>{$('recent').innerHTML=r.length?'<span class="mute">最近</span>'+r.map(x=>`<button class="lnk en" data-go="${esc(x)}">${esc(x)}</button>`).join(''):''};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('q').value=g.dataset.go;goView('look');show(g.dataset.go);scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('q').value=g.dataset.go;goView('look');show(g.dataset.go,Number(g.dataset.index||0));scrollTo({top:0,behavior:'smooth'})}});
 
 /* ---------- 嘴型动画（示意） ---------- */
 const ART={'iː':{J:.12,R:0,S:1,H:1,B:.05},'i':{J:.15,R:0,S:.7,H:.9,B:.1},'ɪ':{J:.22,R:0,S:.45,H:.78,B:.2},'ɛ':{J:.42,R:0,S:.4,H:.55,B:.15},
@@ -823,7 +1127,7 @@ const drawArt=o0=>{const o={J:0,R:0,S:0,H:.5,B:.5,X:0,...o0};const g=id=>documen
  g('stt').setAttribute('x',hx-6);g('stt').setAttribute('y',hy+26);
  /* 舌位图 */
  const [vx,vy]=chartXY(o.H,o.B);g('vdot').setAttribute('cx',vx);g('vdot').setAttribute('cy',vy);g('vlab').setAttribute('x',vx);g('vlab').setAttribute('y',vy);g('vlab').textContent=artSym;g('vlab').setAttribute('font-size',artSym.length>2?10:13);g('vdot').setAttribute('r',artSym.length>2?11:9)};
-let araf=0,AC=null;
+let araf=0,AC=null,activeTone=null;
 /* 手机上解锁声音：在用户每次点按的那一刻创建并唤醒合成器，iPhone 上把声音类型设为“播放”以免被静音开关静音 */
 const unlockAudio=()=>{try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0)}catch(e){}};
@@ -844,20 +1148,25 @@ const synth=(sym,delay,slow)=>{try{AC=AC||new (window.AudioContext||window.webki
   if(B){bp.frequency.setValueAtTime(A[k],t+dur*.3);bp.frequency.linearRampToValueAtTime(B[k],t+dur*.85)}
   const gn=AC.createGain();gn.gain.value=g*2.4;pre.connect(bp);bp.connect(gn);gn.connect(env)});
  const comp=AC.createDynamicsCompressor();env.connect(comp);comp.connect(AC.destination);
+ activeTone=()=>{comp.disconnect();activeTone=null};
  osc.start(t);vib.start(t);osc.stop(t+dur+.2);vib.stop(t+dur+.2)};
-const playArt=(sym,mode)=>{cancelAnimationFrame(araf);const d=A2[sym],slow=rate<.7?2:1,D=vdur(sym)*slow*1000,L=220*slow;let keys;
+const playArt=(sym,mode)=>{
+ cancelAnimationFrame(araf);
+ if(mode==='word'){say(V[sym].ex[0],.6,null,()=>playArt(sym,'word-motion'));return}
+ if(!mode&&recordings.has('ipa:'+sym)){say('ipa:'+sym,rate,null,()=>playArt(sym,'mute'));return}
+ const d=A2[sym],slow=rate<.7?2:1,D=vdur(sym)*slow*1000,L=220*slow;let keys;
  if(d){const a=st(d[0]),b=st(d[1]);keys=[[0,REST],[L,a],[L+D*.3,a],[L+D*.85,b],[L+D+120,b]]}
  else{const t=ART[sym];keys=[[0,REST],[L,t],[L+D+120,t]]}
- if(mode==='word'&&V[sym]){keys=keys.map(([t,o])=>[t*1.6,o]);say(V[sym].ex[0],.6)}
- else if(mode!=='mute')synth(sym,(L-40)/1000,slow);
+ if(mode==='word-motion'){keys=keys.map(([t,o])=>[t*1.6,o])}
+ else if(mode!=='mute'){stopSound();synth(sym,(L-40)/1000,slow)}
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawArt(d?st(d[1]):ART[sym]);return}
  const t0=performance.now(),end=keys[keys.length-1][0];
  const step=now=>{const t=now-t0;let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const [ta,a]=keys[i],[tb,b]=keys[i+1];let u=Math.min(1,Math.max(0,(t-ta)/(tb-ta)));u=u<.5?2*u*u:1-((-2*u+2)**2)/2;
   drawArt(lerp(a,b,u));if(t<end)araf=requestAnimationFrame(step)};araf=requestAnimationFrame(step)};
 
-let qans=null,score=[0,0],countable=false,quizRecorded=false;
+let qans=null,score=[0,0],countable=false;
 const pi=(w,sym)=>{if(!DB||!DB[w])return '';const ps=DB[w][2].map(parse);return ipaStr(ps.find(p=>p.some(x=>x.sym===sym))||ps[0])};
-const panel=(sym,auto,tgt)=>{const v=V[sym],c=C[sym];if(!v&&!c)return;
+const panel=(sym,auto,tgt)=>{cancelAnimationFrame(araf);const v=V[sym],c=C[sym];if(!v&&!c)return;
  tgt=tgt||(view==='vowels'?'detail2':'detail');const other=tgt==='detail'?'detail2':'detail';if($(other))$(other).innerHTML='';
  document.querySelectorAll('.tile,.gw,.vcard').forEach(t=>t.setAttribute('aria-pressed',t.dataset.sym===sym));
  const tip=v?v.t:(c[2]||'和中文的音接近，注意词尾不要加“呃”。'),ex=v?v.ex:[c[1]],cf=v?v.cf:(c[3]||[]),art=!!(ART[sym]||A2[sym]);
@@ -865,22 +1174,46 @@ const panel=(sym,auto,tgt)=>{const v=V[sym],c=C[sym];if(!v&&!c)return;
  <div class="det-top"><div class="det-sym ipa${v?'':' c'}">${esc(sym)}</div>
   <div class="det-txt"><div class="kind">${v?(A2[sym]?'双元音':'元音'):'辅音'}</div><p class="tip">${esc(tip)}</p>
    ${v&&v.sp?`<p class="kv"><span>常见拼写</span>${esc(v.sp)}</p>`:''}${v&&v.cue?`<p class="kv"><span>拼写线索</span>${esc(v.cue)}</p>`:''}
-   <div class="acts">${art?`<button id="apl" class="play">${IC}听这个元音</button>`:''}<button id="aplw" class="ghost" data-word="${esc(ex[0])}">听例词 <span class="en">${esc(ex[0])}</span></button></div></div></div>
+   <div class="acts">${art?`<button id="apl" class="play">${IC}${recordings.has('ipa:'+sym)?'听真人音素':'听合成元音'}</button>`:''}<button id="aplw" class="ghost" data-word="${esc(ex[0])}">听例词 <span class="en">${esc(ex[0])}</span></button></div></div></div>
  ${art?artHTML(sym):''}
  <div class="det-cols">
   <div><h4>例词</h4><div class="chips">${ex.map(x=>`<button class="en" data-say="${esc(x)}" data-slow="1">${esc(x)}</button>`).join('')}</div></div>
   ${cf.length?`<div><h4>易混对比 <button class="tag" data-ch="14">手册 14</button></h4>${cf.map(([a,b])=>`<div class="pair"><button class="en" data-say="${esc(a)}" data-slow="1">${esc(a)}</button><span class="vs">vs</span><button class="en" data-say="${esc(b)}" data-slow="1">${esc(b)}</button><span class="ipa pi">${esc(pi(a,sym))} ${esc(pi(b,sym))}</span></div>`).join('')}</div>
   <div class="quiz"><h4>听辨练习</h4><p class="mute">随机读一个，选出你听到的那个。</p><div class="acts"><button class="play" id="qbtn">播放一题</button><button class="ghost" id="qrep" hidden>再听一遍</button></div><div id="qopts"></div><div id="qfb"></div></div>`:''}
  </div>
- ${art?'<p class="note">元音的声音由网页按美式英语元音的平均共振峰合成，音色像机器，但元音的听感是对的。图为示意，不是真实比例；最终以真人发音为准。</p>':''}</div>`;
+ ${art?'<p class="note">真人音素是通用 IPA 示范，合成元音仅供参考。动画随声音开始，舌位和时长均为示意。</p>':''}</div>`;
  if(art){artSym=sym;const a=A2[sym];drawArt(a?st(a[1]):ART[sym]);$('apl').onclick=()=>playArt(sym);$('aplw').onclick=()=>playArt(sym,'word');if(auto)playArt(sym)}
- else $('aplw').onclick=()=>say(ex[0],.6);
+ else {
+  $('aplw').onclick=()=>say(ex[0],.6);
+  if(recordings.has('ipa:'+sym)){
+   const b=document.createElement('button');b.className='play';b.textContent='听真人音素';
+   b.onclick=()=>say('ipa:'+sym);$('aplw').before(b);if(auto)b.onclick()
+  }
+ }
  qans=null;
- if(cf.length){$('qbtn').onclick=()=>{const pr=cf[Math.floor(Math.random()*cf.length)];qans=pr[Math.random()<.5?0:1];quizRecorded=pr.every(x=>recordings.has(x));countable=false;say(qans);$('qrep').hidden=false;$('qfb').textContent='';
-  $('qopts').innerHTML=pr.map(x=>`<button class="en" data-q="${esc(x)}">${esc(x)}</button>`).join('')};
-  $('qrep').onclick=()=>qans&&say(qans);
+ if(cf.length){
+  let pair;
+  const replay=()=>{
+   if(!qans)return;
+   const answer=qans;
+   countable=false;
+   $('qfb').textContent='播放结束后请选择，未听清可重播。';
+   $('qopts').innerHTML=pair.map(x=>`<button disabled class="en" data-q="${esc(x)}">${esc(x)}</button>`).join('');
+   say(answer,rate,recorded=>{
+    if(answer!==qans)return;
+    countable=recorded&&pair.every(x=>recordings.has(x));
+    $('qfb').textContent=countable?'请选择听到的词。':'参考练习，不计分。';
+    $('qopts').querySelectorAll('button').forEach(b=>b.disabled=false)
+   })
+  };
+  $('qbtn').onclick=()=>{
+   pair=cf[Math.floor(Math.random()*cf.length)];
+   qans=pair[Math.random()<.5?0:1];
+   $('qrep').hidden=false;replay()
+  };
+  $('qrep').onclick=replay;
   $('qopts').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||!qans)return;const ok=b.dataset.q===qans;if(countable){score[1]++;if(ok)score[0]++}
-   $('qfb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'对了':'不对，是 '+esc(qans)}</span>　${countable?'本次 '+score[0]+' / '+score[1]:'设备朗读，仅供练习，不计分'}`;qans=null}}};
+   $('qfb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'对了':'不对，是 '+esc(qans)}</span>　${countable?'本次 '+score[0]+' / '+score[1]:'参考练习，不计分'}`;qans=null}}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sym]');if(!t)return;panel(t.dataset.sym,true);
  const sec=view==='vowels'?$('detail2'):$('sec-sound');if(sec){const r=sec.getBoundingClientRect();if(r.top>innerHeight*.6||r.top<0)sec.scrollIntoView({behavior:'smooth',block:'start'})}});
 
@@ -903,21 +1236,46 @@ for(const k in P)P[k][1]=P[k][1].split(';').map(s=>s.split('|'));
 let pg='A',pi_=0,pmode='guess',gs=[0,0];
 const CONF={'iː':['ɪ','ɛ'],'ɪ':['iː','ɛ'],'ɛ':['æ','ɪ','eɪ'],'æ':['ɛ','ʌ','ɑ'],'ʌ':['ɑ','æ','ʊ'],'ɑ':['ʌ','ɔ','oʊ'],'ɔ':['oʊ','ɑ'],'ʊ':['uː','ʌ'],'uː':['ʊ','oʊ'],'ɝ':['ɔ','ɑ','ɛ'],'eɪ':['ɛ','aɪ','æ'],'aɪ':['eɪ','ɪ'],'ɔɪ':['aɪ','oʊ'],'aʊ':['oʊ','ɔ'],'oʊ':['ɔ','aʊ','uː'],'ə':['ʌ','æ'],'i':['iː','ɪ'],'ɚ':['ɝ','ɑ']};
 for(const b of $('pmode').children)b.onclick=()=>{pmode=b.dataset.m;for(const x of $('pmode').children)x.setAttribute('aria-pressed',x===b);renderCard()};
+const storedMisses=store('missed-cards');
+const misses=new Set((Array.isArray(storedMisses)?storedMisses:[]).filter(id=>{if(!/^[A-H]-\d+$/.test(id))return false;const [g,i]=id.split('-');return P[g]?.[1]?.[i]}));
+function updateMisses(){
+ $('retry').hidden=!misses.size;
+ $('retry').textContent='复习错题（'+misses.size+'）'
+}
+function saveMiss(g,i,ok){
+ const id=g+'-'+i;
+ misses.delete(id);
+ if(!ok)misses.add(id);
+ store('missed-cards',[...misses]);updateMisses()
+}
+$('retry').onclick=()=>{
+ const [group,n]=[...misses][0].split('-');
+ pg=group;pi_=Number(n);
+ $('pmode').querySelector('[data-m="guess"]').click();renderGroups()
+};
+updateMisses();
 const renderGroups=()=>{$('groups').innerHTML=Object.keys(P).map(k=>`<button data-g="${k}" aria-pressed="${k===pg}"><b>${k}</b>${esc(P[k][0])}</button>`).join('')};
 const renderCard=()=>{const [w,ans]=P[pg][1][pi_];const base=w.replace(/ \(.*\)$/,'');
  $('pmeta').textContent=`${pg} 组，第 ${pi_+1} / ${P[pg][1].length} 个`;
  $('pw').textContent=w;$('psay').dataset.say=base;$('pans').style.display='none';
- const d=DB&&DB[base];const ph=d?parse(d[2][0]):null;
- const manual=contexts.has(base)||['wanted','dogs','wash','lost'].includes(base);
- $('pans').innerHTML=`<div><b>判断：</b>${esc(ans)}</div>${ph&&!manual?`<div class="ipa" style="margin-top:6px">${esc(ipaStr(ph))} <button class="lnk" data-go="${esc(base)}">查看拆解</button></div>`:''}`;
+ const d=DB&&DB[base];
+ const i=base==='record'?(w.includes('(n.)')?1:0):0;
+ const ph=d?parse(d[2][i]):null;
+ const context=contexts.get(base)?.[i];
+ const sound=soundKey(base,i);
+ $('psay').dataset.say=sound;
+ if(context)$('pw').textContent=w+' · '+context;
+ const accepted=new Set((context?[d?.[2][i]]:d?.[2]||[]).filter(Boolean).map(pr=>{
+  const vs=parse(pr).filter(x=>x.v);return (vs.find(x=>x.st===1)||vs[0])?.sym
+ }));
+ if(['wanted','dogs','wash','lost'].includes(base)){accepted.add('ɑ');accepted.add('ɔ')}
+ $('pans').innerHTML=`<div><b>判断：</b>${esc(ans)}</div>${ph?`<div class="ipa">${esc(ipaStr(ph))} · 本题接受 ${[...accepted].join(' / ')} <button class="lnk" data-go="${base}" data-index="${i}">查看拆解</button></div>`:''}`;
  $('pguess').innerHTML='';$('pshow').hidden=false;
- $('psay').hidden=contexts.has(base);
- if(manual)$('pans').innerHTML+='<button class="lnk" data-go="'+base+'">查看读音</button>';
- if(pmode==='guess'&&manual)$('pguess').textContent='有多种读法，先想一想，再看答案。本题不计分。';
- if(pmode==='guess'&&ph&&!manual){const p=ph.find(x=>x.v&&x.st===1)||ph.find(x=>x.v);const opts=[p.sym,...(CONF[p.sym]||['ə','ɪ']).filter(x=>x!==p.sym).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
-  $('pshow').hidden=true;$('pguess').innerHTML=`<p class="mute q">重读音节的元音是哪一个？</p>`+opts.map(o=>`<button data-o="${esc(o)}"><b>${esc(o)}</b><small>如 ${esc(((V[o]&&V[o].ex.find(x=>x!==base))||''))}</small></button>`).join('');
-  $('pguess').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||$('pguess').dataset.done===w)return;$('pguess').dataset.done=w;const ok=b.dataset.o===p.sym;gs[1]++;if(ok)gs[0]++;
-   b.classList.add(ok?'right':'wrong');$('pguess').querySelector(`[data-o="${CSS.escape(p.sym)}"]`).classList.add('right');$('pans').style.display='block';say(base);$('pscore').textContent=`本次猜对 ${gs[0]} / ${gs[1]}`}}
+ $('psay').textContent=synthetic.has(sound)?'AI 美音':recordings.has(sound)?'真人美音':context?'听例句（设备参考）':'设备朗读（参考）';
+ if(pmode==='guess'&&ph){const p=ph.find(x=>x.v&&x.st===1)||ph.find(x=>x.v);const opts=[...accepted,...(CONF[p.sym]||['ə','ɪ']).filter(x=>!accepted.has(x)).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+  $('pshow').hidden=true;$('pguess').innerHTML=`<p class="mute q">选出符合语境的重读元音（多种口音时任选一个）</p>`+opts.map(o=>`<button data-o="${esc(o)}"><b>${esc(o)}</b><small>如 ${esc(((V[o]&&V[o].ex.find(x=>x!==base))||''))}</small></button>`).join('');
+  $('pguess').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||$('pguess').dataset.done===w)return;$('pguess').dataset.done=w;const ok=accepted.has(b.dataset.o);saveMiss(pg,pi_,ok);gs[1]++;if(ok)gs[0]++;
+   b.classList.add(ok?'right':'wrong');for(const v of accepted)$('pguess').querySelector(`[data-o="${CSS.escape(v)}"]`).classList.add('right');$('pans').style.display='block';say(sound);$('pscore').textContent=`本次猜对 ${gs[0]} / ${gs[1]}`}}
  $('pguess').dataset.done='';
  $('pnav').innerHTML=`<button class="ghost" id="pprev">上一个</button><button class="play" id="pnext">下一个</button>`;
  $('pprev').onclick=()=>{pi_=(pi_-1+P[pg][1].length)%P[pg][1].length;renderCard()};
@@ -944,13 +1302,32 @@ document.addEventListener('click',e=>{if(!e.target.closest('form')||e.target.clo
 $('f').addEventListener('submit',e=>{e.preventDefault();$('sug').style.display='none';show($('q').value)});
 addEventListener('hashchange',route);
 
-recent(store('vr')||[]);renderGroups();renderCard();{const h=decodeURIComponent(location.hash.slice(1));if(VIEWS[h])goView(h,1)}
-(async()=>{try{const r=await fetch('words.json');const rd=r.body.getReader();const parts=[];let n=0;
+recent(store('vr')||[]);renderGroups();renderCard();{const h=readHash();if(VIEWS[h])goView(h,1)}
+(async()=>{try{const supplement=fetch('teaching.json').then(r=>r.json()).catch(()=>null);
+ const audioFiles=fetch('audio/files.json').then(r=>r.json()).catch(()=>[]);
+ const r=await fetch('words.json');if(!r.ok)throw Error();const rd=r.body.getReader();const parts=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('load').textContent=`正在载入词库　${(n/1048576).toFixed(1)} MB`}
  const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
- DB=JSON.parse(new TextDecoder().decode(buf));keys=Object.keys(DB);RK=keys.filter(k=>DB[k][3]<99999).sort((a,b)=>DB[a][3]-DB[b][3]);
- const h=decodeURIComponent(location.hash.slice(1));const w=h&&!VIEWS[h]?h:'banana';$('q').value=w;show(w);renderCard();if(VIEWS[h])goView(h,1)}
- catch(e){$('load').textContent='词库载入失败，请刷新页面重试。'}})();
+ const dictionary=JSON.parse(new TextDecoder().decode(buf));
+ const extra=await supplement;
+ if(!extra)throw Error('Missing teaching dictionary');
+
+ const files=new Set(await audioFiles);
+ for(const [key,path] of sources){
+  const name=path.split('/').pop();
+  if(files.has(name))recordings.set(key,'audio/'+name)
+ }
+ for(const name of files){
+  if(/^[a-z'-]+(?:~1)?\.wav$/.test(name)){
+   const key=name.slice(0,-4);
+   if(!recordings.has(key)){synthetic.add(key);recordings.set(key,'audio/'+name)}
+  }
+ }
+ DB=Object.assign(dictionary,extra);
+ keys=Object.keys(DB);RK=keys.filter(k=>DB[k][3]<99999).sort((a,b)=>DB[a][3]-DB[b][3]);
+ indexed=indexFamilies();
+ const h=readHash();const w=pendingWord||(h&&!VIEWS[h]?h:'banana');$('q').value=w;show(w);renderCard();if(VIEWS[h])goView(h,1)}
+ catch(e){if($('load'))$('load').textContent='词库载入失败，请刷新页面重试。';else toast('页面初始化失败，请刷新重试。');console.error(e)}})();
 }
 </script>
 </body>

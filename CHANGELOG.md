@@ -15,7 +15,8 @@ Only a maintainer decides when to make a release; until then, entries stay under
 ## Unreleased
 
 ### Changed
-- 看清元音增加部分真人美音、多音词语境和不计分的自查练习。
+- 看清元音扩充美音和音素示范，支持跟读及错题复习，修正语境与口音变体评分、拼写提示和词族统计。
+- 看清元音增加部分真人美音、多音词语境和不计分的自查练习（[#4](https://github.com/ningzhanglab/English-Toolkit/pull/4)）。
 
 ### Added
 - vowel-lens：查单词看清元音的网页，含字母标注、嘴型与舌位示意动画、合成元音、拼写线索、同拼写词族统计、105 词分级练习和元音字母发音规则手册（[#1](https://github.com/ningzhanglab/English-Toolkit/pull/1)）。
