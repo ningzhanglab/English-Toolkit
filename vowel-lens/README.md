@@ -72,12 +72,13 @@ python3 scripts/build_handbook.py
 
 查 read 切换时态，查 record 切换词性。多音节词可按顺序练习各音节的元音。通用 IPA 录音可能带辅助元音，动画只示意发音过程。点击“录制跟读”才申请麦克风权限，需 HTTPS 或 localhost。录音仅在当前页面播放，错题保存在当前浏览器，答对后移除。
 
-分级练习根据语境和教学词典判分。听辨题只有两个选项都有固定音频且正常播放结束才计分。来源在页尾逐条列出。Wikimedia 录音由浏览器按需请求，浏览器允许时会缓存。没有本地镜像时仍可能受网络限制。
+分级练习根据语境和教学词典判分。听辨题只有两个选项都有固定音频且正常播放结束才计分。来源在页尾逐条列出。105 张练习卡和 60 组听辨词对均有随站点提供的固定音频。184 条 Commons 录音和 105 条 AI 美音按需加载，首次访问仍需连接站点。听辨两侧优先使用同一录音者，否则统一用 AI。嘴型跟随播放进度和每 10 毫秒的音量数据变化，音素边界与舌位是估算值。听辨时隐藏嘴型提示。
 
 ### 维护与验证
 
 - `teaching.json` 是手工教学补充，覆盖同名词条，不直接改生成的词库。修改时同时检查 contexts 的例句顺序。
 - 在本目录运行 `python3 scripts/check_learning.py`，需要 Node.js 或 macOS JavaScript for Automation。它用模拟界面和音频验证规则、练习与播放分支，不验证音质。
 - `python3 scripts/build_audio.py` 仅统计，`--all` 扩到完整词典。`--download` 将已列明来源的 Commons 原件镜像到 audio/。保留署名和许可。
-- 可选的 `--generate` 需要单独安装 kokoro 和 soundfile 并下载模型，按美音音素生成候选 WAV。试听并核对模型、声音使用条件后，把认可的文件名（不含扩展名）每行一个写进 .audio-review/reviewed.txt，再用 `--publish-reviewed` 更新本地清单。扩大范围时两个步骤均加 `--all`。检查文件大小再发布。默认仓库不含 AI 音频。
+- 可选的 `--generate` 需要单独安装 kokoro 和 soundfile 并下载模型，按美音音素生成候选 WAV。试听并核对模型、声音使用条件后，把认可的文件名（不含扩展名）每行一个写进 .audio-review/reviewed.txt，再用 `--publish-reviewed` 更新本地清单。扩大范围时两个步骤均加 `--all`。检查文件大小再发布。更新音量和清单需要安装 soundfile。
+- 本批 AI 录音用 NumPy 1.26.4 和 ONNX Runtime 1.19.2 生成。执行 `python3 scripts/build_audio.py --plan /tmp/plan.json`，再执行 `python3 scripts/render_onnx.py /tmp/plan.json MODEL_DIR`。将下方来源说明所列模型的 model_quantized.onnx、tokenizer.json、af_heart.bin 放在 MODEL_DIR 同一层。先试听再按上一步发布，脚本会裁剪静音并对三个已核对的文件做淡出。模型来源见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - 用实际设备核对 read 两种读音、断网、慢速、麦克风授权与拒绝、听辨重播及错题复习。
