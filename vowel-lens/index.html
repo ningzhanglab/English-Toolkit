@@ -415,7 +415,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
  </div></div>
 </section>
 </main>
-<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。单词读音由你设备上的浏览器朗读，元音由网页合成，不同设备音色不同。</div></footer>
+<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。部分单词使用 Dvortygirl 的美式原录音，其余由设备朗读，可能与所选读音不同。单元音由网页合成。
+<details><summary>录音来源与更多练习</summary>
+Wikimedia Commons · 公有领域
+<a href="https://commons.wikimedia.org/wiki/File:En-us-read.ogg">read 现在时</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-read-past.ogg">read 过去时</a><br>
+<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-banana.ogg">banana</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-ship.ogg">ship</a> · <a href="https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg">sheep</a><br>
+<a href="https://soundsamerican.net/">Sounds American 发音示范</a> · <a href="https://pronuncian.com/minimal-pairs">Pronuncian 易混音练习</a></details></div></footer>
 <script>
 {
 /* ---------- 元音（手册第 2 章写法） ---------- */
@@ -600,7 +605,7 @@ const groups=w=>{const G=[],n=w.length;let i=0;while(i<n){if(!isVL(w,i)){i++;con
  if(w.slice(j,j+2)==='gh'&&/(i|ei|ou|au)$/.test(w.slice(i,j)))j+=2;
  else if(w[j]==='w'&&!(j+1<n&&'aeiouy'.includes(w[j+1]))&&/[oae]$/.test(w.slice(i,j)))j++;
  G.push({s:i,e:j});i=j}return G};
-const align=(w,ph)=>{if(!/^[a-z]+$/.test(w))return null;const VI=ph.map((p,i)=>p.v?i:-1).filter(i=>i>=0);let G=groups(w);const t=g=>w.slice(g.s,g.e);
+const align=(w,ph)=>{if(!/^[a-z]+$/.test(w))return null;const VI=ph.map((p,i)=>p.v?i:-1).filter(i=>i>=0);if(!VI.length)return null;let G=groups(w);const t=g=>w.slice(g.s,g.e);
  const tail2=ph.slice(-2).map(p=>p.sym).join('');
  while(G.length>VI.length){const k=G.findIndex(g=>{const a=w.slice(g.e);return t(g)==='e'&&g.s>0&&!isVL(w,g.s-1)&&/^(ly|ment|ments|ful|ness|less|s|d|)$/.test(a)&&!((a==='s'&&tail2==='ɪz')||(a==='d'&&(tail2==='ɪd'||tail2==='əd')))});if(k<0)break;G.splice(k,1)}
  while(G.length<VI.length){let k=G.findIndex(g=>g.e-g.s>=2&&!DIG.has(t(g)));if(k<0)k=G.findIndex(g=>['ea','ie','ue','oe'].includes(t(g)));if(k<0)break;const g=G[k];G.splice(k,1,{s:g.s,e:g.s+1},{s:g.s+1,e:g.e})}
@@ -645,7 +650,7 @@ const goView=(v,fromHash)=>{if(!VIEWS[v])v='look';const changed=v!==view;view=v;
  document.querySelectorAll('nav [data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'page':'false'));
  if(!fromHash){const h=v==='look'?(cur&&!VIEWS[cur]?'#'+cur:''):'#'+v;if(h&&location.hash!==h)history.pushState(null,'',h)}
  if(v==='vowels'&&!$('detail2').innerHTML)panel(document.querySelector('.vcard[aria-pressed=true]')?.dataset.sym||'iː',false,'detail2');
- if(v==='look'&&cur&&!$('detail').innerHTML&&DB&&DB[cur]){const ph=parse(DB[cur][2][0]);const f=ph.find(p=>p.v&&p.st===1)||ph.find(p=>p.v);if(f)panel(f.sym,false,'detail')}
+ if(v==='look'&&cur&&!$('detail').innerHTML&&DB&&DB[cur]){const ph=parse(DB[cur][2][selectedReading]);const f=ph.find(p=>p.v&&p.st===1)||ph.find(p=>p.v);if(f)panel(f.sym,false,'detail')}
  if(changed)scrollTo(0,0)};
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(VIEWS[h]&&h!=='look'){goView(h,1);return}goView('look',1);if(h&&h!==cur&&DB){$('q').value=h;show(h)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();goView(b.dataset.view)}});
@@ -654,7 +659,38 @@ try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 /* 提示：浏览器不能朗读时告诉用户，而不是没有反应 */
 const toast=m=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5000)};
 /* 手机浏览器只允许在点击的那一刻开始发声：先停掉上一句再读（iPhone 上连续 cancel+speak 会吞掉声音，所以只在确实在读时才停） */
-const say=(t,r)=>{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('这个浏览器不支持朗读单词。请换用手机自带的浏览器（如 Safari、Chrome）打开。');return}
+const recordings=new Map([
+  ['banana','https://upload.wikimedia.org/wikipedia/commons/6/61/En-us-banana.ogg'],
+  ['ship','https://upload.wikimedia.org/wikipedia/commons/a/a9/En-us-ship.ogg'],
+  ['sheep','https://upload.wikimedia.org/wikipedia/commons/8/82/En-us-sheep.ogg'],
+  ['read','https://upload.wikimedia.org/wikipedia/commons/5/50/En-us-read.ogg'],
+  ['read-past','https://upload.wikimedia.org/wikipedia/commons/8/84/En-us-read-past.ogg']
+]);
+let playing=null;
+function say(t,r){
+ if(playing){playing.pause();playing=null}
+ const url=recordings.get(t);
+ if(!url){speakDevice(t,r);return}
+ window.speechSynthesis?.cancel();
+ const clip=playing=new Audio(url);
+ clip.playbackRate=(r||rate)<.7 ? .75 : 1;
+ if(t===qans&&quizRecorded){
+  countable=false;
+  clip.onplaying=()=>{if(playing===clip&&qans===t)countable=true}
+ }
+ clip.onended=()=>{if(playing===clip)playing=null};
+ const fallback=()=>{
+  if(playing!==clip)return;
+  playing=null;
+  if(t===qans)countable=false;
+  if(t==='read'||t==='read-past'){toast('真人录音暂不可用，请点击页尾的录音来源核对。');return}
+  toast('录音暂不可用，改用设备朗读，仅供参考。');
+  speakDevice(t,r)
+ };
+ clip.onerror=fallback;
+ clip.play().catch(fallback)
+}
+const speakDevice=(t,r)=>{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('这个浏览器不支持朗读单词。请换用手机自带的浏览器（如 Safari、Chrome）打开。');return}
  try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||rate;
  const vs=voices.filter(v=>v.lang.replace('_','-')==='en-US');const pick=vs.find(v=>/google|samantha|natural|premium|enhanced|aria|jenny/i.test(v.name))||vs[0];if(pick)u.voice=pick;
  u.onerror=e=>{if(e.error&&e.error!=='interrupted'&&e.error!=='canceled')toast('朗读失败。请检查手机是否静音，或换用手机自带的浏览器打开。')};ss.speak(u)}catch(e){toast('朗读失败。请换用手机自带的浏览器打开。')}};
@@ -673,18 +709,30 @@ const hintsFor=ph=>{const h=[],s=new Set(ph.filter(p=>p.v).map(p=>p.sym));
  return h};
 
 const clueList=items=>`<ul class="clues">${items.map(([t,c,x])=>`<li>${x?'<span class="ex">例外词</span>':''}${esc(t)} <button class="tag" data-ch="${esc(c)}">手册 ${esc(c)}</button></li>`).join('')}</ul>`;
-const show=w=>{w=w.trim().toLowerCase();if(!w)return;const d=DB&&DB[w];cur=w;
+const contexts=new Map([
+ ['read',['过去时 · I read it yesterday.','现在时 · I read every day.']],
+ ['live',['形容词 · live music','动词 · I live here.']],
+ ['wind',['缠绕 · Wind the thread.','风 · The wind blew.']],
+ ['tear',['撕开 · Tear the paper.','眼泪 · A tear fell.']],
+ ['record',['动词 · Record a song.','名词 · a new record']]
+]);
+const soundKey=(w,i)=>w==='read'&&i===0?'read-past':w;
+let selectedReading=0;
+const show=(w,index=0)=>{w=w.trim().toLowerCase();if(!w)return;if(!DB){toast('词库正在载入，请稍后再查。');return}
+ const d=Object.prototype.hasOwnProperty.call(DB,w)?DB[w]:null;cur=w;selectedReading=index;
  if(!d){$('res').innerHTML=`<div class="hw">${esc(w)}</div><p class="tr">词库里没有这个词（收录约 4 万个常用词及变形），所以没法拆开音标。可以先按下面的拼写推测试读，再听真人发音核对。</p><div class="acts"><button class="play" data-say="${esc(w)}">${IC}整词发音</button>${links(w)}</div>`;
   $('detail').innerHTML='';$('sec-sound').hidden=true;const g=guessClues(w);$('sec-why').hidden=!g.length;$('why').innerHTML=`<div class="why1"><h3>拼写推测（仅供参考）</h3>${clueList(g.map(([t,c])=>[t,c,0]))}</div>`;return}
  $('sec-sound').hidden=false;$('sec-why').hidden=false;
- const [tr,uk,prs]=d,ph=parse(prs[0]);const M=align(w,ph);const ex=(EX[w]||[]),hits=ruleHits(w,ph);
+ const [tr,uk,prs]=d,ph=parse(prs[index]);const M=align(w,ph);const ex=(EX[w]||[]),hits=ruleHits(w,ph);
  const exc=new Set(ex.map(x=>x[1]));const clues=[...ex.map(([t,c])=>[t,c,1]),...hits.filter(([t,c])=>!(exc.has(c)||(ex.length&&c==='5.2'))).map(([t,c])=>[t,c,0])].slice(0,5);
+ const choices=contexts.get(w);
+ const key=choices&&w!=='read'?choices[index].split(' · ')[1]:soundKey(w,index);
  const ukS=uk?uk.replace(/'/g,'ˈ').replace(/,/g,'ˌ').replace(/:/g,'ː').replace(/ә/g,'ə'):'';
  $('res').innerHTML=`<div class="hw">${wordHTML(w,ph,M)}</div>
  <div class="ipa big">${esc(ipaStr(ph))}</div>
- <div class="alt">${prs[1]?`另一种读法 <span class="ipa">${esc(ipaStr(parse(prs[1])))}</span>`:''}${prs[1]&&uk?'<span class="sep"></span>':''}${uk?`英音参考 <span class="ipa">/${esc(ukS)}/</span>`:''}</div>
+ <div class="alt">${choices?prs.map((pr,i)=>`<button class="ghost" data-reading="${i}" aria-pressed="${i===index}">${i===index?'✓ ':''}${choices[i]} ${ipaStr(parse(pr))}</button>`).join(' '):prs[1]?`另一种读法 <span class="ipa">${esc(ipaStr(parse(prs[1])))}</span>`:''}${prs[1]&&uk?'<span class="sep"></span>':''}${uk?`英音参考 <span class="ipa">/${esc(ukS)}/</span>`:''}</div>
  <p class="tr">${esc(tr)}</p>
- <div class="acts"><button class="play" data-say="${esc(w)}">${IC}整词发音</button><button class="ghost" data-say="${esc(w)}" data-slow="1">慢速</button>${links(w)}</div>
+ <div class="acts"><button class="play" data-say="${esc(key)}">${IC}${recordings.has(key)?'真人美音':choices?'例句朗读（仅供参考）':'设备朗读（仅供参考）'}</button><button class="ghost" data-say="${esc(key)}" data-slow="1">慢速</button>${links(w)}</div>
  <div class="tiles">${ph.map(p=>`<button class="tile ${p.v?'v s'+p.st:'c'}" data-sym="${esc(p.sym)}" aria-pressed="false"><span class="ipa">${esc(p.sym)}</span><small>${p.v?(p.st===1?'重读':p.st===2?'次重读':'弱读'):'辅音'}</small></button>`).join('')}</div>`;
  $('why').innerHTML=`<div class="why1"><h3>拼写线索</h3>${clues.length?clueList(clues):'<p class="mute">这个词的拼写比较规则，没有特别要注意的地方。</p>'}
   <h3>读的时候注意</h3><ul class="dots">${hintsFor(ph).map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div><div class="why2" id="famb"></div>`;
@@ -693,6 +741,10 @@ const show=w=>{w=w.trim().toLowerCase();if(!w)return;const d=DB&&DB[w];cur=w;
  let r=(store('vr')||[]).filter(x=>x!==w);r.unshift(w);r=r.slice(0,6);store('vr',r);recent(r);
  if(!VIEWS[w]&&location.hash!=='#'+w&&view==='look')history.replaceState(null,'','#'+w)};
 
+$('res').addEventListener('click',e=>{
+ const b=e.target.closest('[data-reading]');
+ if(b){const i=Number(b.dataset.reading);show(cur,i);say($('res').querySelector('[data-say]').dataset.say)}
+});
 const recent=r=>{$('recent').innerHTML=r.length?'<span class="mute">最近</span>'+r.map(x=>`<button class="lnk en" data-go="${esc(x)}">${esc(x)}</button>`).join(''):''};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('q').value=g.dataset.go;goView('look');show(g.dataset.go);scrollTo({top:0,behavior:'smooth'})}});
 
@@ -803,7 +855,7 @@ const playArt=(sym,mode)=>{cancelAnimationFrame(araf);const d=A2[sym],slow=rate<
  const step=now=>{const t=now-t0;let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const [ta,a]=keys[i],[tb,b]=keys[i+1];let u=Math.min(1,Math.max(0,(t-ta)/(tb-ta)));u=u<.5?2*u*u:1-((-2*u+2)**2)/2;
   drawArt(lerp(a,b,u));if(t<end)araf=requestAnimationFrame(step)};araf=requestAnimationFrame(step)};
 
-let qans=null,score=[0,0];
+let qans=null,score=[0,0],countable=false,quizRecorded=false;
 const pi=(w,sym)=>{if(!DB||!DB[w])return '';const ps=DB[w][2].map(parse);return ipaStr(ps.find(p=>p.some(x=>x.sym===sym))||ps[0])};
 const panel=(sym,auto,tgt)=>{const v=V[sym],c=C[sym];if(!v&&!c)return;
  tgt=tgt||(view==='vowels'?'detail2':'detail');const other=tgt==='detail'?'detail2':'detail';if($(other))$(other).innerHTML='';
@@ -823,11 +875,12 @@ const panel=(sym,auto,tgt)=>{const v=V[sym],c=C[sym];if(!v&&!c)return;
  ${art?'<p class="note">元音的声音由网页按美式英语元音的平均共振峰合成，音色像机器，但元音的听感是对的。图为示意，不是真实比例；最终以真人发音为准。</p>':''}</div>`;
  if(art){artSym=sym;const a=A2[sym];drawArt(a?st(a[1]):ART[sym]);$('apl').onclick=()=>playArt(sym);$('aplw').onclick=()=>playArt(sym,'word');if(auto)playArt(sym)}
  else $('aplw').onclick=()=>say(ex[0],.6);
- if(cf.length){$('qbtn').onclick=()=>{const pr=cf[Math.floor(Math.random()*cf.length)];qans=pr[Math.random()<.5?0:1];say(qans);$('qrep').hidden=false;$('qfb').textContent='';
+ qans=null;
+ if(cf.length){$('qbtn').onclick=()=>{const pr=cf[Math.floor(Math.random()*cf.length)];qans=pr[Math.random()<.5?0:1];quizRecorded=pr.every(x=>recordings.has(x));countable=false;say(qans);$('qrep').hidden=false;$('qfb').textContent='';
   $('qopts').innerHTML=pr.map(x=>`<button class="en" data-q="${esc(x)}">${esc(x)}</button>`).join('')};
   $('qrep').onclick=()=>qans&&say(qans);
-  $('qopts').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||!qans)return;const ok=b.dataset.q===qans;score[1]++;if(ok)score[0]++;
-   $('qfb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'对了':'不对，是 '+esc(qans)}</span>　本次 ${score[0]} / ${score[1]}`;qans=null}}};
+  $('qopts').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||!qans)return;const ok=b.dataset.q===qans;if(countable){score[1]++;if(ok)score[0]++}
+   $('qfb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'对了':'不对，是 '+esc(qans)}</span>　${countable?'本次 '+score[0]+' / '+score[1]:'设备朗读，仅供练习，不计分'}`;qans=null}}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sym]');if(!t)return;panel(t.dataset.sym,true);
  const sec=view==='vowels'?$('detail2'):$('sec-sound');if(sec){const r=sec.getBoundingClientRect();if(r.top>innerHeight*.6||r.top<0)sec.scrollIntoView({behavior:'smooth',block:'start'})}});
 
@@ -855,9 +908,13 @@ const renderCard=()=>{const [w,ans]=P[pg][1][pi_];const base=w.replace(/ \(.*\)$
  $('pmeta').textContent=`${pg} 组，第 ${pi_+1} / ${P[pg][1].length} 个`;
  $('pw').textContent=w;$('psay').dataset.say=base;$('pans').style.display='none';
  const d=DB&&DB[base];const ph=d?parse(d[2][0]):null;
- $('pans').innerHTML=`<div><b>判断：</b>${esc(ans)}</div>${ph&&!/\(/.test(w)?`<div class="ipa" style="margin-top:6px">${esc(ipaStr(ph))} <button class="lnk" data-go="${esc(base)}">查看拆解</button></div>`:''}`;
+ const manual=contexts.has(base)||['wanted','dogs','wash','lost'].includes(base);
+ $('pans').innerHTML=`<div><b>判断：</b>${esc(ans)}</div>${ph&&!manual?`<div class="ipa" style="margin-top:6px">${esc(ipaStr(ph))} <button class="lnk" data-go="${esc(base)}">查看拆解</button></div>`:''}`;
  $('pguess').innerHTML='';$('pshow').hidden=false;
- if(pmode==='guess'&&ph&&!/\(/.test(w)){const p=ph.find(x=>x.v&&x.st===1)||ph.find(x=>x.v);const opts=[p.sym,...(CONF[p.sym]||['ə','ɪ']).filter(x=>x!==p.sym).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+ $('psay').hidden=contexts.has(base);
+ if(manual)$('pans').innerHTML+='<button class="lnk" data-go="'+base+'">查看读音</button>';
+ if(pmode==='guess'&&manual)$('pguess').textContent='有多种读法，先想一想，再看答案。本题不计分。';
+ if(pmode==='guess'&&ph&&!manual){const p=ph.find(x=>x.v&&x.st===1)||ph.find(x=>x.v);const opts=[p.sym,...(CONF[p.sym]||['ə','ɪ']).filter(x=>x!==p.sym).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
   $('pshow').hidden=true;$('pguess').innerHTML=`<p class="mute q">重读音节的元音是哪一个？</p>`+opts.map(o=>`<button data-o="${esc(o)}"><b>${esc(o)}</b><small>如 ${esc(((V[o]&&V[o].ex.find(x=>x!==base))||''))}</small></button>`).join('');
   $('pguess').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||$('pguess').dataset.done===w)return;$('pguess').dataset.done=w;const ok=b.dataset.o===p.sym;gs[1]++;if(ok)gs[0]++;
    b.classList.add(ok?'right':'wrong');$('pguess').querySelector(`[data-o="${CSS.escape(p.sym)}"]`).classList.add('right');$('pans').style.display='block';say(base);$('pscore').textContent=`本次猜对 ${gs[0]} / ${gs[1]}`}}
