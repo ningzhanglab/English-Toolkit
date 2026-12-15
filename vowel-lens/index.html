@@ -417,9 +417,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
  </div></div>
 </section>
 </main>
-<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。部分单词使用美式真人录音，其余由设备朗读，可能与音标不同。通用 IPA 示范可能带辅助元音。
+<footer><div class="wrap">美音拆音来自 CMU 发音词典，中文释义和英音参考音标来自 ECDICT；拼写线索和练习来自本站的规则手册。整词优先用真人录音，缺少时用 Kokoro 美式 AI 录音或设备朗读。每组听辨使用同一位录音者或同一 AI 音色。通用 IPA 示范可能带辅助元音。
 <details><summary>录音来源与更多练习</summary>
-Wikimedia Commons · 原录音未修改 · CC 表示 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>，PD 表示公有领域。
+AI 美音由 <a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX">Kokoro 82M v1.0</a>（af_heart）合成。<br>Wikimedia Commons · 原录音未修改 · CC 表示 <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>，PD 表示公有领域。
 <div id="credits"></div>
 <a href="https://soundsamerican.net/">Sounds American 发音示范</a> · <a href="https://pronuncian.com/minimal-pairs">Pronuncian 易混音练习</a></details></div></footer>
 <script>
@@ -433,7 +433,7 @@ const V={
 'æ':{t:'下巴放低、嘴张大，嘴角往两边扯，介于“诶”和“啊”之间。比 ɛ 张得大得多。',sp:'a',ex:['cat','bad','hand','class'],cf:[['bad','bed'],['man','men'],['pan','pen'],['sad','said'],['cap','cup']],cue:'闭音节 a → æ；美音 bath、class、ask 也读 æ。'},
 'ʌ':{t:'嘴半开，完全放松，短促的“啊”，舌头放在中间。只在重读音节。',sp:'u, o, ou',ex:['cup','love','young','money'],cf:[['cup','cop'],['luck','lock'],['duck','dock'],['cut','cot']],cue:'u 多为 ʌ；love、come、month 里 o 也读 ʌ。'},
 'ə':{t:'最轻最弱的“呃”。嘴巴、舌头都完全放松，一带而过。只在不重读的音节——很多词读不地道，就是把它读成了满音。',sp:'任何不重读的元音字母',ex:['about','sofa','banana','support'],cf:[],cue:'和 ʌ 的区别主要是轻重：ʌ 重读，ə 不重读。'},
-'ɑ':{t:'嘴张到最大，舌头放低往后，开阔的“啊”。有的词典写成 ɑː。',sp:'o, a',ex:['hot','father','box','want'],cf:[['cop','cup'],['lock','luck'],['dock','duck'],['cot','caught']],cue:'美音闭音节 o（hot、box）读 ɑ；w 后的 a（want、wash）也常读 ɑ。'},
+'ɑ':{t:'嘴张到最大，舌头放低往后，开阔的“啊”。有的词典写成 ɑː。',sp:'o, a',ex:['hot','father','box','want'],cf:[['cop','cup'],['lock','luck'],['dock','duck'],['hot','hut']],cue:'美音闭音节 o（hot、box）读 ɑ；w 后的 a（want、wash）也常读 ɑ。'},
 'ɔ':{t:'嘴唇收圆、略向前，舌头靠后。很多美国人读得接近 ɑ（cot 和 caught 同音），选一种读法保持一致即可。',sp:'au, aw, all, ough, o',ex:['thought','all','saw','long'],cf:[['law','low'],['bought','boat'],['saw','so'],['called','cold']],cue:'aw / au / all → ɔ；oa / ow / o_e → oʊ。'},
 'ʊ':{t:'嘴唇微圆、放松，短促。不是中文的“乌”，不要撅嘴。',sp:'oo, u, ou',ex:['book','put','could','good'],cf:[['full','fool'],['pull','pool'],['look','luke'],['soot','suit']],cue:'oo 按词族：book 类 ʊ、food 类 uː；put、full 的 u 读 ʊ。'},
 'uː':{t:'嘴唇收小收圆往前突，舌后部抬高，肌肉紧、声音拉长。',sp:'oo, ue, ew, u_e, ui',ex:['food','blue','rule','fruit'],cf:[['fool','full'],['pool','pull'],['luke','look'],['suit','soot']],cue:'u / ew / ue 在 p b m f v k g h 后读 juː（cute、music），在 t d n s l r 后读 uː（tune、rule）。'},
@@ -691,7 +691,6 @@ try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 const toast=m=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5000)};
 /* 手机浏览器只允许在点击的那一刻开始发声：先停掉上一句再读（iPhone 上连续 cancel+speak 会吞掉声音，所以只在确实在读时才停） */
 const sources=[
- ['sun','0/03/En-us-sun.ogg','Dvortygirl','cc'],
  ['ability','6/66/En-us-ability.ogg','Dvortygirl','cc'],
  ['about','e/ee/En-us-about.ogg','Dvortygirl','cc'],
  ['bad','f/f2/En-us-bad.ogg','Dvortygirl','cc'],
@@ -884,62 +883,85 @@ $('credits').parentElement.addEventListener('toggle',()=>{
   `<a href="https://commons.wikimedia.org/wiki/File:${path.split('/').pop()}" target="_blank" rel="noopener">${key}</a> · ${author} · ${license.toUpperCase()}`
  ).join('<br>')
 });
-const localClips=new Map();
-async function cacheClip(key,url){
- try{
-  const cache=await caches.open('vowel-clips-v1');
-  let response=await cache.match(url);
-  if(!response){
-   response=await fetch(url,{credentials:'omit'});
-   if(!response.ok||!response.headers.get('Content-Type')?.includes('ogg'))return;
-   await cache.put(url,response.clone())
-  }
-  const blob=await response.blob();
-  if(!localClips.has(key)&&localClips.size<80)localClips.set(key,URL.createObjectURL(blob))
- }catch(e){/* Private browsing or CORS can disable persistent caching. */}
+const aiClips=new Map();
+const speakers=new Map(sources.map(([key,,author])=>[key,author]));
+function pairMode([a,b]){
+ if(speakers.has(a)&&speakers.get(a)===speakers.get(b))return 'human';
+ if(aiClips.has(a)&&aiClips.has(b))return 'ai';
+ return 'reference'
+}
+let levels={};
+function loadClips(files){
+ const local=new Set(files);
+ for(const [key,path] of sources){
+  const name=path.split('/').pop();
+  if(local.has(name))recordings.set(key,'audio/'+name)
+ }
+ for(const name of local){
+  if(!/^[a-z'-]+(?:~1)?\.wav$/.test(name))continue;
+  const key=name.slice(0,-4),url='audio/'+name;
+  aiClips.set(key,url);
+  if(!recordings.has(key))recordings.set(key,url)
+ }
+}
+function label(key){
+ if(aiClips.has(key)&&recordings.get(key)===aiClips.get(key))return 'AI 美音';
+ return recordings.has(key)?'真人美音':'设备朗读（参考）'
 }
 let playing=null,playID=0;
 function stopSound(){
  playID++;
+ if(typeof endMotion==='function')endMotion();
  if(playing){playing.pause();playing=null}
  if(typeof activeTone==='function')activeTone();
  const ss=window.speechSynthesis;
  if(ss?.speaking||ss?.pending)ss.cancel()
 }
-function say(t,r,finish,started){
+function say(t,r,finish,started,quiz=null){
  stopSound();
- const id=playID,url=recordings.get(t);
+ const id=playID,url=quiz==='ai'?aiClips.get(t):recordings.get(t);
  const done=ok=>{if(id===playID)finish?.(ok)};
  const device=()=>{
   if(t==='read'||t==='read-past'){
    toast('录音暂不可用，请点击页尾的来源核对。');done(false);return
   }
-  const [word,index]=synthetic.has(t)?t.split('~'):[t];
+  const [word,index]=aiClips.has(t)?t.split('~'):[t];
   const reference=contexts.get(word)?.[Number(index||0)]?.split(' · ')[1]||word;
   speakDevice(reference,r,()=>done(false),started)
  };
  if(!url){device();return}
- const clip=playing=new Audio(localClips.get(t)||url);
- // Cache successful plays for repeat use when the browser permits cross-origin reads.
-
- clip.playbackRate=(r||rate)<.7 ? .75 : 1;
- clip.onplaying=()=>{if(playing===clip)started?.()};
- clip.onended=()=>{if(playing===clip){playing=null;done(true);if(window.caches&&url.startsWith("https:")&&!localClips.has(t))cacheClip(t,url)}};
- const fallback=()=>{
-  if(playing!==clip)return;
-  clip.pause();playing=null;
-  if(t.startsWith('ipa:')){
-   const sym=t.slice(4);
-   if(V[sym]){toast('录音暂不可用，播放合成示范。');playArt(sym,'synthetic')}
-   else toast('音素录音暂不可用，请听例词。');
-   return
-  }
-  if(t!=='read'&&t!=='read-past')toast('改用设备朗读，仅供参考。');
-  device()
+ const play=src=>{
+  const clip=playing=new Audio(src);
+  clip.playbackRate=(r||rate)<.7 ? .75 : 1;
+  clip.onplaying=()=>{
+   if(playing!==clip)return;
+   if(!quiz)followSound(clip,t,src);
+   started?.(clip)
+  };
+  clip.onended=()=>{
+   if(playing!==clip)return;
+   playing=null;endMotion();done(true)
+  };
+  const fallback=()=>{
+   if(playing!==clip)return;
+   clip.pause();playing=null;endMotion();
+   if(t.startsWith('ipa:')){
+    const sym=t.slice(4);
+    if(V[sym]){toast('录音暂不可用，播放合成示范。');playArt(sym,'synthetic')}
+    else toast('音素录音暂不可用，请听例词。');
+    return
+   }
+   if(!quiz&&aiClips.has(t)&&src!==aiClips.get(t)){
+    toast('真人录音不可用，播放 AI 美音。');play(aiClips.get(t));return
+   }
+   if(t!=='read'&&t!=='read-past')toast('改用设备朗读，仅供参考。');
+   device()
+  };
+  clip.onerror=fallback;
+  clip.play().catch(fallback);
+  setTimeout(()=>{if(playing===clip&&clip.currentTime===0)fallback()},7000)
  };
- clip.onerror=fallback;
- clip.play().catch(fallback);
- setTimeout(()=>{if(playing===clip&&clip.currentTime===0)fallback()},7000)
+ play(url)
 }
 const speakDevice=(t,r,end,start)=>{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('这个浏览器不支持朗读单词。请换用手机自带的浏览器（如 Safari、Chrome）打开。');return}
  try{if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||rate;
@@ -1006,7 +1028,7 @@ const contexts=new Map([
  ['does',['动词 · She does it.','母鹿复数 · two does and a buck']],
  ['record',['动词 · Record a song.','名词 · a new record']]
 ]);
-const synthetic=new Set();
+
 function soundKey(w,i){
  if(w==='read')return i?'read':'read-past';
  const key=i?w+'~'+i:w;
@@ -1032,7 +1054,7 @@ const show=(w,index=0)=>{w=w.trim().toLowerCase();if(!w)return;if(!DB){pendingWo
  <div class="ipa big">${esc(ipaStr(ph))}</div>
  <div class="alt">${choices?prs.map((pr,i)=>`<button class="ghost" data-reading="${i}" aria-pressed="${i===index}">${i===index?'✓ ':''}${choices[i]} ${ipaStr(parse(pr))}</button>`).join(' '):prs[1]?`另一种读法 <span class="ipa">${esc(ipaStr(parse(prs[1])))}</span>`:''}${prs[1]&&uk?'<span class="sep"></span>':''}${uk?`英音参考 <span class="ipa">/${esc(ukS)}/</span>`:''}</div>
  <p class="tr">${esc(tr)}</p><p class="mute">${variant}</p>
- <div class="acts"><button class="play" data-say="${esc(key)}">${IC}${synthetic.has(key)?'AI 美音':recordings.has(key)?'真人美音':choices?'例句朗读（仅供参考）':'设备朗读（仅供参考）'}</button><button class="ghost" data-say="${esc(key)}" data-slow="1">慢速</button>${links(w)}</div>
+ <div class="acts"><button class="play" data-say="${esc(key)}">${IC}${label(key)}</button><button class="ghost" data-say="${esc(key)}" data-slow="1">慢速</button>${links(w)}</div>
  ${practiceSounds}
  <div class="tiles">${ph.map(p=>`<button class="tile ${p.v?'v s'+p.st:'c'}" data-sym="${esc(p.sym)}" aria-pressed="false"><span class="ipa">${esc(p.sym)}</span><small>${p.v?(p.st===1?'重读':p.st===2?'次重读':'弱读'):'辅音'}</small></button>`).join('')}</div>`;
  $('why').innerHTML=`<div class="why1"><h3>拼写线索</h3>${clues.length?clueList(clues):'<p class="mute">没有匹配到可靠的拼写线索，请以音标为准。</p>'}
@@ -1150,23 +1172,89 @@ const synth=(sym,delay,slow)=>{try{AC=AC||new (window.AudioContext||window.webki
  const comp=AC.createDynamicsCompressor();env.connect(comp);comp.connect(AC.destination);
  activeTone=()=>{comp.disconnect();activeTone=null};
  osc.start(t);vib.start(t);osc.stop(t+dur+.2);vib.stop(t+dur+.2)};
+// The media clock drives motion. Relative phone widths only estimate boundaries.
+const clamp=x=>Math.min(1,Math.max(0,x));
+const smooth=x=>{const t=clamp(x);return t*t*(3-2*t)};
+function timeline(phones){
+ let total=0;
+ const spans=phones.map(p=>{
+  const start=total;
+  total+=p.v?(p.st===1?2.4:p.st===2?1.8:1.25):.95;
+  return {p,start,end:total}
+ });
+ return spans.map(({p,start,end})=>({p,start:start/total,end:end/total}))
+}
+function poseAt(spans,position,energy){
+ const pose=(p,t)=>{
+  if(!p.v){
+   const rounded=['w','ʃ','tʃ','ʒ','dʒ','r'].includes(p.sym);
+   return {...REST,J:['m','p','b'].includes(p.sym)?0:.1,R:rounded?.55:0}
+  }
+  const slide=A2[p.sym];
+  return slide?lerp(st(slide[0]),st(slide[1]),smooth((t-.2)/.65)):ART[p.sym]||REST
+ };
+ const i=spans.findIndex(x=>position<=x.end);
+ if(i<0||position<0)return REST;
+ const {p,start,end}=spans[i],t=(position-start)/(end-start);
+ let shape=pose(p,t);
+ if(t<.28&&i>0)shape=lerp(pose(spans[i-1].p,1),shape,smooth(t/.28));
+ const open=lerp(REST,shape,.55+.45*energy);
+ open.J*=.6+.4*energy;
+ return lerp(REST,open,smooth(position*12)*smooth((1-position)*12))
+}
+let restoreMotion=null;
+function endMotion(){
+ cancelAnimationFrame(araf);
+ if(restoreMotion){restoreMotion();restoreMotion=null}
+}
+function followSound(clip,key,src){
+ if(!document.getElementById('flp')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const [word,index]=key.split('~');
+ const base=word==='read-past'?'read':word;
+ const pr=DB?.[base]?.[2]?.[word==='read'?1:Number(index||0)];
+ const phones=key.startsWith('ipa:')?[{v:1,sym:key.slice(4),st:1}]:pr?parse(pr):[];
+ if(!phones.length)return;
+ endMotion();
+ const initial=artSym,spans=timeline(phones),file=src.split('/').pop();
+ restoreMotion=()=>{
+  artSym=initial;
+  drawArt(A2[initial]?st(A2[initial][1]):ART[initial]||REST)
+ };
+ function frame(){
+  if(playing!==clip||clip.ended){endMotion();return}
+  if(Number.isFinite(clip.duration)&&clip.duration>0){
+   const curve=levels[file],length=curve?.length||1;
+   const j=clamp(clip.currentTime/clip.duration)*(length-1);
+   const left=curve?curve.findIndex(x=>x>12):0;
+   let right=length-1;
+   while(curve&&right>left&&curve[right]<=12)right--;
+   const t=curve?(j-left)/Math.max(1,right-left):clip.currentTime/clip.duration;
+   const energy=curve?curve[Math.round(j)]/100:1;
+   const active=spans.find(x=>t>=x.start&&t<=x.end)?.p;
+   artSym=active?.v?active.sym:'';
+   drawArt(poseAt(spans,t,energy))
+  }
+  araf=requestAnimationFrame(frame)
+ }
+ frame()
+}
+
 const playArt=(sym,mode)=>{
  cancelAnimationFrame(araf);
- if(mode==='word'){say(V[sym].ex[0],.6,null,()=>playArt(sym,'word-motion'));return}
- if(!mode&&recordings.has('ipa:'+sym)){say('ipa:'+sym,rate,null,()=>playArt(sym,'mute'));return}
+ if(mode==='word'){say(V[sym].ex[0],.6);return}
+ if(!mode&&recordings.has('ipa:'+sym)){say('ipa:'+sym,rate);return}
  const d=A2[sym],slow=rate<.7?2:1,D=vdur(sym)*slow*1000,L=220*slow;let keys;
  if(d){const a=st(d[0]),b=st(d[1]);keys=[[0,REST],[L,a],[L+D*.3,a],[L+D*.85,b],[L+D+120,b]]}
  else{const t=ART[sym];keys=[[0,REST],[L,t],[L+D+120,t]]}
- if(mode==='word-motion'){keys=keys.map(([t,o])=>[t*1.6,o])}
- else if(mode!=='mute'){stopSound();synth(sym,(L-40)/1000,slow)}
+ stopSound();synth(sym,(L-40)/1000,slow)
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawArt(d?st(d[1]):ART[sym]);return}
- const t0=performance.now(),end=keys[keys.length-1][0];
- const step=now=>{const t=now-t0;let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const [ta,a]=keys[i],[tb,b]=keys[i+1];let u=Math.min(1,Math.max(0,(t-ta)/(tb-ta)));u=u<.5?2*u*u:1-((-2*u+2)**2)/2;
+ const t0=AC?.currentTime||0,end=keys[keys.length-1][0];
+ const step=()=>{if(!AC||AC.state!=='running')return;const t=(AC.currentTime-t0)*1000;let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const [ta,a]=keys[i],[tb,b]=keys[i+1];let u=Math.min(1,Math.max(0,(t-ta)/(tb-ta)));u=u<.5?2*u*u:1-((-2*u+2)**2)/2;
   drawArt(lerp(a,b,u));if(t<end)araf=requestAnimationFrame(step)};araf=requestAnimationFrame(step)};
 
 let qans=null,score=[0,0],countable=false;
 const pi=(w,sym)=>{if(!DB||!DB[w])return '';const ps=DB[w][2].map(parse);return ipaStr(ps.find(p=>p.some(x=>x.sym===sym))||ps[0])};
-const panel=(sym,auto,tgt)=>{cancelAnimationFrame(araf);const v=V[sym],c=C[sym];if(!v&&!c)return;
+const panel=(sym,auto,tgt)=>{endMotion();const v=V[sym],c=C[sym];if(!v&&!c)return;
  tgt=tgt||(view==='vowels'?'detail2':'detail');const other=tgt==='detail'?'detail2':'detail';if($(other))$(other).innerHTML='';
  document.querySelectorAll('.tile,.gw,.vcard').forEach(t=>t.setAttribute('aria-pressed',t.dataset.sym===sym));
  const tip=v?v.t:(c[2]||'和中文的音接近，注意词尾不要加“呃”。'),ex=v?v.ex:[c[1]],cf=v?v.cf:(c[3]||[]),art=!!(ART[sym]||A2[sym]);
@@ -1179,9 +1267,9 @@ const panel=(sym,auto,tgt)=>{cancelAnimationFrame(araf);const v=V[sym],c=C[sym];
  <div class="det-cols">
   <div><h4>例词</h4><div class="chips">${ex.map(x=>`<button class="en" data-say="${esc(x)}" data-slow="1">${esc(x)}</button>`).join('')}</div></div>
   ${cf.length?`<div><h4>易混对比 <button class="tag" data-ch="14">手册 14</button></h4>${cf.map(([a,b])=>`<div class="pair"><button class="en" data-say="${esc(a)}" data-slow="1">${esc(a)}</button><span class="vs">vs</span><button class="en" data-say="${esc(b)}" data-slow="1">${esc(b)}</button><span class="ipa pi">${esc(pi(a,sym))} ${esc(pi(b,sym))}</span></div>`).join('')}</div>
-  <div class="quiz"><h4>听辨练习</h4><p class="mute">随机读一个，选出你听到的那个。</p><div class="acts"><button class="play" id="qbtn">播放一题</button><button class="ghost" id="qrep" hidden>再听一遍</button></div><div id="qopts"></div><div id="qfb"></div></div>`:''}
+  <div class="quiz"><h4>听辨练习</h4><p class="mute">同一音色随机读一个，播放结束后选择。</p><div class="acts"><button class="play" id="qbtn">播放一题</button><button class="ghost" id="qrep" hidden>再听一遍</button></div><div id="qopts"></div><div id="qfb"></div></div>`:''}
  </div>
- ${art?'<p class="note">真人音素是通用 IPA 示范，合成元音仅供参考。动画随声音开始，舌位和时长均为示意。</p>':''}</div>`;
+ ${art?'<p class="note">真人音素是通用 IPA 示范，合成元音仅供参考。嘴型跟随录音进度和音量变化，音素分界和舌位为估计。</p>':''}</div>`;
  if(art){artSym=sym;const a=A2[sym];drawArt(a?st(a[1]):ART[sym]);$('apl').onclick=()=>playArt(sym);$('aplw').onclick=()=>playArt(sym,'word');if(auto)playArt(sym)}
  else {
   $('aplw').onclick=()=>say(ex[0],.6);
@@ -1201,10 +1289,10 @@ const panel=(sym,auto,tgt)=>{cancelAnimationFrame(araf);const v=V[sym],c=C[sym];
    $('qopts').innerHTML=pair.map(x=>`<button disabled class="en" data-q="${esc(x)}">${esc(x)}</button>`).join('');
    say(answer,rate,recorded=>{
     if(answer!==qans)return;
-    countable=recorded&&pair.every(x=>recordings.has(x));
+    countable=recorded&&pairMode(pair)!=='reference';
     $('qfb').textContent=countable?'请选择听到的词。':'参考练习，不计分。';
     $('qopts').querySelectorAll('button').forEach(b=>b.disabled=false)
-   })
+   },null,pairMode(pair))
   };
   $('qbtn').onclick=()=>{
    pair=cf[Math.floor(Math.random()*cf.length)];
@@ -1271,7 +1359,7 @@ const renderCard=()=>{const [w,ans]=P[pg][1][pi_];const base=w.replace(/ \(.*\)$
  if(['wanted','dogs','wash','lost'].includes(base)){accepted.add('ɑ');accepted.add('ɔ')}
  $('pans').innerHTML=`<div><b>判断：</b>${esc(ans)}</div>${ph?`<div class="ipa">${esc(ipaStr(ph))} · 本题接受 ${[...accepted].join(' / ')} <button class="lnk" data-go="${base}" data-index="${i}">查看拆解</button></div>`:''}`;
  $('pguess').innerHTML='';$('pshow').hidden=false;
- $('psay').textContent=synthetic.has(sound)?'AI 美音':recordings.has(sound)?'真人美音':context?'听例句（设备参考）':'设备朗读（参考）';
+ $('psay').textContent=label(sound);
  if(pmode==='guess'&&ph){const p=ph.find(x=>x.v&&x.st===1)||ph.find(x=>x.v);const opts=[...accepted,...(CONF[p.sym]||['ə','ɪ']).filter(x=>!accepted.has(x)).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
   $('pshow').hidden=true;$('pguess').innerHTML=`<p class="mute q">选出符合语境的重读元音（多种口音时任选一个）</p>`+opts.map(o=>`<button data-o="${esc(o)}"><b>${esc(o)}</b><small>如 ${esc(((V[o]&&V[o].ex.find(x=>x!==base))||''))}</small></button>`).join('');
   $('pguess').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||$('pguess').dataset.done===w)return;$('pguess').dataset.done=w;const ok=accepted.has(b.dataset.o);saveMiss(pg,pi_,ok);gs[1]++;if(ok)gs[0]++;
@@ -1305,6 +1393,7 @@ addEventListener('hashchange',route);
 recent(store('vr')||[]);renderGroups();renderCard();{const h=readHash();if(VIEWS[h])goView(h,1)}
 (async()=>{try{const supplement=fetch('teaching.json').then(r=>r.json()).catch(()=>null);
  const audioFiles=fetch('audio/files.json').then(r=>r.json()).catch(()=>[]);
+ fetch('audio/levels.json').then(r=>r.json()).then(data=>{levels=data}).catch(()=>{});
  const r=await fetch('words.json');if(!r.ok)throw Error();const rd=r.body.getReader();const parts=[];let n=0;
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('load').textContent=`正在载入词库　${(n/1048576).toFixed(1)} MB`}
  const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
@@ -1312,17 +1401,7 @@ recent(store('vr')||[]);renderGroups();renderCard();{const h=readHash();if(VIEWS
  const extra=await supplement;
  if(!extra)throw Error('Missing teaching dictionary');
 
- const files=new Set(await audioFiles);
- for(const [key,path] of sources){
-  const name=path.split('/').pop();
-  if(files.has(name))recordings.set(key,'audio/'+name)
- }
- for(const name of files){
-  if(/^[a-z'-]+(?:~1)?\.wav$/.test(name)){
-   const key=name.slice(0,-4);
-   if(!recordings.has(key)){synthetic.add(key);recordings.set(key,'audio/'+name)}
-  }
- }
+ loadClips(await audioFiles);
  DB=Object.assign(dictionary,extra);
  keys=Object.keys(DB);RK=keys.filter(k=>DB[k][3]<99999).sort((a,b)=>DB[a][3]-DB[b][3]);
  indexed=indexFamilies();

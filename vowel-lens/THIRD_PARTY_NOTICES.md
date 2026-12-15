@@ -69,3 +69,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Exercise audio
+
+The Ogg files are unmodified Wikimedia Commons recordings. See the attribution list in [the player](index.html) for each source, contributor and license. Keep these credits with copies of the recordings.
+
+The WAV files are synthetic American English examples generated with [Kokoro-82M v1.0 ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231) using af_heart. Model weights and voice embeddings are not included.

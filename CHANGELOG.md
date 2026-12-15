@@ -15,6 +15,7 @@ Only a maintainer decides when to make a release; until then, entries stay under
 ## Unreleased
 
 ### Changed
+- 看清元音为全部练习卡和听辨题配齐固定音频，嘴型动画随录音进度和音量变化。
 - 看清元音扩充美音和音素示范，支持跟读及错题复习，修正语境与口音变体评分、拼写提示和词族统计。
 - 看清元音增加部分真人美音、多音词语境和不计分的自查练习（[#4](https://github.com/ningzhanglab/English-Toolkit/pull/4)）。
 
